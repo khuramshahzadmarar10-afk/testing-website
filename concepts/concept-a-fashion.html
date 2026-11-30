@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON AURELE — Paper Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf7f1; --bone:#f1ebdf; --paper:#fffdf8; --ink:#2b2519; --soft:#6f6450;
+  --gold:#b08d4f; --gold-soft:rgba(176,141,79,.45); --line:rgba(176,141,79,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:2000;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
+#paper-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:2}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:26px 5vw;mix-blend-mode:multiply}
+.logo{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:.34em;font-weight:500}
+.logo em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:42px;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.nav-links a{color:var(--ink);text-decoration:none;position:relative;padding-bottom:4px}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .6s cubic-bezier(.19,1,.22,1)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-size:11px;letter-spacing:.3em;text-transform:uppercase;border:1px solid var(--gold-soft);padding:10px 22px;border-radius:999px;color:var(--ink);text-decoration:none;transition:.5s}
+.nav-cta:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:140px 6vw 90px;position:relative}
+.hero-rule{width:1px;height:64px;background:linear-gradient(var(--gold),transparent);margin-bottom:34px}
+.kicker{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(52px,9.5vw,138px);line-height:1.02;letter-spacing:.01em}
+h1 i{font-style:italic;font-weight:400;color:var(--gold)}
+.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.mask>span{display:block;transform:translateY(115%)}
+.hero-sub{max-width:520px;margin-top:36px;font-size:17px;line-height:1.75;color:var(--soft)}
+.hero-meta{margin-top:52px;display:flex;gap:56px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+.hero-meta b{display:block;font-family:'Playfair Display',serif;font-size:26px;letter-spacing:.05em;color:var(--ink);font-weight:500;margin-bottom:6px}
+.btn{display:inline-block;margin-top:44px;padding:17px 44px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;font-size:11px;letter-spacing:.34em;text-transform:uppercase;position:relative;overflow:hidden;transition:color .5s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.19,1,.22,1);z-index:-1}
+.btn:hover{color:#fff}.btn:hover::before{transform:scaleY(1)}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint::after{content:"";width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* sections */
+section{padding:130px 6vw;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:30px;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:64px;flex-wrap:wrap}
+.sec-head h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(36px,4.6vw,62px)}
+.sec-head h2 i{color:var(--gold);font-weight:400}
+.sec-tag{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+/* collection — paper cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--paper);border:1px solid rgba(176,141,79,.18);padding:22px 22px 30px;position:relative;
+  box-shadow:0 1px 2px rgba(90,70,30,.05),0 18px 40px -22px rgba(90,70,30,.22);transition:transform .8s cubic-bezier(.19,1,.22,1),box-shadow .8s}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none}
+.card:hover{transform:translateY(-10px) rotate(-.4deg);box-shadow:0 2px 3px rgba(90,70,30,.05),0 34px 60px -24px rgba(90,70,30,.3)}
+.card-art{height:300px;position:relative;overflow:hidden;margin-bottom:24px}
+.card-art svg{position:absolute;inset:0;width:100%;height:100%}
+.card h3{font-family:'Playfair Display',serif;font-weight:500;font-size:24px;margin-bottom:6px}
+.card p{font-size:14px;color:var(--soft);line-height:1.65;min-height:46px}
+.card-row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.price{font-family:'Playfair Display',serif;font-size:19px;color:var(--gold)}
+.card-no{font-size:10px;letter-spacing:.34em;color:var(--soft)}
+/* atelier story */
+.story{background:linear-gradient(180deg,transparent, var(--bone) 18%, var(--bone) 82%, transparent)}
+.story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center;max-width:1240px;margin:0 auto}
+.story h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(38px,4.8vw,64px);line-height:1.12;margin-bottom:28px}
+.story h2 i{color:var(--gold);font-weight:400}
+.story p{font-size:16.5px;line-height:1.85;color:var(--soft);margin-bottom:20px}
+.medallion{display:flex;justify-content:center}
+.medallion svg{width:min(340px,70vw);height:auto;animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1240px;margin:90px auto 0;text-align:center}
+.stat b{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(38px,4vw,56px);display:block}
+.stat span{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+.stat{border-top:1px solid var(--line);padding-top:24px}
+/* salon */
+.salon-grid{display:grid;grid-template-columns:1fr 1fr;gap:7vw;max-width:1240px;margin:0 auto;align-items:start}
+.salon-lede{font-family:'Playfair Display',serif;font-size:clamp(21px,2.4vw,28px);line-height:1.55;font-weight:400;margin-bottom:14px}
+.salon-list{list-style:none}
+.salon-list li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.salon-list li:first-child{border-top:1px solid var(--line)}
+.salon-list b{font-weight:400;color:var(--gold);font-size:13.5px;letter-spacing:.06em;text-align:right}
+.salon-note{color:var(--soft);font-size:13.5px;text-align:right}
+/* quote band */
+.band{text-align:center;padding:120px 8vw}
+.band blockquote{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(28px,4vw,48px);line-height:1.35;max-width:900px;margin:0 auto}
+.band cite{display:block;margin-top:28px;font-family:'Jost';font-style:normal;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+/* craft trio */
+.craft{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1240px;margin:64px auto 0}
+.craft div{border:1px solid var(--line);background:var(--paper);padding:28px 26px}
+.craft h4{font-family:'Playfair Display',serif;font-weight:500;font-size:19px;margin-bottom:9px}
+.craft p{font-size:14px;line-height:1.7;color:var(--soft)}
+/* heritage timeline */
+.timeline{max-width:960px;margin:0 auto}
+.tl-row{display:grid;grid-template-columns:150px 1fr;gap:40px;padding:30px 6px;border-bottom:1px solid var(--line)}
+.tl-row:first-child{border-top:1px solid var(--line)}
+.tl-year{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold);font-weight:500}
+.tl-row h3{font-family:'Playfair Display',serif;font-weight:500;font-size:22px;margin-bottom:7px}
+.tl-row p{font-size:15px;line-height:1.75;color:var(--soft)}
+.journal{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;max-width:960px;margin:80px auto 0;
+  border:1px solid var(--line);background:var(--paper);padding:40px 44px}
+.journal-lede{font-family:'Playfair Display',serif;font-size:20px;line-height:1.55;font-weight:400;max-width:440px}
+.journal-form{display:flex;gap:0;border:1px solid var(--gold-soft)}
+.journal-form input{border:none;background:transparent;padding:15px 20px;font-family:'Jost';font-size:14px;width:250px;color:var(--ink);outline:none}
+.journal-form button{border:none;background:var(--gold);color:#fff;font-family:'Jost';font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:15px 26px;cursor:pointer;transition:.3s}
+.journal-form button:hover{background:#96793f}
+/* footer */
+footer{border-top:1px solid var(--line);padding:70px 6vw 40px;background:var(--paper);position:relative;z-index:2}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.foot-grid h4{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.foot-grid a{display:block;color:var(--soft);text-decoration:none;font-size:14.5px;margin-bottom:10px;transition:color .3s}
+.foot-grid a:hover{color:var(--ink)}
+.foot-logo{font-family:'Playfair Display',serif;font-size:30px;letter-spacing:.3em}
+.foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid var(--line);padding-top:24px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.reveal{opacity:0;transform:translateY(46px)}
+@media(max-width:900px){
+  .cards{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr}.salon-grid{grid-template-columns:1fr}.craft{grid-template-columns:1fr}
+  .tl-row{grid-template-columns:1fr;gap:8px}.journal-form input{width:170px}
+  .nav-links{display:none}.hero-meta{gap:30px;flex-wrap:wrap;justify-content:center}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}.mask>span{transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="paper-canvas"></canvas>
+<nav>
+  <div class="logo">MAISON&nbsp;AUREL<em>E</em></div>
+  <div class="nav-links">
+    <a href="#collection">Collection</a><a href="#atelier">Atelier</a><a href="#maison">Maison</a>
+  </div>
+  <a class="nav-cta" href="#collection">Book a Fitting</a>
+</nav>
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-rule"></div>
+    <div class="kicker">Haute Couture · Paris · Est. 1962</div>
+    <h1>
+      <span class="mask"><span>Cut from light,</span></span>
+      <span class="mask"><span>sewn in <i>silence.</i></span></span>
+    </h1>
+    <p class="hero-sub">Gowns and tailoring composed like pages of a book — ivory silk, hand-rolled seams, and a single line of gold where the light chooses to rest.</p>
+    <a class="btn" href="#collection">View the Collection</a>
+    <div class="hero-meta">
+      <div><b>214</b>Hours per gown</div>
+      <div><b>09</b>Master artisans</div>
+      <div><b>Nº 12</b>Current collection</div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </header>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <div class="sec-head reveal">
+      <h2>Collection <i>Nº 12 — Papier</i></h2>
+      <div class="sec-tag">Spring · Summer</div>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="none"><rect width="300" height="300" fill="#f3ecdd"/><path d="M0 210 Q 90 150 160 200 T 300 170 V300 H0 Z" fill="#e9dfc9"/><path d="M0 240 Q 110 190 190 230 T 300 210 V300 H0 Z" fill="#ded0ae"/><circle cx="228" cy="70" r="34" fill="none" stroke="#b08d4f" stroke-width="1"/><circle cx="228" cy="70" r="26" fill="none" stroke="#b08d4f" stroke-width=".6"/></svg>
+        </div>
+        <h3>The Ivory Column</h3>
+        <p>Floor-length silk crêpe, draped on the stand and finished with a hand-rolled hem.</p>
+        <div class="card-row"><span class="price">€4,850</span><span class="card-no">LOOK 01</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="none"><rect width="300" height="300" fill="#f6f1e6"/><path d="M60 300 L110 60 L150 300 Z" fill="#e9dfc9"/><path d="M130 300 L185 40 L235 300 Z" fill="#ded0ae" opacity=".75"/><path d="M0 268 H300" stroke="#b08d4f" stroke-width="1"/><path d="M0 278 H300" stroke="#b08d4f" stroke-width=".5"/></svg>
+        </div>
+        <h3>Tailored in Bone</h3>
+        <p>A two-piece suit in bone wool, sculpted shoulders, one gold thread at the lapel.</p>
+        <div class="card-row"><span class="price">€3,290</span><span class="card-no">LOOK 02</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="none"><rect width="300" height="300" fill="#f1ebdf"/><path d="M150 30 C 210 110 235 190 220 270 C 170 245 130 245 80 270 C 65 190 90 110 150 30 Z" fill="#e9dfc9"/><path d="M150 30 C 185 115 198 190 190 258" fill="none" stroke="#b08d4f" stroke-width="1"/><path d="M150 30 C 115 115 102 190 110 258" fill="none" stroke="#b08d4f" stroke-width=".6"/></svg>
+        </div>
+        <h3>The Petal Gown</h3>
+        <p>Layered organza petals, each cut and curled by hand over three weeks in the atelier.</p>
+        <div class="card-row"><span class="price">€6,400</span><span class="card-no">LOOK 03</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="none"><rect width="300" height="300" fill="#f6f1e6"/><path d="M0 90 Q 150 40 300 95" fill="none" stroke="#b08d4f" stroke-width="1"/><path d="M0 120 Q 150 72 300 125" fill="none" stroke="#b08d4f" stroke-width=".6"/><path d="M0 300 C 60 210 90 150 150 120 C 210 150 240 210 300 300 Z" fill="#e9dfc9"/><path d="M150 120 V300" stroke="#ded0ae" stroke-width="1"/></svg>
+        </div>
+        <h3>Veil &amp; Column</h3>
+        <p>A sheer tulle veil over the Ivory Column — worn together, or not at all.</p>
+        <div class="card-row"><span class="price">€1,150</span><span class="card-no">LOOK 04</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="none"><rect width="300" height="300" fill="#f3ecdd"/><rect x="95" y="40" width="110" height="220" fill="#e9dfc9"/><rect x="95" y="40" width="110" height="220" fill="none" stroke="#b08d4f" stroke-width="1"/><line x1="95" y1="105" x2="205" y2="105" stroke="#b08d4f" stroke-width=".6"/><line x1="95" y1="180" x2="205" y2="180" stroke="#b08d4f" stroke-width=".6"/><circle cx="150" cy="142" r="9" fill="none" stroke="#b08d4f" stroke-width="1"/></svg>
+        </div>
+        <h3>The Paper Jacket</h3>
+        <p>Structured like a folded letter — sharp creases pressed into ivory double-faced wool.</p>
+        <div class="card-row"><span class="price">€2,780</span><span class="card-no">LOOK 05</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="none"><rect width="300" height="300" fill="#f1ebdf"/><path d="M40 300 L150 30 L260 300 Z" fill="#e9dfc9"/><path d="M88 300 L150 130 L212 300 Z" fill="#ded0ae" opacity=".8"/><path d="M150 30 V300" stroke="#b08d4f" stroke-width=".7" stroke-dasharray="3 6"/></svg>
+        </div>
+        <h3>Champagne Slip</h3>
+        <p>Bias-cut champagne silk that moves like poured light; the quietest piece we make.</p>
+        <div class="card-row"><span class="price">€1,940</span><span class="card-no">LOOK 06</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SALON -->
+  <section id="salon" style="padding-top:20px">
+    <div class="sec-head reveal">
+      <h2>Salon <i>Privé</i></h2>
+      <div class="sec-tag">By Appointment</div>
+    </div>
+    <div class="salon-grid">
+      <div class="reveal">
+        <p class="salon-lede">One client at a time. One fitter, one mirror, and the full collection brought to you in a white room above Rue de la Paix — tea first, decisions slowly.</p>
+        <p style="color:var(--soft);font-size:14.5px;line-height:1.75;max-width:430px;margin-bottom:8px">The salon opens Tuesday to Saturday, ten until six. Evenings by special arrangement, for brides and the quietly decisive.</p>
+        <a class="btn" href="#collection">Reserve the Salon</a>
+      </div>
+      <ul class="salon-list reveal">
+        <li><span>Private Fitting</span><b>90 minutes · complimentary</b></li>
+        <li><span>Bridal Consultation</span><b>Two sittings · €250, redeemable</b></li>
+        <li><span>Made-to-Measure</span><b>Three fittings · from €3,900</b></li>
+        <li><span>Archive Access</span><span class="salon-note">Collections Nº 1–11, by request</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="story" id="atelier">
+    <div class="story-grid">
+      <div class="reveal">
+        <div class="sec-tag" style="margin-bottom:20px">The Atelier</div>
+        <h2>Paper first.<br><i>Then silk.</i></h2>
+        <p>Every Aurele garment begins as a paper sculpture. Our pattern-makers fold, pin and tear full-scale paper maquettes before a single thread of silk is cut — the same patience you see drifting behind this page.</p>
+        <p>It is slower. It is quieter. And when the paper finally becomes cloth, the garment already knows how to hold light.</p>
+        <a class="btn" href="#maison">Inside the Maison</a>
+      </div>
+      <div class="medallion reveal">
+        <svg viewBox="0 0 200 200" fill="none" stroke="#b08d4f">
+          <circle cx="100" cy="100" r="96" stroke-width=".6"/>
+          <circle cx="100" cy="100" r="78" stroke-width="1"/>
+          <circle cx="100" cy="100" r="60" stroke-width=".5" stroke-dasharray="2 5"/>
+          <text x="100" y="94" text-anchor="middle" font-family="Playfair Display,serif" font-size="30" fill="#b08d4f" stroke="none" letter-spacing="4">A</text>
+          <text x="100" y="122" text-anchor="middle" font-family="Jost,sans-serif" font-size="8.5" fill="#6f6450" stroke="none" letter-spacing="3.5">MAISON AURELE</text>
+          <text x="100" y="140" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#6f6450" stroke="none" letter-spacing="3">PARIS · MCMLXII</text>
+        </svg>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="63">0</b><span>Years of the maison</span></div>
+      <div class="stat reveal"><b data-count="214">0</b><span>Hours in one gown</span></div>
+      <div class="stat reveal"><b data-count="12">0</b><span>Collections composed</span></div>
+    </div>
+    <div class="craft reveal">
+      <div><h4>Hand-Rolled Seams</h4><p>Every edge is rolled and closed by hand — a finish no machine in the world currently attempts.</p></div>
+      <div><h4>Natural Fibres Only</h4><p>Silk, wool, linen, cotton. Nothing synthetic has entered the atelier since 1962, and nothing will.</p></div>
+      <div><h4>Repairs for Life</h4><p>An Aurele garment may return to the atelier at any age, for any repair, without charge. Forever.</p></div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="band" id="maison">
+    <blockquote class="reveal">“Luxury is not what shines. It is what remains calm when everything else is shouting.”</blockquote>
+    <cite class="reveal">— Hélène Aurele, Founder</cite>
+  </section>
+  <!-- HERITAGE -->
+  <section id="heritage" style="padding-top:20px">
+    <div class="sec-head reveal">
+      <h2>Six Decades of <i>Quiet</i></h2>
+      <div class="sec-tag">The Heritage</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-row reveal"><span class="tl-year">1962</span><div><h3>A single white room</h3><p>Hélène Aurele opens a two-seamstress atelier above Rue de la Paix, with one rule: nothing leaves the room until it can hold a silence.</p></div></div>
+      <div class="tl-row reveal"><span class="tl-year">1978</span><div><h3>The paper method</h3><p>The maison formalises its paper-first process — full-scale paper maquettes before any cloth is cut. It is still taught to every apprentice today.</p></div></div>
+      <div class="tl-row reveal"><span class="tl-year">1987</span><div><h3>The master's crease</h3><p>Master tailor Auguste Renard joins from Savile Row and teaches the room his crease-pressing ritual — fifteen minutes of steam, silence, and a wooden block older than the maison.</p></div></div>
+      <div class="tl-row reveal"><span class="tl-year">1994</span><div><h3>The gold thread</h3><p>A single gold thread at the lapel becomes the maison's only signature. No logos, no monograms — one line of light, recognised across a room.</p></div></div>
+      <div class="tl-row reveal"><span class="tl-year">2016</span><div><h3>Collection Nº 1, again</h3><p>The archive reopens. Pieces from the first six collections are re-cut from their original paper patterns, unchanged.</p></div></div>
+      <div class="tl-row reveal"><span class="tl-year">2026</span><div><h3>Nº 12 — Papier</h3><p>The current collection returns to the founding material: paper itself, translated into silk, wool and light.</p></div></div>
+    </div>
+    <div class="journal reveal">
+      <div>
+        <div class="sec-tag" style="margin-bottom:12px">The Journal</div>
+        <p class="journal-lede">One letter a month — on cloth, patience, and the making of quiet things. No noise, we promise; the maison does not know how.</p>
+      </div>
+      <form class="journal-form" onsubmit="return false">
+        <input type="email" placeholder="Your email address" aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo">MAISON AURELE</div>
+      <p style="color:var(--soft);font-size:14.5px;margin-top:14px;max-width:280px;line-height:1.7">8 Rue de la Paix, Paris. Fittings by appointment, Tuesday to Saturday.</p>
+    </div>
+    <div><h4>Maison</h4><a href="#collection">Collection Nº 12</a><a href="#atelier">The Atelier</a><a href="#maison">Philosophy</a></div>
+    <div><h4>Client Care</h4><a href="#">Book a Fitting</a><a href="#">Alterations</a><a href="#">Shipping &amp; Returns</a></div>
+    <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">Journal</a></div>
+  </div>
+  <div class="foot-base"><span>© 2026 Maison Aurele</span><span>Paper Atelier — Concept A</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- THREE: drifting paper leaves + gold medallion ring ---------- */
+  var leaves = [], ring = null, cam = null, rend = null, scene = null, scrollP = 0;
+  try{
+    if(window.THREE && !reduce){
+      var cv = document.getElementById('paper-canvas');
+      rend = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+      rend.setPixelRatio(Math.min(window.devicePixelRatio,1.6));
+      rend.setSize(innerWidth, innerHeight);
+      rend.shadowMap.enabled = true;
+      rend.shadowMap.type = THREE.PCFSoftShadowMap;
+      scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xfaf7f1, 12, 30);
+      cam = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, .1, 100);
+      cam.position.set(0, 0, 11);
+
+      scene.add(new THREE.AmbientLight(0xfff6e6, 1.15));
+      var sun = new THREE.DirectionalLight(0xffffff, 1.6);
+      sun.position.set(6, 9, 7); sun.castShadow = true;
+      sun.shadow.mapSize.set(1024,1024);
+      scene.add(sun);
+      var fill = new THREE.DirectionalLight(0xf3e7cf, .5);
+      fill.position.set(-7,-3,4); scene.add(fill);
+
+      /* environment reflections for the gold */
+      var pmrem = new THREE.PMREMGenerator(rend);
+      var envScene = new THREE.Scene();
+      var mk = function(c,x,y,z,s){ var m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),
+        new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); envScene.add(m); };
+      mk(0xffffff,0,6,4,10); mk(0xf3e2bb,-6,1,3,7); mk(0xd9c9a3,6,-2,2,6); mk(0xffffff,0,-6,5,9);
+      scene.environment = pmrem.fromScene(envScene,.04).texture;
+
+      /* shadow-catcher backdrop */
+      var back = new THREE.Mesh(new THREE.PlaneGeometry(60,40),
+        new THREE.ShadowMaterial({opacity:.10}));
+      back.position.z = -7; back.receiveShadow = true; scene.add(back);
+
+      /* paper leaves: bent planes */
+      var paperMat = new THREE.MeshStandardMaterial({color:0xfffdf6, roughness:.92, metalness:0, side:THREE.DoubleSide});
+      var boneMat  = new THREE.MeshStandardMaterial({color:0xf3ecdd, roughness:.95, metalness:0, side:THREE.DoubleSide});
+      for(var i=0;i<15;i++){
+        var w = 2.2 + Math.random()*2.6, h = w*(1.2+Math.random()*.5);
+        var geo = new THREE.PlaneGeometry(w,h,8,8);
+        var pos = geo.attributes.position, bend = .25+Math.random()*.4;
+        for(var v=0;v<pos.count;v++){
+          var x = pos.getX(v);
+          pos.setZ(v, Math.sin((x/w+.5)*Math.PI)*bend*.4 - (x*x)/(w*w)*bend);
+        }
+        geo.computeVertexNormals();
+        var leaf = new THREE.Mesh(geo, i%3===0?boneMat:paperMat);
+        leaf.castShadow = true; leaf.receiveShadow = true;
+        leaf.position.set((Math.random()-.5)*17, (Math.random()-.5)*10, -2-Math.random()*4.5);
+        leaf.rotation.set(Math.random()*.9-.45, Math.random()*.9-.45, Math.random()*.6-.3);
+        leaf.userData = {ph:Math.random()*6.28, sp:.12+Math.random()*.22, rs:(Math.random()-.5)*.0016,
+                        bx:leaf.position.x, by:leaf.position.y, rz:leaf.rotation.z};
+        scene.add(leaf); leaves.push(leaf);
+      }
+      /* the gold medallion ring — the one warm object */
+      ring = new THREE.Mesh(new THREE.TorusGeometry(1.55,.028,16,140),
+        new THREE.MeshStandardMaterial({color:0xb08d4f, metalness:1, roughness:.22, envMapIntensity:1.3}));
+      ring.position.set(4.6, 1.4, -1); ring.rotation.x = .35;
+      scene.add(ring);
+
+      addEventListener('resize', function(){
+        rend.setSize(innerWidth, innerHeight);
+        cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
+      });
+      addEventListener('scroll', function(){
+        scrollP = Math.min(scrollY / innerHeight, 1.4);
+      }, {passive:true});
+
+      var t = 0;
+      (function animate(){
+        requestAnimationFrame(animate);
+        t += .008;
+        leaves.forEach(function(l){
+          l.position.y = l.userData.by + Math.sin(t*l.userData.sp*3 + l.userData.ph)*.38;
+          l.position.x = l.userData.bx + Math.cos(t*l.userData.sp*2 + l.userData.ph)*.22;
+          l.rotation.z = l.userData.rz + Math.sin(t*.3 + l.userData.ph)*.06;
+          l.rotation.y += l.userData.rs;
+        });
+        if(ring){ ring.rotation.z = t*.12; ring.position.y = 1.4 + Math.sin(t*.5)*.16 - scrollP*1.2; }
+        /* gentle scroll dolly — the camera breathes forward */
+        cam.position.z = 11 - scrollP*2.4;
+        cam.position.y = -scrollP*.7;
+        cam.lookAt(0, -scrollP*.4, 0);
+        rend.render(scene, cam);
+      })();
+    }
+  }catch(e){ /* paper world is an enhancement, page stands alone */ }
+
+  /* ---------- GSAP: slow elegant reveals ---------- */
+  if(window.gsap && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('.mask > span', {y:0, duration:1.5, ease:'power4.out', stagger:.16, delay:.25});
+    gsap.utils.toArray('.reveal').forEach(function(el){
+      gsap.to(el, {opacity:1, y:0, duration:1.4, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 86%'}});
+    });
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target = +el.getAttribute('data-count'), obj = {v:0};
+      gsap.to(obj, {v:target, duration:2.2, ease:'power2.out',
+        scrollTrigger:{trigger:el, start:'top 90%'},
+        onUpdate:function(){ el.textContent = Math.round(obj.v); }});
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; });
+    document.querySelectorAll('.mask > span').forEach(function(el){ el.style.transform='none'; });
+    document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = el.getAttribute('data-count'); });
+  }
+})();
+</script>
+</body>
+</html>

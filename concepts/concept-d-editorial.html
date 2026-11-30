@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR STUDIO — Editorial Design &amp; Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050505; --white:#f5f3ee; --gold:#E4B504; --grey:#171716; --mid:#8a877e; --line:#2a2a28;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Archivo',sans-serif;overflow-x:hidden}
+::selection{background:var(--gold);color:#000}
+body::after{content:"";position:fixed;inset:-50%;z-index:2000;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 8s steps(5) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(3%,-3%)}75%{transform:translate(-2%,3%)}}
+#cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--gold);
+  z-index:3000;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .25s,height .25s}
+#cursor.big{width:56px;height:56px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:20px 3.5vw;border-bottom:1px solid var(--line);background:rgba(5,5,5,.82);backdrop-filter:blur(8px)}
+.logo{font-weight:900;font-size:21px;letter-spacing:.02em}
+.logo sup{color:var(--gold);font-size:10px;letter-spacing:.2em;margin-left:6px}
+.nav-links{display:flex;gap:34px;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.14em}
+.nav-links a{color:var(--mid);text-decoration:none;transition:color .25s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a b{color:var(--gold);font-weight:400}
+.nav-cta{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.14em;color:var(--black);background:var(--white);
+  padding:11px 20px;text-decoration:none;transition:.25s}
+.nav-cta:hover{background:var(--gold)}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 3.5vw 0;position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;margin-bottom:4vh}
+.hero-note{font-family:'Space Mono',monospace;font-size:12px;line-height:2;color:var(--mid);max-width:330px}
+.hero-note b{color:var(--gold);font-weight:400}
+.hero-note strong{color:var(--white);font-weight:400}
+.hero h1{font-weight:900;font-size:clamp(64px,13.2vw,208px);line-height:.88;letter-spacing:-.015em;text-transform:uppercase}
+.hero h1 .hollow{color:transparent;-webkit-text-stroke:2px var(--white)}
+.hero h1 .gold{color:var(--gold)}
+.mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.mask>span{display:block;transform:translateY(112%)}
+.hero-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  border-top:1px solid var(--line);margin-top:5vh;padding:22px 0 26px;
+  font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.14em;color:var(--mid)}
+.hero-bar b{color:var(--white);font-weight:400}
+.hero-bar .dot{color:var(--gold)}
+/* velocity marquee */
+.vmarquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--black)}
+.vmq{display:flex;width:max-content;will-change:transform}
+.vmq span{font-weight:800;font-size:clamp(26px,3.6vw,46px);text-transform:uppercase;letter-spacing:.01em;padding:0 30px;white-space:nowrap;line-height:1}
+.vmq .o{color:transparent;-webkit-text-stroke:1.3px var(--white)}
+.vmq .g{color:var(--gold)}
+.vmarquee.flip .vmq span{font-family:'Archivo Narrow',sans-serif;font-weight:700}
+/* sections */
+section{padding:110px 3.5vw}
+.sec-label{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+/* manifesto */
+.manifesto h2{font-weight:800;font-size:clamp(34px,5.2vw,76px);line-height:1.04;letter-spacing:-.01em;max-width:1150px}
+.manifesto h2 .dim{color:#3d3d3a}
+.manifesto h2 .u{border-bottom:4px solid var(--gold)}
+.manifesto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border:1px solid var(--line)}
+.mcell{padding:34px 30px;border-right:1px solid var(--line)}
+.mcell:last-child{border-right:none}
+.mcell b{font-family:'Space Mono',monospace;font-size:12px;color:var(--gold);font-weight:400;display:block;margin-bottom:16px}
+.mcell h3{font-size:21px;font-weight:700;margin-bottom:10px}
+.mcell p{font-size:14.5px;line-height:1.7;color:var(--mid)}
+/* work index */
+.work-row{display:grid;grid-template-columns:110px 1fr 300px 130px;gap:28px;align-items:center;
+  padding:30px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--white);position:relative;transition:background .3s}
+.work-row:first-of-type{border-top:1px solid var(--line)}
+.work-row:hover{background:#0b0b0a}
+.work-no{font-weight:900;font-size:clamp(38px,4.6vw,64px);color:transparent;-webkit-text-stroke:1.4px #4a4a46;line-height:1;transition:.35s}
+.work-row:hover .work-no{color:var(--gold);-webkit-text-stroke:1.4px var(--gold)}
+.work-title h3{font-size:clamp(24px,2.8vw,38px);font-weight:800;text-transform:uppercase;line-height:1.05}
+.work-title p{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--mid);letter-spacing:.12em;margin-top:9px}
+.work-title p b{color:var(--gold);font-weight:400}
+.work-art{height:130px;overflow:hidden;position:relative}
+.work-art .art{position:absolute;inset:0;filter:grayscale(1) contrast(1.15);transform:scale(1.02);
+  transition:filter .55s cubic-bezier(.19,1,.22,1),transform .8s cubic-bezier(.19,1,.22,1)}
+.work-row:hover .art{filter:grayscale(0) contrast(1);transform:scale(1.12) rotate(-1deg)}
+.work-year{font-family:'Space Mono',monospace;font-size:13px;color:var(--mid);text-align:right}
+.work-year b{display:block;color:var(--gold);font-weight:400;font-size:15px;margin-bottom:5px}
+/* capabilities */
+.caps{border-top:1px solid var(--line)}
+.cap{display:grid;grid-template-columns:90px 1fr auto;gap:26px;align-items:baseline;padding:28px 10px;border-bottom:1px solid var(--line)}
+.cap-no{font-family:'Space Mono',monospace;color:var(--gold);font-size:13px}
+.cap h3{font-size:clamp(22px,3vw,36px);font-weight:800;text-transform:uppercase}
+.cap p{color:var(--mid);font-size:13.5px;font-family:'Space Mono',monospace;letter-spacing:.06em;text-align:right}
+/* numbers */
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.num{padding:38px 30px;border-right:1px solid var(--line)}
+.num:last-child{border-right:none}
+.num b{font-weight:900;font-size:clamp(48px,6vw,88px);line-height:1;display:block}
+.num b i{color:var(--gold);font-style:normal}
+.num span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--mid);text-transform:uppercase;display:block;margin-top:12px}
+/* process */
+.process{border-top:1px solid var(--line)}
+.proc{display:grid;grid-template-columns:110px 1fr auto;gap:28px;align-items:baseline;padding:30px 10px;border-bottom:1px solid var(--line);transition:background .3s}
+.proc:hover{background:#0b0b0a}
+.proc-no{font-weight:900;font-size:30px;color:transparent;-webkit-text-stroke:1.3px #4a4a46}
+.proc:hover .proc-no{color:var(--gold);-webkit-text-stroke:1.3px var(--gold)}
+.proc h3{font-size:clamp(21px,2.6vw,32px);font-weight:800;text-transform:uppercase;margin-bottom:8px}
+.proc p{color:var(--mid);font-size:14.5px;line-height:1.7;max-width:640px}
+.proc-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
+/* clients + awards */
+.clients{display:flex;flex-wrap:wrap;gap:14px 0;border:1px solid var(--line);padding:10px 0}
+.clients span{font-weight:800;font-size:clamp(19px,2.4vw,30px);text-transform:uppercase;padding:12px 26px;color:#3d3d3a;transition:color .3s;cursor:default}
+.clients span:hover{color:var(--white)}
+.awards{margin-top:56px;border-top:1px solid var(--line)}
+.award{display:grid;grid-template-columns:90px 1fr auto;gap:26px;align-items:baseline;padding:22px 10px;border-bottom:1px solid var(--line);
+  font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mid);letter-spacing:.08em}
+.award b{font-family:'Archivo',sans-serif;font-size:19px;font-weight:800;color:var(--white);letter-spacing:0;text-transform:uppercase}
+.award-for{text-align:right}
+/* press */
+.press-row{display:grid;grid-template-columns:1fr 240px;gap:30px;align-items:baseline;padding:34px 10px;border-bottom:1px solid var(--line)}
+.press-row:first-of-type{border-top:1px solid var(--line)}
+.press-row blockquote{font-size:clamp(22px,3vw,36px);font-weight:700;line-height:1.3;letter-spacing:-.005em}
+.press-row cite{font-family:'Space Mono',monospace;font-style:normal;font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-align:right}
+.colophon{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;border:1px solid var(--line);padding:38px 40px}
+.colophon p{font-size:15px;line-height:1.8;color:var(--mid)}
+.colophon b{color:var(--white)}
+/* house rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.rule{padding:30px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rule:nth-child(even){border-right:none}
+.rule:nth-child(n+5){border-bottom:none}
+.rule span{font-family:'Space Mono',monospace;font-size:12px;color:var(--gold);display:block;margin-bottom:13px}
+.rule p{font-size:15px;line-height:1.7;color:var(--mid)}
+.rule p b{color:var(--white)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:80px 3.5vw 36px;background:#030303}
+.foot-cta{font-weight:900;font-size:clamp(44px,8.4vw,124px);line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
+.foot-cta a{color:var(--white);text-decoration:none}
+.foot-cta a:hover{color:var(--gold)}
+.foot-cta .hollow{color:transparent;-webkit-text-stroke:2px var(--white)}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin:64px 0 48px;
+  font-family:'Space Mono',monospace;font-size:12px;line-height:2.1;color:var(--mid)}
+.foot-grid a{color:var(--mid);text-decoration:none;display:block}
+.foot-grid a:hover{color:var(--gold)}
+.foot-grid h4{color:var(--white);font-size:11px;letter-spacing:.22em;margin-bottom:12px;font-weight:700}
+.foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:22px;
+  font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--mid);text-transform:uppercase}
+.foot-base b{color:var(--gold);font-weight:400}
+.reveal{opacity:0;transform:translateY(38px)}
+@media(max-width:1020px){
+  .work-row{grid-template-columns:70px 1fr 110px}.work-art{display:none}
+  .proc{grid-template-columns:60px 1fr}.proc-tag{display:none}
+  .award{grid-template-columns:60px 1fr}.award-for{display:none}
+  .rules{grid-template-columns:1fr}.rule{border-right:none}.rule:nth-child(n+5){border-bottom:1px solid var(--line)}.rule:last-child{border-bottom:none}
+  .manifesto-grid{grid-template-columns:1fr}.mcell{border-right:none;border-bottom:1px solid var(--line)}
+  .numbers{grid-template-columns:1fr 1fr}.num{border-bottom:1px solid var(--line)}
+  .cap{grid-template-columns:50px 1fr}.cap p{display:none}
+  .press-row{grid-template-columns:1fr}.press-row cite{text-align:left}
+  .colophon{grid-template-columns:1fr}
+}
+@media(max-width:640px){.nav-links{display:none}.numbers{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}.mask>span{transform:none}#cursor{display:none}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<nav>
+  <div class="logo">NOIR<sup>STUDIO</sup></div>
+  <div class="nav-links">
+    <a href="#work"><b>01</b> WORK</a><a href="#manifesto"><b>02</b> MANIFESTO</a><a href="#caps"><b>03</b> CAPABILITIES</a>
+  </div>
+  <a class="nav-cta" href="#contact">START A PROJECT</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-top">
+    <p class="hero-note">Independent design studio.<br><strong>Editorial systems, brand direction</strong><br>&amp; interfaces in black, white —<br><b>and one gold.</b></p>
+    <p class="hero-note" style="text-align:right">EST. 2016<br><strong>BERLIN — NEW YORK</strong><br>34 PEOPLE, 0 ACCOUNT MANAGERS</p>
+  </div>
+  <h1>
+    <span class="mask"><span>Design</span></span>
+    <span class="mask"><span class="hollow">Is The</span></span>
+    <span class="mask"><span><span class="gold">Loudest</span> Voice</span></span>
+  </h1>
+  <div class="hero-bar">
+    <span><b>[ Nº 10 ]</b> — TENTH YEAR OF PRINT &amp; PIXELS</span>
+    <span class="dot">●</span><span>SCROLL FOR THE INDEX</span>
+    <span class="dot">●</span><span><b>AVAILABLE Q3 2026</b></span>
+  </div>
+</header>
+
+<!-- VELOCITY MARQUEE -->
+<div class="vmarquee"><div class="vmq" id="vmq1"></div></div>
+<div class="vmarquee flip"><div class="vmq" id="vmq2"></div></div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="sec-label reveal">[ 02 — MANIFESTO ]</div>
+  <h2 class="reveal">We remove everything <span class="dim">that is not the idea,</span> until only the idea <span class="u">remains —</span> set in type large enough to be heard across the street.</h2>
+  <div class="manifesto-grid">
+    <div class="mcell reveal"><b>PRINCIPLE / 01</b><h3>Type Is The Image</h3><p>When the words are strong enough, decoration is an apology. We set headlines like headlines — enormous, honest, unmissable.</p></div>
+    <div class="mcell reveal"><b>PRINCIPLE / 02</b><h3>Two Colors, No Fear</h3><p>Black and white carry every argument. Gold appears once per page — for the price, the name, the point. Scarcity is the luxury.</p></div>
+    <div class="mcell reveal"><b>PRINCIPLE / 03</b><h3>Motion With Manners</h3><p>Nothing moves without meaning it. A line rises, a number lands, an image breathes. Fifty effects is zero effects.</p></div>
+  </div>
+</section>
+
+<!-- WORK INDEX -->
+<section id="work" style="padding-top:30px">
+  <div class="sec-label reveal">[ 01 — SELECTED WORK · 2023–2026 ]</div>
+  <a class="work-row reveal" href="#">
+    <div class="work-no">01</div>
+    <div class="work-title"><h3>Atlas Quarterly</h3><p><b>[ MAGAZINE ]</b> — EDITORIAL SYSTEM · 148 PAGES · PRINT + DIGITAL</p></div>
+    <div class="work-art"><div class="art" style="background:linear-gradient(120deg,#e4b504,#f5f3ee 55%,#171716)"></div></div>
+    <div class="work-year"><b>€48</b>ISSUE Nº 09 · 2026</div>
+  </a>
+  <a class="work-row reveal" href="#">
+    <div class="work-no">02</div>
+    <div class="work-title"><h3>Kessler Bank</h3><p><b>[ IDENTITY ]</b> — REBRAND · TYPE SYSTEM · 212-YEAR-OLD INSTITUTION</p></div>
+    <div class="work-art"><div class="art" style="background:repeating-linear-gradient(45deg,#f5f3ee 0 14px,#171716 14px 28px)"></div></div>
+    <div class="work-year"><b>2025</b>BRAND OF THE YEAR</div>
+  </a>
+  <a class="work-row reveal" href="#">
+    <div class="work-no">03</div>
+    <div class="work-title"><h3>Offcut Fashion Week</h3><p><b>[ CAMPAIGN ]</b> — POSTERS · MOTION · 40M IMPRESSIONS</p></div>
+    <div class="work-art"><div class="art" style="background:radial-gradient(circle at 30% 40%,#f5f3ee,#8a877e 45%,#050505 78%)"></div></div>
+    <div class="work-year"><b>2025</b>D&amp;AD PENCIL</div>
+  </a>
+  <a class="work-row reveal" href="#">
+    <div class="work-no">04</div>
+    <div class="work-title"><h3>Monochrome Hotels</h3><p><b>[ DIGITAL ]</b> — BOOKING EXPERIENCE · 14 PROPERTIES · +61% DIRECT SALES</p></div>
+    <div class="work-art"><div class="art" style="background:linear-gradient(180deg,#f5f3ee 0 49%,#050505 49% 100%)"></div></div>
+    <div class="work-year"><b>2024</b>SITE OF THE DAY</div>
+  </a>
+  <a class="work-row reveal" href="#">
+    <div class="work-no">05</div>
+    <div class="work-title"><h3>The Quiet Loud Book</h3><p><b>[ PUBLISHING ]</b> — 320 PAGES · CLOTH + GOLD FOIL · SOLD OUT IN 11 DAYS</p></div>
+    <div class="work-art"><div class="art" style="background:conic-gradient(from 210deg,#171716,#f5f3ee,#171716,#e4b504,#171716)"></div></div>
+    <div class="work-year"><b>€120</b>FIRST EDITION · 2024</div>
+  </a>
+  <a class="work-row reveal" href="#">
+    <div class="work-no">06</div>
+    <div class="work-title"><h3>Verbatim News</h3><p><b>[ PRODUCT ]</b> — NEWS APP · TYPE-ONLY INTERFACE · 900K READERS</p></div>
+    <div class="work-art"><div class="art" style="background:repeating-linear-gradient(0deg,#050505 0 10px,#f5f3ee 10px 12px,#050505 12px 30px)"></div></div>
+    <div class="work-year"><b>2023</b>APP OF THE YEAR</div>
+  </a>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="caps" style="padding-top:30px">
+  <div class="sec-label reveal">[ 03 — CAPABILITIES ]</div>
+  <div class="caps">
+    <div class="cap reveal"><span class="cap-no">/ 01</span><h3>Editorial Design</h3><p>MAGAZINES · BOOKS · ANNUAL REPORTS</p></div>
+    <div class="cap reveal"><span class="cap-no">/ 02</span><h3>Brand Direction</h3><p>IDENTITY · TYPE SYSTEMS · GUIDELINES</p></div>
+    <div class="cap reveal"><span class="cap-no">/ 03</span><h3>Digital Experiences</h3><p>SITES · APPS · E-COMMERCE</p></div>
+    <div class="cap reveal"><span class="cap-no">/ 04</span><h3>Motion &amp; Film Titles</h3><p>KINETIC TYPE · CREDITS · SOCIAL</p></div>
+  </div>
+  <div class="numbers" style="margin-top:70px">
+    <div class="num reveal"><b><span data-count="10">0</span><i>y</i></b><span>Years Running</span></div>
+    <div class="num reveal"><b><span data-count="186">0</span></b><span>Projects Shipped</span></div>
+    <div class="num reveal"><b><span data-count="27">0</span></b><span>International Awards</span></div>
+    <div class="num reveal"><b><span data-count="2">0</span></b><span>Colors Used</span></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="padding-top:30px">
+  <div class="sec-label reveal">[ 04 — HOW A PROJECT MOVES ]</div>
+  <div class="process">
+    <div class="proc reveal"><span class="proc-no">W1</span><div><h3>The Brief, Interrogated</h3><p>One week of questions before a single sketch. Most briefs arrive asking for the wrong thing beautifully. We find the right thing first.</p></div><span class="proc-tag">NO DECK THEATRE</span></div>
+    <div class="proc reveal"><span class="proc-no">W2–3</span><div><h3>Type Before Pictures</h3><p>The voice of the project is set in type first — size, weight, rhythm. If it doesn't work in black and white at 200pt, it doesn't work.</p></div><span class="proc-tag">PRINT-PROOF FIRST</span></div>
+    <div class="proc reveal"><span class="proc-no">W4–6</span><div><h3>The System, Built</h3><p>Grids, rules and components that survive contact with real content — and with the client's least careful employee.</p></div><span class="proc-tag">186 SYSTEMS SHIPPED</span></div>
+    <div class="proc reveal"><span class="proc-no">W7</span><div><h3>Motion, Sparingly</h3><p>Movement is added last and removed twice. What remains is the signature: one rise, one river of type, one image breathing.</p></div><span class="proc-tag">ONE SIGNATURE MOVE</span></div>
+    <div class="proc reveal"><span class="proc-no">W8</span><div><h3>Handover, In Person</h3><p>We fly the system to the client and teach it face to face. A brand that needs its studio forever is a hostage situation, not a service.</p></div><span class="proc-tag">YOU OWN IT, FULLY</span></div>
+  </div>
+</section>
+
+<!-- CLIENTS + RECOGNITION -->
+<section id="clients" style="padding-top:10px">
+  <div class="sec-label reveal">[ 05 — CLIENT INDEX · SELECTED ]</div>
+  <div class="clients reveal">
+    <span>ATLAS QUARTERLY</span><span>KESSLER BANK</span><span>OFFCUT FW</span><span>MONOCHROME HOTELS</span>
+    <span>VERBATIM NEWS</span><span>HALDEN MUSEUM</span><span>STUDIO BRENNER</span><span>NORD/LUFT AIR</span>
+    <span>PIANO &amp; CO.</span><span>THE DAILY LEDGER</span><span>FORMA CERAMICS</span><span>OST FILM ARCHIVE</span>
+    <span>KANAL RADIO</span><span>BRUT BAKERY GROUP</span><span>VELDT CYCLES</span><span>ARGENT ARCHITECTS</span>
+  </div>
+  <p class="reveal" style="font-family:'Space Mono',monospace;font-size:12px;line-height:2;color:var(--mid);margin-top:22px;letter-spacing:.06em">
+    FULL INDEX AVAILABLE ON REQUEST — 186 ENGAGEMENTS SINCE 2016. <span style="color:var(--gold)">41 OF THEM CAME BACK FOR A SECOND.</span> THAT RATIO IS THE ONLY MARKETING DEPARTMENT WE HAVE EVER FUNDED.</p>
+  <div class="awards">
+    <div class="award reveal"><span>2026</span><b>Site of the Day ×3</b><span class="award-for">Monochrome Hotels · Offcut FW · Verbatim</span></div>
+    <div class="award reveal"><span>2025</span><b>D&amp;AD Graphite Pencil</b><span class="award-for">Offcut Fashion Week — Campaign</span></div>
+    <div class="award reveal"><span>2025</span><b>Brand of the Year, Finance</b><span class="award-for">Kessler Bank — Identity</span></div>
+    <div class="award reveal"><span>2024</span><b>European Design Award, Gold</b><span class="award-for">The Quiet Loud Book — Publishing</span></div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section id="press" style="padding-top:10px">
+  <div class="sec-label reveal">[ 06 — SAID ABOUT US, IN PRINT ]</div>
+  <div class="press-row reveal">
+    <blockquote>“Noir is what happens when a studio trusts typography the way cathedrals trusted stone.”</blockquote>
+    <cite>PRINT CULTURE REVIEW — 2026</cite>
+  </div>
+  <div class="press-row reveal">
+    <blockquote>“They removed the photographs from a hotel website and bookings went up sixty-one percent. That is not minimalism. That is nerve.”</blockquote>
+    <cite>DESIGN WEEK — 2025</cite>
+  </div>
+  <div class="press-row reveal">
+    <blockquote>“Every young designer in Berlin is copying the gold full stop. Only Noir knows why it is there.”</blockquote>
+    <cite>PAGE MAGAZINE — 2025</cite>
+  </div>
+  <div class="press-row reveal">
+    <blockquote>“A Noir index page reads like a table of contents for a book you suddenly need to own. Nobody else in Europe designs lists like this.”</blockquote>
+    <cite>EYE MAGAZINE — 2024</cite>
+  </div>
+  <div class="press-row reveal">
+    <blockquote>“Restraint is easy to describe and brutal to practice. Noir practices it at 200 points, in public, every single week.”</blockquote>
+    <cite>COMMUNICATION ARTS — 2024</cite>
+  </div>
+  <div class="colophon reveal">
+    <p><b>COLOPHON —</b> This page was set in Archivo and Space Mono, built on a twelve-column grid, and stripped of eleven drafts, four gradients and one very expensive photograph before it was allowed to exist. The gold you have seen appears exactly nine times. Each one is load-bearing.</p>
+    <p>We believe a website, like a front page, should be readable from across the room and worth reading up close. If yours currently fails the first test, the second rarely matters. <b>That is the entire pitch.</b></p>
+  </div>
+</section>
+
+<!-- HOUSE RULES -->
+<section id="rules" style="padding-top:10px">
+  <div class="sec-label reveal">[ 07 — RULES OF THE HOUSE ]</div>
+  <div class="rules">
+    <div class="rule reveal"><span>R—01</span><p><b>One idea per page.</b> If a layout argues two things, it argues neither. We choose, then we delete.</p></div>
+    <div class="rule reveal"><span>R—02</span><p><b>Never decorate a weak headline.</b> Rewrite it. Then rewrite it again. The third version is usually the first honest one.</p></div>
+    <div class="rule reveal"><span>R—03</span><p><b>Gold is a full stop, not a wallpaper.</b> It ends sentences. The moment it starts covering walls, it stops meaning anything.</p></div>
+    <div class="rule reveal"><span>R—04</span><p><b>Motion must survive the mute test.</b> If the animation still makes sense with the sound of the room around it, it stays. Otherwise it was noise.</p></div>
+    <div class="rule reveal"><span>R—05</span><p><b>Ship the index, not the brochure.</b> People scan, judge and decide in that order. We design for the scan, earn the read.</p></div>
+    <div class="rule reveal"><span>R—06</span><p><b>The client owns the system.</b> Fonts, files, rules, rationale — everything transfers. A studio you cannot leave is not a studio.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="sec-label reveal">[ 08 — CONTACT ]</div>
+  <div class="foot-cta reveal">
+    <a href="#">Say It<br><span class="hollow">Loud —</span><br>Work With Us</a>
+  </div>
+  <div class="foot-grid">
+    <div><h4>STUDIO</h4><a href="#">Torstraße 101</a><a href="#">10119 Berlin</a><a href="#">hello@noir.studio</a></div>
+    <div><h4>SITEMAP</h4><a href="#work">Work</a><a href="#manifesto">Manifesto</a><a href="#caps">Capabilities</a></div>
+    <div><h4>SOCIAL</h4><a href="#">Instagram</a><a href="#">Behance</a><a href="#">Are.na</a></div>
+    <div><h4>NEW BUSINESS</h4><a href="#">Brief Us</a><a href="#">Rate Card — <span style="color:var(--gold)">from €18k</span></a><a href="#">Press Kit</a></div>
+    <div><h4>ELSEWHERE</h4><a href="#">The Index — Quarterly</a><a href="#">Type Specimens</a><a href="#">Studio Visits, Monthly</a></div>
+  </div>
+  <div class="foot-base"><span>© 2026 Noir Studio GmbH</span><span>Editorial Noir — <b>Concept D</b></span><span>Set in Archivo · Printed on pixels</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* custom cursor dot */
+  var cur = document.getElementById('cursor');
+  if(cur && !reduce && matchMedia('(pointer:fine)').matches){
+    var cx = -100, cy = -100, tx = -100, ty = -100;
+    addEventListener('mousemove', function(e){ tx = e.clientX; ty = e.clientY; }, {passive:true});
+    (function loop(){ cx += (tx-cx)*.2; cy += (ty-cy)*.2;
+      cur.style.left = cx+'px'; cur.style.top = cy+'px'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a, .work-row').forEach(function(el){
+      el.addEventListener('mouseenter', function(){ cur.classList.add('big'); });
+      el.addEventListener('mouseleave', function(){ cur.classList.remove('big'); });
+    });
+  } else if(cur){ cur.style.display = 'none'; }
+
+  /* marquee content */
+  var t1 = 'EDITORIAL <span class="o">NOIR</span> <span class="g">✳</span> KINETIC TYPE <span class="o">NOIR</span> <span class="g">✳</span> ';
+  document.getElementById('vmq1').innerHTML = '<span>' + t1.repeat(3) + '</span><span>' + t1.repeat(3) + '</span>';
+  var t2 = 'BLACK — WHITE — ONE GOLD — ';
+  document.getElementById('vmq2').innerHTML = '<span>' + t2.repeat(4) + '</span><span>' + t2.repeat(4) + '</span>';
+
+  if(window.gsap && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* hero line-mask stagger — the signature reveal */
+    gsap.to('.mask > span', {y:0, duration:1.15, ease:'power4.out', stagger:.11, delay:.2});
+    gsap.from('.hero-note', {y:24, opacity:0, duration:.9, ease:'power3.out', stagger:.15, delay:.35});
+    gsap.from('.hero-bar', {opacity:0, duration:1, delay:1});
+
+    gsap.utils.toArray('.reveal').forEach(function(el){
+      gsap.to(el, {opacity:1, y:0, duration:1, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 88%'}});
+    });
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target = +el.getAttribute('data-count'), obj = {v:0};
+      gsap.to(obj, {v:target, duration:1.6, ease:'power2.out',
+        scrollTrigger:{trigger:el, start:'top 92%'},
+        onUpdate:function(){ el.textContent = Math.round(obj.v); }});
+    });
+
+    /* velocity marquees — scroll speed feeds the type river */
+    function vMarquee(id, dir){
+      var el = document.getElementById(id);
+      var tween = gsap.to(el, {xPercent:dir*-50, ease:'none', duration:22, repeat:-1});
+      var current = 1;
+      ScrollTrigger.create({
+        onUpdate:function(self){
+          var v = gsap.utils.clamp(-3.2, 3.2, self.getVelocity()/-280);
+          var target = 1 + Math.abs(v)*1.6;
+          if(target !== current){ current = target; gsap.to(tween, {timeScale:target, duration:.4, overwrite:true}); }
+        }
+      });
+      return tween;
+    }
+    vMarquee('vmq1', 1);
+    vMarquee('vmq2', -1);
+
+    /* headlines skew a touch with scroll velocity, then settle */
+    var proxy = {skew:0}, setter = gsap.quickSetter('.work-title h3', 'skewX', 'deg'),
+        clampS = gsap.utils.clamp(-5, 5);
+    ScrollTrigger.create({ onUpdate:function(self){
+      var s = clampS(self.getVelocity()/-320);
+      if(Math.abs(s) > Math.abs(proxy.skew)){
+        proxy.skew = s;
+        gsap.to(proxy, {skew:0, duration:.8, ease:'power3', overwrite:true,
+          onUpdate:function(){ setter(proxy.skew); }});
+      }
+    }});
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; });
+    document.querySelectorAll('.mask > span').forEach(function(el){ el.style.transform='none'; });
+    document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = el.getAttribute('data-count'); });
+    /* static fallback: duplicate marquee stays put */
+  }
+})();
+</script>
+</body>
+</html>

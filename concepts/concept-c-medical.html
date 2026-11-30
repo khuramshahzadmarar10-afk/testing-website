@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMEN CARE — Health, in a Clearer Light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10333c; --ink2:#3d5a62; --teal:#0e7c86; --teal-d:#0a5c64; --warm:#ff9e5e;
+  --glass:rgba(255,255,255,.55); --glass-brd:rgba(255,255,255,.75);
+  --shadow:0 24px 50px -24px rgba(14,90,100,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;color:var(--ink);overflow-x:hidden;
+  background:linear-gradient(160deg,#e8f6f7 0%,#f4fbfb 42%,#e3f2f4 78%,#eef8f6 100%);min-height:100vh}
+::selection{background:var(--teal);color:#fff}
+body::after{content:"";position:fixed;inset:-50%;z-index:2000;pointer-events:none;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 10s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
+#glass-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:2}
+/* nav */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:100;width:min(1180px,92vw);
+  display:flex;justify-content:space-between;align-items:center;padding:14px 26px;border-radius:999px;
+  background:rgba(255,255,255,.6);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid var(--glass-brd);box-shadow:0 14px 34px -18px rgba(14,90,100,.35)}
+.logo{font-weight:800;font-size:19px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.logo-dot{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9ae,var(--warm) 60%,#f07f3c);box-shadow:0 0 14px rgba(255,158,94,.8)}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:32px;font-size:13.5px;font-weight:600}
+.nav-links a{color:var(--ink2);text-decoration:none;transition:color .25s}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{background:var(--teal);color:#fff;font-weight:700;font-size:13px;padding:11px 22px;border-radius:999px;text-decoration:none;transition:.3s;box-shadow:0 10px 22px -10px rgba(14,124,134,.7)}
+.nav-cta:hover{background:var(--teal-d);transform:translateY(-1px)}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:170px 6vw 100px}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--glass);border:1px solid var(--glass-brd);
+  backdrop-filter:blur(12px);padding:9px 20px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--teal-d);box-shadow:var(--shadow)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.18)}
+h1{font-size:clamp(46px,7.6vw,102px);font-weight:800;line-height:1.04;letter-spacing:-.02em;margin-top:30px}
+h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.3em;background:rgba(255,158,94,.35);border-radius:99px;z-index:-1}
+.mask{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.mask>span{display:block;transform:translateY(112%)}
+.hero-sub{max-width:560px;margin-top:28px;font-size:17.5px;line-height:1.75;color:var(--ink2)}
+.hero-sub b{color:var(--ink)}
+.hero-btns{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{padding:16px 34px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;transition:.3s;display:inline-block}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 16px 30px -12px rgba(14,124,134,.65)}
+.btn-teal:hover{background:var(--teal-d);transform:translateY(-2px)}
+.btn-glass{background:var(--glass);color:var(--ink);border:1px solid var(--glass-brd);backdrop-filter:blur(10px)}
+.btn-glass:hover{border-color:var(--teal);color:var(--teal)}
+.hero-cards{display:flex;gap:16px;margin-top:64px;flex-wrap:wrap;justify-content:center}
+.hcard{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-radius:20px;padding:20px 26px;box-shadow:var(--shadow);text-align:left;min-width:190px}
+.hcard b{font-size:27px;font-weight:800;display:block}
+.hcard b i{color:var(--teal);font-style:normal}
+.hcard span{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.04em}
+.trust-strip{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:34px;
+  font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink2)}
+.ts-dot{width:5px;height:5px;border-radius:50%;background:var(--warm)}
+/* sections */
+section{padding:110px 6vw}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);
+  background:rgba(14,124,134,.08);border:1px solid rgba(14,124,134,.16);padding:8px 16px;border-radius:999px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.015em;line-height:1.12}
+.sec-head p{margin-top:16px;color:var(--ink2);font-size:16.5px;line-height:1.7;max-width:560px}
+.sec-head{margin-bottom:54px}
+/* services — frosted glass */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45);
+  border-radius:26px;padding:34px 30px;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.19,1,.22,1),box-shadow .5s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,158,94,.30),transparent 70%);opacity:0;transition:opacity .5s}
+.svc:hover{transform:translateY(-7px);box-shadow:0 34px 60px -26px rgba(14,90,100,.4)}
+.svc:hover::before{opacity:1}
+.svc-ico{width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,#eafafa,#d3eeee);border:1px solid rgba(14,124,134,.15);
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.svc-ico svg{width:27px;height:27px}
+.svc h3{font-size:20px;font-weight:800;margin-bottom:9px}
+.svc p{font-size:14.5px;color:var(--ink2);line-height:1.7;min-height:74px}
+.svc-meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(14,124,134,.12)}
+.svc-meta b{color:var(--teal);font-size:15px}
+.svc-meta a{font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.04em}
+.svc-meta a:hover{color:var(--teal)}
+/* story */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.story-copy p{font-size:16.5px;line-height:1.85;color:var(--ink2);margin-bottom:18px}
+.story-copy p b{color:var(--ink)}
+.glass-panel{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border-radius:30px;padding:40px;box-shadow:var(--shadow)}
+.glass-panel h3{font-size:21px;font-weight:800;margin-bottom:22px}
+.check{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.check:last-child{margin-bottom:0}
+.check-ico{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(47,191,113,.14);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.check p{font-size:15px;line-height:1.6;color:var(--ink2)}
+.check p b{color:var(--ink);display:block;font-size:15.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px}
+.stat{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(12px);border-radius:22px;padding:28px;box-shadow:var(--shadow);text-align:center}
+.stat b{font-size:clamp(30px,3.4vw,44px);font-weight:800;display:block}
+.stat b i{color:var(--teal);font-style:normal}
+.stat span{font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.05em;text-transform:uppercase}
+/* care plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45);
+  border-radius:26px;padding:38px 32px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.plan.featured{border:1.5px solid rgba(14,124,134,.45);background:rgba(255,255,255,.72)}
+.plan-badge{position:absolute;top:-13px;left:32px;background:var(--warm);color:#5a2c05;font-size:11px;font-weight:800;letter-spacing:.1em;
+  padding:6px 14px;border-radius:999px;text-transform:uppercase}
+.plan-name{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+.plan-price{font-size:46px;font-weight:800;margin:14px 0 22px}
+.plan-price span{font-size:15px;font-weight:600;color:var(--ink2)}
+.plan ul{list-style:none;margin-bottom:30px}
+.plan li{font-size:14.5px;color:var(--ink2);line-height:1.55;padding:9px 0 9px 26px;position:relative;border-bottom:1px solid rgba(14,124,134,.08)}
+.plan li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:rgba(47,191,113,.5)}
+.plan-btn{margin-top:auto;text-align:center}
+.plans-note{text-align:center;margin-top:30px;color:var(--ink2);font-size:14px}
+.plans-note b{color:var(--ink)}
+/* testimonial */
+.testi{max-width:860px;margin:0 auto;text-align:center}
+.testi blockquote{font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.testi blockquote span{color:var(--teal)}
+.testi cite{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:32px;font-style:normal}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(140deg,var(--teal),#35b6a0);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+.testi cite div{text-align:left}
+.testi cite b{display:block;font-size:14.5px}
+.testi cite span{font-size:12.5px;color:var(--ink2)}
+/* footer */
+footer{padding:0 6vw 44px}
+.foot-shell{background:rgba(16,51,60,.96);color:#e8f4f4;border-radius:30px;padding:56px 5vw 34px;box-shadow:0 34px 60px -30px rgba(16,51,60,.6)}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:44px}
+.foot-grid h4{font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#7fd1c0;margin-bottom:16px}
+.foot-grid a{display:block;color:#b9d4d4;text-decoration:none;font-size:14px;margin-bottom:9px}
+.foot-grid a:hover{color:#fff}
+.foot-logo{font-weight:800;font-size:24px;letter-spacing:.05em}
+.foot-logo span{color:#7fd1c0}
+.foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fb3b3}
+.frost{opacity:0}
+/* mobile app strip */
+.app-strip{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+  background:linear-gradient(100deg,rgba(14,124,134,.10),rgba(255,158,94,.10));border:1px solid var(--glass-brd);
+  border-radius:26px;padding:36px 40px;backdrop-filter:blur(10px)}
+.app-strip h3{font-size:24px;font-weight:800}
+.app-strip p{color:var(--ink2);margin-top:8px;font-size:15px;line-height:1.65;max-width:520px}
+@media(max-width:1020px){.services{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}}
+@media(max-width:680px){
+  .services{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr}
+  .nav-links{display:none}.hero-cards{flex-direction:column;align-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .frost{opacity:1}.mask>span{transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="glass-canvas"></canvas>
+<nav>
+  <div class="logo"><span class="logo-dot"></span>LUMEN<span>CARE</span></div>
+  <div class="nav-links"><a href="#services">Services</a><a href="#approach">Approach</a><a href="#stories">Stories</a></div>
+  <a class="nav-cta" href="#services">Book a Visit</a>
+</nav>
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="pill frost">Now welcoming new patients</div>
+    <h1>
+      <span class="mask"><span>Health, in a</span></span>
+      <span class="mask"><span><span class="hl">clearer</span> light.</span></span>
+    </h1>
+    <p class="hero-sub frost">Lumen Care pairs <b>unhurried doctors</b> with diagnostics you can actually see — every scan, result and next step, explained in plain language within 24 hours.</p>
+    <div class="hero-btns frost">
+      <a class="btn btn-teal" href="#services">Book a Check-Up</a>
+      <a class="btn btn-glass" href="#approach">How It Works</a>
+    </div>
+    <div class="hero-cards">
+      <div class="hcard frost"><b>24<i>h</i></b><span>Results explained, not just sent</span></div>
+      <div class="hcard frost"><b>4.9<i>★</i></b><span>From 6,200 patient reviews</span></div>
+      <div class="hcard frost"><b>15<i>min</i></b><span>Average wait, guaranteed</span></div>
+    </div>
+    <div class="trust-strip frost">
+      <span>Registered clinic · Licence Nº LC-2214</span><span class="ts-dot"></span>
+      <span>All major insurers accepted</span><span class="ts-dot"></span>
+      <span>GDPR-grade record privacy</span><span class="ts-dot"></span>
+      <span>Wheelchair accessible, always</span>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head frost">
+        <span class="sec-tag">Services</span>
+        <h2>Care you can see through.</h2>
+        <p>Six core services, one care team, zero phone-tag. Every service includes a written summary in plain language.</p>
+      </div>
+      <div class="services">
+        <article class="svc frost">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></div>
+          <h3>Full Health Screening</h3>
+          <p>120+ biomarkers, cardiac and metabolic panels, and a doctor-led walkthrough of every number that matters.</p>
+          <div class="svc-meta"><b>From $149</b><a href="#">BOOK →</a></div>
+        </article>
+        <article class="svc frost">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <h3>Imaging &amp; Diagnostics</h3>
+          <p>Low-dose CT, ultrasound and digital X-ray on site — images shared with you the same day, annotated by your radiologist.</p>
+          <div class="svc-meta"><b>Same-day</b><a href="#">BOOK →</a></div>
+        </article>
+        <article class="svc frost">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><path d="M12 21s-7.5-4.7-9.7-9.2C.7 8.3 2.8 4.9 6.3 4.9c2 0 3.7 1.1 5.7 3.4 2-2.3 3.7-3.4 5.7-3.4 3.5 0 5.6 3.4 4 6.9C19.5 16.3 12 21 12 21z"/></svg></div>
+          <h3>Heart Health Program</h3>
+          <p>A 12-week guided program — rhythm monitoring, nutrition coaching and a cardiologist reviewing your data weekly.</p>
+          <div class="svc-meta"><b>12 weeks</b><a href="#">BOOK →</a></div>
+        </article>
+        <article class="svc frost">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <h3>Same-Day GP Visits</h3>
+          <p>Book before noon, be seen today. Unhurried 30-minute appointments — double the standard, as standard.</p>
+          <div class="svc-meta"><b>30 min</b><a href="#">BOOK →</a></div>
+        </article>
+        <article class="svc frost">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>Skin &amp; Light Clinic</h3>
+          <p>Dermatology with full-body mole mapping and light-based therapies, tracked photographically over time.</p>
+          <div class="svc-meta"><b>From $89</b><a href="#">BOOK →</a></div>
+        </article>
+        <article class="svc frost">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4a1 1 0 00-1-1H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div>
+          <h3>Your Health Record</h3>
+          <p>Every result, scan and plan in one calm dashboard — yours to download, share or take to any specialist.</p>
+          <div class="svc-meta"><b>Included</b><a href="#">BOOK →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach" style="padding-top:30px">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-copy frost">
+          <span class="sec-tag">Our Approach</span>
+          <h2 style="font-size:clamp(32px,4vw,50px);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin-bottom:24px">No frosted glass<br>between you and<br>your health.</h2>
+          <p>Most healthcare feels like looking through frosted glass — you know something is happening on the other side, but nobody shows you what. <b>We built Lumen to dissolve that frost.</b></p>
+          <p>Your doctor sees the same dashboard you do. Your results arrive with explanations, not just numbers. And if anything needs a closer look, we tell you the same day — with the next step already booked.</p>
+        </div>
+        <div class="glass-panel frost">
+          <h3>Every visit includes</h3>
+          <div class="check"><div class="check-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d9e62" stroke-width="3.4"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+            <p><b>A plain-language summary</b>Written by your doctor within 24 hours — no jargon, no decoding PDFs at midnight.</p></div>
+          <div class="check"><div class="check-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d9e62" stroke-width="3.4"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+            <p><b>Your images, annotated</b>Scans with arrows and notes showing exactly what we see and why it matters — or doesn't.</p></div>
+          <div class="check"><div class="check-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d9e62" stroke-width="3.4"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+            <p><b>One care team</b>GP, specialists and coaches share one record and one plan. You never repeat your story twice.</p></div>
+          <div class="check"><div class="check-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d9e62" stroke-width="3.4"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+            <p><b>Honest pricing</b>Every cost shown before you book. No surprise invoices, ever.</p></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat frost"><b><span data-count="24">0</span><i>h</i></b><span>Results Turnaround</span></div>
+        <div class="stat frost"><b><span data-count="98">0</span><i>%</i></b><span>On-Time Appointments</span></div>
+        <div class="stat frost"><b><span data-count="42">0</span></b><span>Clinicians On Team</span></div>
+        <div class="stat frost"><b><span data-count="6200">0</span><i>+</i></b><span>Patients Cared For</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARE PLANS -->
+  <section id="plans" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head frost">
+        <span class="sec-tag">Care Plans</span>
+        <h2>One plan. Everything visible.</h2>
+        <p>Membership covers the checks that catch things early — so care stays calm, scheduled and unsurprising.</p>
+      </div>
+      <div class="plans">
+        <article class="plan frost">
+          <div class="plan-name">Essential</div>
+          <div class="plan-price">$29<span>/month</span></div>
+          <ul>
+            <li>Annual full health screening</li>
+            <li>Same-day GP access</li>
+            <li>Results explained in 24h</li>
+            <li>Digital health record</li>
+          </ul>
+          <a class="btn btn-glass plan-btn" href="#services">Start Essential</a>
+        </article>
+        <article class="plan featured frost">
+          <div class="plan-badge">Most Chosen</div>
+          <div class="plan-name">Complete</div>
+          <div class="plan-price">$59<span>/month</span></div>
+          <ul>
+            <li>Everything in Essential</li>
+            <li>Imaging included, twice a year</li>
+            <li>Heart &amp; skin programs</li>
+            <li>Priority booking, 7 days a week</li>
+            <li>Family member at half price</li>
+          </ul>
+          <a class="btn btn-teal plan-btn" href="#services">Start Complete</a>
+        </article>
+        <article class="plan frost">
+          <div class="plan-name">Family</div>
+          <div class="plan-price">$99<span>/month</span></div>
+          <ul>
+            <li>Two adults + children covered</li>
+            <li>Everything in Complete</li>
+            <li>One shared family dashboard</li>
+            <li>School &amp; sports health checks</li>
+          </ul>
+          <a class="btn btn-glass plan-btn" href="#services">Start Family</a>
+        </article>
+      </div>
+      <p class="plans-note frost">No joining fee · Cancel any time · Every price shown before you book — <b>the Lumen promise.</b></p>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section id="stories" style="padding-top:20px">
+    <div class="testi frost">
+      <span class="sec-tag">Patient Stories</span>
+      <blockquote>“For the first time, I actually <span>understood my own scan</span>. The doctor drew on it, explained it, and the worry I'd carried for a year just… dissolved.”</blockquote>
+      <cite>
+        <span class="avatar">MR</span>
+        <div><b>Maya Rahal</b><span>Heart Health Program, 2026</span></div>
+      </cite>
+    </div>
+    <div class="wrap" style="margin-top:80px">
+      <div class="app-strip frost">
+        <div>
+          <h3>Your results, in your pocket.</h3>
+          <p>The Lumen app holds your record, explains trends over time, and lets you message your care team directly — replies within one working day.</p>
+        </div>
+        <a class="btn btn-teal" href="#services">Get the App</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot-shell">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">LUMEN<span>CARE</span></div>
+        <p style="color:#b9d4d4;font-size:14px;margin-top:14px;max-width:280px;line-height:1.7">14 Clarity Square, open Monday–Saturday, 7:30–20:00. Emergencies: always call your local emergency number first.</p>
+      </div>
+      <div><h4>Services</h4><a href="#services">Health Screening</a><a href="#services">Imaging</a><a href="#services">Heart Program</a><a href="#services">Skin Clinic</a></div>
+      <div><h4>Clinic</h4><a href="#approach">Approach</a><a href="#stories">Stories</a><a href="#">Careers</a></div>
+      <div><h4>Patients</h4><a href="#">Book a Visit</a><a href="#">Your Record</a><a href="#">Insurance</a></div>
+    </div>
+    <div class="foot-base"><span>© 2026 Lumen Care Clinics</span><span>Glass &amp; Air — Concept C</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- THREE: floating glass blocks around a warm core ---------- */
+  try{
+    if(window.THREE && !reduce){
+      var cv = document.getElementById('glass-canvas');
+      var rend = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+      rend.setPixelRatio(Math.min(window.devicePixelRatio,1.6));
+      rend.setSize(innerWidth, innerHeight);
+      var scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xe8f6f7, 14, 30);
+      var cam = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, .1, 100);
+      cam.position.set(0, 0, 12);
+
+      /* bright clinical env → PMREM for glass reflections */
+      var pmrem = new THREE.PMREMGenerator(rend);
+      var es = new THREE.Scene();
+      var panel = function(c,x,y,z,w,h,i){ var col=new THREE.Color(c); col.multiplyScalar(i||1);
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));
+        m.position.set(x,y,z); m.lookAt(0,0,0); es.add(m); };
+      panel(0xffffff, 0, 8, 2, 14, 6, 7);
+      panel(0xbfeef2, -9, 2, 0, 8, 10, 2.4);
+      panel(0xffffff, 9, 1, 2, 8, 10, 3.4);
+      panel(0xffd9ae, 3, -6, 5, 8, 5, 2.6);   /* warm floor bounce */
+      panel(0xe8f6f7, 0, 0, -10, 24, 14, 1.4);
+      scene.environment = pmrem.fromScene(es, .05).texture;
+
+      scene.add(new THREE.AmbientLight(0xffffff, .7));
+      var coreLight = new THREE.PointLight(0xff9e5e, 90, 26);
+      scene.add(coreLight);
+      var cool = new THREE.DirectionalLight(0xcfeef2, 1.4); cool.position.set(-6,8,6); scene.add(cool);
+
+      /* the warm core — a soft heart of light inside the glass */
+      var core = new THREE.Mesh(new THREE.IcosahedronGeometry(.62, 3),
+        new THREE.MeshStandardMaterial({color:0xffb37a, emissive:0xff8b3d, emissiveIntensity:1.6, roughness:.4}));
+      core.position.set(3.4, .6, -1);
+      scene.add(core);
+      var halo = new THREE.Mesh(new THREE.SphereGeometry(1.25, 32, 32),
+        new THREE.MeshBasicMaterial({color:0xffc490, transparent:true, opacity:.16, depthWrite:false}));
+      halo.position.copy(core.position); scene.add(halo);
+
+      /* glass blocks */
+      var glassMat = new THREE.MeshPhysicalMaterial({
+        color:0xeafcfd, metalness:0, roughness:.06, transparent:true, opacity:.30,
+        clearcoat:1, clearcoatRoughness:.08, envMapIntensity:1.7, side:THREE.DoubleSide});
+      var blocks = [];
+      var defs = [
+        [1.9,1.9,1.9, 3.4,.6,-1], [1.1,1.5,.9, 1.6,2.2,-2.5], [1.3,.8,1.2, 5.3,2.0,-2],
+        [.8,.8,.8, 5.6,-1.2,-1.5], [1.5,1.1,1.0, 1.2,-1.8,-2.2], [.9,1.3,.8, -4.5,2.6,-3],
+        [1.2,1.2,1.2, -5.6,-.6,-2.6], [.7,.9,.7, -3.4,-2.4,-2], [1.0,.7,1.4, 6.8,.4,-3.4],
+        [.65,.65,.65, 2.2,3.4,-3.2]
+      ];
+      defs.forEach(function(d, i){
+        var b = new THREE.Mesh(new THREE.BoxGeometry(d[0],d[1],d[2]), glassMat);
+        b.position.set(d[3],d[4],d[5]);
+        b.rotation.set(Math.random()*.7, Math.random()*.9, Math.random()*.5);
+        b.userData = {ph:Math.random()*6.28, sp:.25+Math.random()*.3, by:d[4],
+                      rx:(Math.random()-.5)*.0016, ry:(Math.random()-.5)*.0022};
+        scene.add(b); blocks.push(b);
+      });
+
+      var mx = 0, my = 0, tx = 0, ty = 0;
+      addEventListener('mousemove', function(e){ tx = e.clientX/innerWidth-.5; ty = e.clientY/innerHeight-.5; }, {passive:true});
+      addEventListener('resize', function(){
+        rend.setSize(innerWidth, innerHeight);
+        cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
+      });
+
+      var t = 0, scrollP = 0;
+      addEventListener('scroll', function(){ scrollP = Math.min(scrollY/innerHeight, 2); }, {passive:true});
+      (function animate(){
+        requestAnimationFrame(animate);
+        t += .009;
+        mx += (tx-mx)*.03; my += (ty-my)*.03;
+        blocks.forEach(function(b){
+          b.position.y = b.userData.by + Math.sin(t*b.userData.sp*2.4 + b.userData.ph)*.3;
+          b.rotation.x += b.userData.rx; b.rotation.y += b.userData.ry;
+        });
+        core.scale.setScalar(1 + Math.sin(t*1.8)*.05);
+        halo.scale.setScalar(1 + Math.sin(t*1.8)*.09);
+        coreLight.intensity = 90 + Math.sin(t*1.8)*16;
+        cam.position.x = mx*1.4; cam.position.y = -my*.9 - scrollP*.55;
+        cam.lookAt(.8, -scrollP*.3, 0);
+        rend.render(scene, cam);
+      })();
+    }
+  }catch(e){ /* glass world is an enhancement */ }
+
+  /* ---------- GSAP: frost-dissolve reveals ---------- */
+  if(window.gsap && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('.mask > span', {y:0, duration:1.25, ease:'power4.out', stagger:.13, delay:.2});
+    gsap.utils.toArray('.frost').forEach(function(el){
+      gsap.fromTo(el,
+        {opacity:0, filter:'blur(16px)', y:26, scale:.985},
+        {opacity:1, filter:'blur(0px)', y:0, scale:1, duration:1.25, ease:'power3.out',
+         scrollTrigger:{trigger:el, start:'top 88%'}});
+    });
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target = +el.getAttribute('data-count'), obj = {v:0};
+      gsap.to(obj, {v:target, duration:1.9, ease:'power2.out',
+        scrollTrigger:{trigger:el, start:'top 92%'},
+        onUpdate:function(){ el.textContent = Math.round(obj.v).toLocaleString(); }});
+    });
+  } else {
+    document.querySelectorAll('.frost').forEach(function(el){ el.style.opacity=1; });
+    document.querySelectorAll('.mask > span').forEach(function(el){ el.style.transform='none'; });
+    document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = (+el.getAttribute('data-count')).toLocaleString(); });
+  }
+})();
+</script>
+</body>
+</html>
