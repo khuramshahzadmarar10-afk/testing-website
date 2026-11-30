@@ -3,472 +3,643 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUMEN CARE — Health, in a Clearer Light</title>
+<title>Lumen Care — Family Clinic, Dental, Lab Tests & Health Checkups</title>
+<meta name="description" content="Lumen Care is a private family clinic and diagnostics centre: doctors, dental care, laboratory tests, mother & child care and full health checkups under one roof. Book an appointment today.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#10333c; --ink2:#3d5a62; --teal:#0e7c86; --teal-d:#0a5c64; --warm:#ff9e5e;
-  --glass:rgba(255,255,255,.55); --glass-brd:rgba(255,255,255,.75);
-  --shadow:0 24px 50px -24px rgba(14,90,100,.28);
+  --white:#FDFEFE; --bg:#F7FAF9; --teal:#0B5563; --teal2:#084C5C; --deep:#06333D;
+  --mint:#57C4AD; --mintsoft:#E4F4EF; --coral:#FF7A59; --coral2:#F0643F;
+  --ink:#17323A; --muted:#5A737C; --line:#DDE9E6;
+  --shadow:0 18px 44px rgba(8,76,92,.13); --shadow-s:0 8px 22px rgba(8,76,92,.10);
+  --r:18px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Manrope',sans-serif;color:var(--ink);overflow-x:hidden;
-  background:linear-gradient(160deg,#e8f6f7 0%,#f4fbfb 42%,#e3f2f4 78%,#eef8f6 100%);min-height:100vh}
-::selection{background:var(--teal);color:#fff}
-body::after{content:"";position:fixed;inset:-50%;z-index:2000;pointer-events:none;opacity:.032;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 10s steps(6) infinite}
-@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
-#glass-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
-main,footer{position:relative;z-index:2}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.12;color:var(--teal2);letter-spacing:-.01em}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.kicker::before{content:"";width:26px;height:2px;background:var(--mint);border-radius:2px}
+.sec{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:.55rem 0 .7rem}
+.sec-head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;font-size:.98rem;padding:.95rem 1.7rem;border-radius:999px;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 12px 26px rgba(255,122,89,.35)}
+.btn-coral:hover{background:var(--coral2);transform:translateY(-2px)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal2);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--teal2);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--mint);transform:translateY(-2px)}
+
+/* top bar */
+.topbar{background:var(--teal2);color:#D9EFEB;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.5rem 0}
+.topbar b{color:#fff}
+.topbar .tb-r{display:flex;gap:1.4rem;flex-wrap:wrap}
+.topbar svg{width:14px;height:14px;vertical-align:-2px;margin-right:.35rem;fill:var(--mint)}
+
 /* nav */
-nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:100;width:min(1180px,92vw);
-  display:flex;justify-content:space-between;align-items:center;padding:14px 26px;border-radius:999px;
-  background:rgba(255,255,255,.6);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
-  border:1px solid var(--glass-brd);box-shadow:0 14px 34px -18px rgba(14,90,100,.35)}
-.logo{font-weight:800;font-size:19px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
-.logo-dot{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9ae,var(--warm) 60%,#f07f3c);box-shadow:0 0 14px rgba(255,158,94,.8)}
-.logo span{color:var(--teal)}
-.nav-links{display:flex;gap:32px;font-size:13.5px;font-weight:600}
-.nav-links a{color:var(--ink2);text-decoration:none;transition:color .25s}
-.nav-links a:hover{color:var(--teal)}
-.nav-cta{background:var(--teal);color:#fff;font-weight:700;font-size:13px;padding:11px 22px;border-radius:999px;text-decoration:none;transition:.3s;box-shadow:0 10px 22px -10px rgba(14,124,134,.7)}
-.nav-cta:hover{background:var(--teal-d);transform:translateY(-1px)}
+header{position:sticky;top:0;z-index:60;background:rgba(253,254,254,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;gap:1rem}
+.logo{display:flex;align-items:center;gap:.65rem;font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;color:var(--teal2)}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:var(--teal);display:grid;place-items:center;flex:none}
+.logo .mark svg{width:22px;height:22px;fill:#fff}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--mint);margin-top:-4px}
+.nav-links{display:flex;gap:2rem;font-weight:600;font-size:.95rem;color:var(--ink)}
+.nav-links a{position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--coral);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav .btn{padding:.7rem 1.35rem}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
+.burger svg{width:26px;height:26px;fill:var(--teal2)}
+.mobile-menu{display:none;background:#fff;border-bottom:1px solid var(--line);padding:1rem 4%}
+.mobile-menu a{display:block;padding:.6rem 0;font-weight:600;border-bottom:1px solid var(--bg)}
+.mobile-menu.open{display:block}
+
 /* hero */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:170px 6vw 100px}
-.pill{display:inline-flex;align-items:center;gap:9px;background:var(--glass);border:1px solid var(--glass-brd);
-  backdrop-filter:blur(12px);padding:9px 20px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--teal-d);box-shadow:var(--shadow)}
-.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.18)}
-h1{font-size:clamp(46px,7.6vw,102px);font-weight:800;line-height:1.04;letter-spacing:-.02em;margin-top:30px}
-h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
-h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.3em;background:rgba(255,158,94,.35);border-radius:99px;z-index:-1}
-.mask{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
-.mask>span{display:block;transform:translateY(112%)}
-.hero-sub{max-width:560px;margin-top:28px;font-size:17.5px;line-height:1.75;color:var(--ink2)}
-.hero-sub b{color:var(--ink)}
-.hero-btns{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.btn{padding:16px 34px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;transition:.3s;display:inline-block}
-.btn-teal{background:var(--teal);color:#fff;box-shadow:0 16px 30px -12px rgba(14,124,134,.65)}
-.btn-teal:hover{background:var(--teal-d);transform:translateY(-2px)}
-.btn-glass{background:var(--glass);color:var(--ink);border:1px solid var(--glass-brd);backdrop-filter:blur(10px)}
-.btn-glass:hover{border-color:var(--teal);color:var(--teal)}
-.hero-cards{display:flex;gap:16px;margin-top:64px;flex-wrap:wrap;justify-content:center}
-.hcard{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
-  border-radius:20px;padding:20px 26px;box-shadow:var(--shadow);text-align:left;min-width:190px}
-.hcard b{font-size:27px;font-weight:800;display:block}
-.hcard b i{color:var(--teal);font-style:normal}
-.hcard span{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.04em}
-.trust-strip{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:34px;
-  font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink2)}
-.ts-dot{width:5px;height:5px;border-radius:50%;background:var(--warm)}
-/* sections */
-section{padding:110px 6vw}
-.wrap{max-width:1180px;margin:0 auto}
-.sec-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);
-  background:rgba(14,124,134,.08);border:1px solid rgba(14,124,134,.16);padding:8px 16px;border-radius:999px;margin-bottom:20px}
-.sec-head h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.015em;line-height:1.12}
-.sec-head p{margin-top:16px;color:var(--ink2);font-size:16.5px;line-height:1.7;max-width:560px}
-.sec-head{margin-bottom:54px}
-/* services — frosted glass */
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45);
-  border-radius:26px;padding:34px 30px;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.19,1,.22,1),box-shadow .5s;position:relative;overflow:hidden}
-.svc::before{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,158,94,.30),transparent 70%);opacity:0;transition:opacity .5s}
-.svc:hover{transform:translateY(-7px);box-shadow:0 34px 60px -26px rgba(14,90,100,.4)}
-.svc:hover::before{opacity:1}
-.svc-ico{width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,#eafafa,#d3eeee);border:1px solid rgba(14,124,134,.15);
-  display:flex;align-items:center;justify-content:center;margin-bottom:20px}
-.svc-ico svg{width:27px;height:27px}
-.svc h3{font-size:20px;font-weight:800;margin-bottom:9px}
-.svc p{font-size:14.5px;color:var(--ink2);line-height:1.7;min-height:74px}
-.svc-meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(14,124,134,.12)}
-.svc-meta b{color:var(--teal);font-size:15px}
-.svc-meta a{font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.04em}
-.svc-meta a:hover{color:var(--teal)}
-/* story */
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
-.story-copy p{font-size:16.5px;line-height:1.85;color:var(--ink2);margin-bottom:18px}
-.story-copy p b{color:var(--ink)}
-.glass-panel{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
-  border-radius:30px;padding:40px;box-shadow:var(--shadow)}
-.glass-panel h3{font-size:21px;font-weight:800;margin-bottom:22px}
-.check{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
-.check:last-child{margin-bottom:0}
-.check-ico{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(47,191,113,.14);display:flex;align-items:center;justify-content:center;margin-top:2px}
-.check p{font-size:15px;line-height:1.6;color:var(--ink2)}
-.check p b{color:var(--ink);display:block;font-size:15.5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px}
-.stat{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(12px);border-radius:22px;padding:28px;box-shadow:var(--shadow);text-align:center}
-.stat b{font-size:clamp(30px,3.4vw,44px);font-weight:800;display:block}
-.stat b i{color:var(--teal);font-style:normal}
-.stat span{font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.05em;text-transform:uppercase}
-/* care plans */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.plan{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45);
-  border-radius:26px;padding:38px 32px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
-.plan.featured{border:1.5px solid rgba(14,124,134,.45);background:rgba(255,255,255,.72)}
-.plan-badge{position:absolute;top:-13px;left:32px;background:var(--warm);color:#5a2c05;font-size:11px;font-weight:800;letter-spacing:.1em;
-  padding:6px 14px;border-radius:999px;text-transform:uppercase}
-.plan-name{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
-.plan-price{font-size:46px;font-weight:800;margin:14px 0 22px}
-.plan-price span{font-size:15px;font-weight:600;color:var(--ink2)}
-.plan ul{list-style:none;margin-bottom:30px}
-.plan li{font-size:14.5px;color:var(--ink2);line-height:1.55;padding:9px 0 9px 26px;position:relative;border-bottom:1px solid rgba(14,124,134,.08)}
-.plan li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:rgba(47,191,113,.5)}
-.plan-btn{margin-top:auto;text-align:center}
-.plans-note{text-align:center;margin-top:30px;color:var(--ink2);font-size:14px}
-.plans-note b{color:var(--ink)}
-/* testimonial */
-.testi{max-width:860px;margin:0 auto;text-align:center}
-.testi blockquote{font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.45;letter-spacing:-.01em}
-.testi blockquote span{color:var(--teal)}
-.testi cite{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:32px;font-style:normal}
-.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(140deg,var(--teal),#35b6a0);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
-.testi cite div{text-align:left}
-.testi cite b{display:block;font-size:14.5px}
-.testi cite span{font-size:12.5px;color:var(--ink2)}
+.hero{position:relative;background:var(--white);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;min-height:600px}
+.hero-copy{padding:84px 6% 70px max(4%,calc((100vw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
+.hero-copy h1{font-size:clamp(2.4rem,4.6vw,3.7rem);margin:1rem 0 1.1rem}
+.hero-copy h1 em{font-style:normal;color:var(--teal);position:relative;white-space:nowrap}
+.hero-copy h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:var(--mintsoft);z-index:-1;border-radius:4px}
+.hero-copy .sub{color:var(--muted);font-size:1.08rem;max-width:520px}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;margin:1.9rem 0 1.4rem}
+.hero-points{display:flex;gap:1.3rem;flex-wrap:wrap;font-size:.9rem;font-weight:600;color:var(--teal2)}
+.hero-points span{display:inline-flex;align-items:center;gap:.45rem}
+.hero-points svg{width:17px;height:17px;fill:var(--mint)}
+.hero-photo{position:relative;min-height:420px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--white) 0%,rgba(253,254,254,0) 22%);z-index:1}
+.hero-badge{position:absolute;z-index:2;left:26px;bottom:26px;background:rgba(253,254,254,.96);border-radius:14px;box-shadow:var(--shadow-s);padding:.85rem 1.1rem;display:flex;gap:.8rem;align-items:center}
+.hero-badge .n{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--teal2);line-height:1}
+.hero-badge .t{font-size:.8rem;color:var(--muted);line-height:1.35}
+.hero-badge .dot{width:11px;height:11px;border-radius:50%;background:var(--mint);flex:none;box-shadow:0 0 0 5px var(--mintsoft)}
+.stats{background:var(--teal2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2rem 0}
+.stat{text-align:center;color:#CDEAE4}
+.stat .num{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:700;color:#fff;line-height:1}
+.stat .lbl{font-size:.83rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.35rem}
+
+/* booking card */
+.book-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:1.8rem;margin-top:44px}
+.book-card h3{font-size:1.3rem;margin-bottom:.2rem}
+.book-card p{color:var(--muted);font-size:.94rem;margin-bottom:1.2rem}
+.book-form{display:grid;grid-template-columns:1.2fr 1fr 1.2fr 1fr auto;gap:.8rem}
+.book-form input,.book-form select{font:inherit;font-size:.95rem;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.book-form input:focus,.book-form select:focus{outline:2px solid var(--mint);border-color:transparent}
+.book-ok{display:none;background:var(--mintsoft);border:1px solid var(--mint);color:var(--teal2);border-radius:12px;padding:1rem 1.2rem;font-weight:600}
+.book-ok.show{display:block}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.svc .ph{aspect-ratio:4/3;overflow:hidden}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.svc:hover .ph img{transform:scale(1.07)}
+.svc .bd{padding:1.35rem 1.35rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.svc h3{font-size:1.28rem;margin-bottom:.45rem}
+.svc p{color:var(--muted);font-size:.93rem}
+.svc ul{list-style:none;margin:.9rem 0 1.1rem;font-size:.9rem}
+.svc ul li{padding:.28rem 0 .28rem 1.5rem;position:relative;color:var(--ink)}
+.svc ul li::before{content:"";position:absolute;left:0;top:.62rem;width:14px;height:8px;border-left:2.5px solid var(--mint);border-bottom:2.5px solid var(--mint);transform:rotate(-45deg)}
+.svc .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:1rem}
+.svc .price{font-weight:800;color:var(--teal2)}
+.svc .price small{color:var(--muted);font-weight:600}
+.svc .go{font-weight:700;font-size:.9rem;color:var(--coral2)}
+.pharmacy{margin-top:1.3rem;background:var(--teal2);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;color:#D9EFEB}
+.pharmacy .ph{min-height:300px}
+.pharmacy .ph img{width:100%;height:100%;object-fit:cover}
+.pharmacy .bd{padding:2.4rem 2.6rem;display:flex;flex-direction:column;justify-content:center}
+.pharmacy h3{color:#fff;font-size:1.7rem;margin-bottom:.6rem}
+.pharmacy p{font-size:.97rem;max-width:480px}
+.pharmacy .tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
+.pharmacy .tags span{background:rgba(87,196,173,.16);border:1px solid rgba(87,196,173,.45);color:#BDEEE2;font-size:.83rem;font-weight:600;padding:.42rem .85rem;border-radius:999px}
+
+/* doctors */
+.docs{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.doc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+.doc{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s,box-shadow .35s}
+.doc:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.doc .ph{aspect-ratio:3/3.4;overflow:hidden}
+.doc .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s}
+.doc:hover .ph img{transform:scale(1.05)}
+.doc .bd{padding:1.25rem 1.35rem 1.45rem}
+.doc h3{font-size:1.22rem}
+.doc .spec{color:var(--teal);font-weight:700;font-size:.9rem;margin:.15rem 0 .55rem}
+.doc .meta{font-size:.87rem;color:var(--muted);display:flex;flex-direction:column;gap:.25rem}
+.doc .meta b{color:var(--ink);font-weight:600}
+.doc a.bk{display:inline-block;margin-top:.95rem;font-weight:700;font-size:.9rem;color:var(--coral2)}
+.doc a.bk:hover{text-decoration:underline}
+
+/* packages */
+.pkgs{background:var(--mintsoft)}
+.pkg-grid{display:grid;grid-template-columns:.85fr 1.6fr;gap:2.6rem;align-items:start}
+.pkg-side img{border-radius:var(--r);box-shadow:var(--shadow-s);aspect-ratio:4/3;object-fit:cover;width:100%}
+.pkg-side .note{margin-top:1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;font-size:.92rem;color:var(--muted)}
+.pkg-side .note b{color:var(--teal2)}
+.pkg{display:grid;grid-template-columns:1fr auto;gap:.4rem 1.6rem;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:1.7rem 1.9rem;margin-bottom:1.1rem;transition:box-shadow .3s,transform .3s;position:relative}
+.pkg:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.pkg.hot{border-color:var(--coral)}
+.pkg .tag{position:absolute;top:-13px;right:22px;background:var(--coral);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.32rem .8rem;border-radius:999px}
+.pkg h3{font-size:1.4rem}
+.pkg .who{color:var(--muted);font-size:.92rem;max-width:420px}
+.pkg .amt{text-align:right}
+.pkg .amt .v{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--teal2);line-height:1}
+.pkg .amt .u{font-size:.82rem;color:var(--muted)}
+.pkg ul{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin-top:.8rem;font-size:.9rem;border-top:1px dashed var(--line);padding-top:1rem}
+.pkg ul li{padding-left:1.45rem;position:relative}
+.pkg ul li::before{content:"";position:absolute;left:0;top:.32rem;width:13px;height:8px;border-left:2.5px solid var(--mint);border-bottom:2.5px solid var(--mint);transform:rotate(-45deg)}
+
+/* why us */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.why-photo{position:relative}
+.why-photo img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3.1;object-fit:cover;width:100%}
+.why-photo .chip{position:absolute;right:22px;bottom:22px;background:rgba(253,254,254,.96);border-radius:14px;box-shadow:var(--shadow-s);padding:.8rem 1.05rem;font-size:.85rem;font-weight:700;color:var(--teal2)}
+.why-photo .chip span{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.why-list{display:flex;flex-direction:column;gap:1.35rem;margin-top:1.6rem}
+.why-item{display:flex;gap:1.1rem}
+.why-item .ic{width:48px;height:48px;flex:none;border-radius:14px;background:var(--mintsoft);display:grid;place-items:center}
+.why-item .ic svg{width:24px;height:24px;fill:var(--teal)}
+.why-item h3{font-size:1.12rem;font-family:'Inter',sans-serif;font-weight:700;color:var(--ink)}
+.why-item p{color:var(--muted);font-size:.94rem}
+
+/* testimonials */
+.testi{background:var(--white);border-top:1px solid var(--line)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.tst{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem}
+.tst .stars{color:#F5A623;letter-spacing:.25rem;font-size:1rem;margin-bottom:.9rem}
+.tst p{font-size:.98rem;color:var(--ink)}
+.tst .who{margin-top:1.2rem;display:flex;align-items:center;gap:.8rem}
+.tst .av{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
+.tst .who b{display:block;font-size:.95rem}
+.tst .who span{font-size:.83rem;color:var(--muted)}
+
+/* cta */
+.cta{position:relative;color:#fff;overflow:hidden}
+.cta img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(92deg,rgba(6,51,61,.94) 30%,rgba(8,76,92,.72))}
+.cta .wrap{position:relative;z-index:2;padding:88px 0;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
+.cta h2{color:#fff;font-size:clamp(2rem,3.8vw,3rem);max-width:560px}
+.cta p{color:#CDEAE4;margin-top:.8rem;max-width:480px}
+.cta .call{background:rgba(253,254,254,.08);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:1.6rem;text-align:center}
+.cta .call .ph{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;color:#fff;margin:.3rem 0 1rem}
+.cta .call small{color:#BDEEE2;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700}
+
 /* footer */
-footer{padding:0 6vw 44px}
-.foot-shell{background:rgba(16,51,60,.96);color:#e8f4f4;border-radius:30px;padding:56px 5vw 34px;box-shadow:0 34px 60px -30px rgba(16,51,60,.6)}
-.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:44px}
-.foot-grid h4{font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#7fd1c0;margin-bottom:16px}
-.foot-grid a{display:block;color:#b9d4d4;text-decoration:none;font-size:14px;margin-bottom:9px}
-.foot-grid a:hover{color:#fff}
-.foot-logo{font-weight:800;font-size:24px;letter-spacing:.05em}
-.foot-logo span{color:#7fd1c0}
-.foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fb3b3}
-.frost{opacity:0}
-/* mobile app strip */
-.app-strip{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
-  background:linear-gradient(100deg,rgba(14,124,134,.10),rgba(255,158,94,.10));border:1px solid var(--glass-brd);
-  border-radius:26px;padding:36px 40px;backdrop-filter:blur(10px)}
-.app-strip h3{font-size:24px;font-weight:800}
-.app-strip p{color:var(--ink2);margin-top:8px;font-size:15px;line-height:1.65;max-width:520px}
-@media(max-width:1020px){.services{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}}
-@media(max-width:680px){
-  .services{grid-template-columns:1fr}.story-grid{grid-template-columns:1fr}
-  .nav-links{display:none}.hero-cards{flex-direction:column;align-items:stretch}
+footer{background:var(--deep);color:#A9CFC8;padding:70px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2.4rem;padding-bottom:50px}
+footer .logo{color:#fff}
+footer p{font-size:.93rem;margin-top:1rem;max-width:320px}
+footer h4{color:#fff;font-size:1rem;margin-bottom:1.1rem;font-family:'Inter',sans-serif;font-weight:700}
+footer ul{list-style:none;font-size:.93rem}
+footer ul li{margin-bottom:.55rem}
+footer ul a:hover{color:#fff}
+footer .frow{display:flex;gap:.6rem;margin-bottom:.8rem;font-size:.93rem}
+footer .frow svg{width:17px;height:17px;fill:var(--mint);flex:none;margin-top:4px}
+.foot-bot{border-top:1px solid rgba(255,255,255,.12);padding:1.3rem 0;font-size:.82rem;color:#7FA8A0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media(max-width:1020px){
+  .svc-grid,.doc-grid{grid-template-columns:repeat(2,1fr)}
+  .book-form{grid-template-columns:1fr 1fr}
+  .pkg-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo{min-height:380px;order:-1}
+  .hero-photo::before{background:linear-gradient(0deg,var(--white) 0%,rgba(253,254,254,0) 26%)}
+  .hero-copy{padding:56px 4% 60px}
+  .cta .wrap{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .sec{padding:64px 0}
+  .nav-links{display:none}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .svc-grid,.doc-grid,.testi-grid{grid-template-columns:1fr}
+  .pharmacy{grid-template-columns:1fr}
+  .pharmacy .bd{padding:1.8rem}
+  .why-grid{grid-template-columns:1fr}
+  .book-form{grid-template-columns:1fr}
+  .pkg{grid-template-columns:1fr}
+  .pkg .amt{text-align:left}
+  .foot-grid{grid-template-columns:1fr}
+  .topbar .tb-r{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-  .frost{opacity:1}.mask>span{transform:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-<canvas id="glass-canvas"></canvas>
-<nav>
-  <div class="logo"><span class="logo-dot"></span>LUMEN<span>CARE</span></div>
-  <div class="nav-links"><a href="#services">Services</a><a href="#approach">Approach</a><a href="#stories">Stories</a></div>
-  <a class="nav-cta" href="#services">Book a Visit</a>
-</nav>
-<main>
-  <!-- HERO -->
-  <header class="hero">
-    <div class="pill frost">Now welcoming new patients</div>
-    <h1>
-      <span class="mask"><span>Health, in a</span></span>
-      <span class="mask"><span><span class="hl">clearer</span> light.</span></span>
-    </h1>
-    <p class="hero-sub frost">Lumen Care pairs <b>unhurried doctors</b> with diagnostics you can actually see — every scan, result and next step, explained in plain language within 24 hours.</p>
-    <div class="hero-btns frost">
-      <a class="btn btn-teal" href="#services">Book a Check-Up</a>
-      <a class="btn btn-glass" href="#approach">How It Works</a>
-    </div>
-    <div class="hero-cards">
-      <div class="hcard frost"><b>24<i>h</i></b><span>Results explained, not just sent</span></div>
-      <div class="hcard frost"><b>4.9<i>★</i></b><span>From 6,200 patient reviews</span></div>
-      <div class="hcard frost"><b>15<i>min</i></b><span>Average wait, guaranteed</span></div>
-    </div>
-    <div class="trust-strip frost">
-      <span>Registered clinic · Licence Nº LC-2214</span><span class="ts-dot"></span>
-      <span>All major insurers accepted</span><span class="ts-dot"></span>
-      <span>GDPR-grade record privacy</span><span class="ts-dot"></span>
-      <span>Wheelchair accessible, always</span>
-    </div>
-  </header>
 
-  <!-- SERVICES -->
-  <section id="services">
+<div class="topbar">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6l4.2 2.5-.8 1.3L11 13.5V7h2z"/></svg><b>Open today:</b> Mon–Sat 8:00 AM – 9:00 PM · Sun 9:00 AM – 2:00 PM</div>
+    <div class="tb-r">
+      <span><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>124 Wellness Avenue, Maple District</span>
+      <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg><b>+1 (555) 013-4470</b></span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Lumen Care home">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+      <span>Lumen Care<small>Clinic &amp; Diagnostics</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#packages">Health Packages</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a class="btn btn-coral" href="#book">Book an Appointment</a>
+    <button class="burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#packages">Health Packages</a>
+    <a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#book">Book an Appointment</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="kicker">Private Clinic &amp; Diagnostics Centre</span>
+      <h1>Your Family Clinic — <em>Doctors, Tests &amp; Care</em> Under One Roof</h1>
+      <p class="sub">See a doctor today, get your lab reports within 24 hours, and pick up your medicine on the way out. General medicine, dental care, diagnostics and mother &amp; child care — one clinic, no running around.</p>
+      <div class="hero-cta">
+        <a class="btn btn-coral" href="#book">Book an Appointment</a>
+        <a class="btn btn-ghost" href="#packages">See Checkup Prices</a>
+      </div>
+      <div class="hero-points">
+        <span><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Same-day appointments</span>
+        <span><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Reports in 24 hours</span>
+        <span><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Most insurance accepted</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://images.pexels.com/photos/39192382/pexels-photo-39192382.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A doctor consulting a patient in the bright, modern Lumen Care clinic" fetchpriority="high">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <div><div class="n">12 min</div><div class="t">average wait today<br>Walk-ins welcome</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
     <div class="wrap">
-      <div class="sec-head frost">
-        <span class="sec-tag">Services</span>
-        <h2>Care you can see through.</h2>
-        <p>Six core services, one care team, zero phone-tag. Every service includes a written summary in plain language.</p>
-      </div>
-      <div class="services">
-        <article class="svc frost">
-          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></div>
-          <h3>Full Health Screening</h3>
-          <p>120+ biomarkers, cardiac and metabolic panels, and a doctor-led walkthrough of every number that matters.</p>
-          <div class="svc-meta"><b>From $149</b><a href="#">BOOK →</a></div>
-        </article>
-        <article class="svc frost">
-          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-          <h3>Imaging &amp; Diagnostics</h3>
-          <p>Low-dose CT, ultrasound and digital X-ray on site — images shared with you the same day, annotated by your radiologist.</p>
-          <div class="svc-meta"><b>Same-day</b><a href="#">BOOK →</a></div>
-        </article>
-        <article class="svc frost">
-          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><path d="M12 21s-7.5-4.7-9.7-9.2C.7 8.3 2.8 4.9 6.3 4.9c2 0 3.7 1.1 5.7 3.4 2-2.3 3.7-3.4 5.7-3.4 3.5 0 5.6 3.4 4 6.9C19.5 16.3 12 21 12 21z"/></svg></div>
-          <h3>Heart Health Program</h3>
-          <p>A 12-week guided program — rhythm monitoring, nutrition coaching and a cardiologist reviewing your data weekly.</p>
-          <div class="svc-meta"><b>12 weeks</b><a href="#">BOOK →</a></div>
-        </article>
-        <article class="svc frost">
-          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
-          <h3>Same-Day GP Visits</h3>
-          <p>Book before noon, be seen today. Unhurried 30-minute appointments — double the standard, as standard.</p>
-          <div class="svc-meta"><b>30 min</b><a href="#">BOOK →</a></div>
-        </article>
-        <article class="svc frost">
-          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-          <h3>Skin &amp; Light Clinic</h3>
-          <p>Dermatology with full-body mole mapping and light-based therapies, tracked photographically over time.</p>
-          <div class="svc-meta"><b>From $89</b><a href="#">BOOK →</a></div>
-        </article>
-        <article class="svc frost">
-          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4a1 1 0 00-1-1H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div>
-          <h3>Your Health Record</h3>
-          <p>Every result, scan and plan in one calm dashboard — yours to download, share or take to any specialist.</p>
-          <div class="svc-meta"><b>Included</b><a href="#">BOOK →</a></div>
-        </article>
-      </div>
+      <div class="stat"><div class="num"><span data-count="25">0</span>+</div><div class="lbl">Doctors &amp; Specialists</div></div>
+      <div class="stat"><div class="num"><span data-count="40">0</span>k+</div><div class="lbl">Patients Treated</div></div>
+      <div class="stat"><div class="num"><span data-count="15">0</span></div><div class="lbl">Years of Care</div></div>
+      <div class="stat"><div class="num">4.9<span style="font-size:1.2rem">/5</span></div><div class="lbl">Patient Rating · 2,300+ Reviews</div></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- APPROACH -->
-  <section id="approach" style="padding-top:30px">
-    <div class="wrap">
-      <div class="story-grid">
-        <div class="story-copy frost">
-          <span class="sec-tag">Our Approach</span>
-          <h2 style="font-size:clamp(32px,4vw,50px);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin-bottom:24px">No frosted glass<br>between you and<br>your health.</h2>
-          <p>Most healthcare feels like looking through frosted glass — you know something is happening on the other side, but nobody shows you what. <b>We built Lumen to dissolve that frost.</b></p>
-          <p>Your doctor sees the same dashboard you do. Your results arrive with explanations, not just numbers. And if anything needs a closer look, we tell you the same day — with the next step already booked.</p>
-        </div>
-        <div class="glass-panel frost">
-          <h3>Every visit includes</h3>
-          <div class="check"><div class="check-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d9e62" stroke-width="3.4"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-            <p><b>A plain-language summary</b>Written by your doctor within 24 hours — no jargon, no decoding PDFs at midnight.</p></div>
-          <div class="check"><div class="check-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d9e62" stroke-width="3.4"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-            <p><b>Your images, annotated</b>Scans with arrows and notes showing exactly what we see and why it matters — or doesn't.</p></div>
-          <div class="check"><div class="check-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d9e62" stroke-width="3.4"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-            <p><b>One care team</b>GP, specialists and coaches share one record and one plan. You never repeat your story twice.</p></div>
-          <div class="check"><div class="check-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d9e62" stroke-width="3.4"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-            <p><b>Honest pricing</b>Every cost shown before you book. No surprise invoices, ever.</p></div>
-        </div>
-      </div>
-      <div class="stats">
-        <div class="stat frost"><b><span data-count="24">0</span><i>h</i></b><span>Results Turnaround</span></div>
-        <div class="stat frost"><b><span data-count="98">0</span><i>%</i></b><span>On-Time Appointments</span></div>
-        <div class="stat frost"><b><span data-count="42">0</span></b><span>Clinicians On Team</span></div>
-        <div class="stat frost"><b><span data-count="6200">0</span><i>+</i></b><span>Patients Cared For</span></div>
-      </div>
-    </div>
-  </section>
+<!-- BOOKING -->
+<div class="wrap" id="book">
+  <div class="book-card rv">
+    <h3>Book an appointment in under a minute</h3>
+    <p>Tell us what you need — we confirm your slot by phone within 30 minutes during opening hours.</p>
+    <form class="book-form" id="bookForm">
+      <input type="text" name="name" placeholder="Your full name" required aria-label="Your full name">
+      <input type="tel" name="phone" placeholder="Phone number" required aria-label="Phone number">
+      <select name="dept" required aria-label="Choose a department">
+        <option value="">Choose a department…</option>
+        <option>General Medicine</option>
+        <option>Dental Care</option>
+        <option>Diagnostics &amp; Lab Tests</option>
+        <option>Mother &amp; Child</option>
+        <option>Health Checkup Package</option>
+      </select>
+      <input type="date" name="date" required aria-label="Preferred date">
+      <button class="btn btn-coral" type="submit">Request Slot</button>
+    </form>
+    <div class="book-ok" id="bookOk">Thank you — your request is in. We will call you within 30 minutes to confirm your appointment.</div>
+  </div>
+</div>
 
-  <!-- CARE PLANS -->
-  <section id="plans" style="padding-top:20px">
-    <div class="wrap">
-      <div class="sec-head frost">
-        <span class="sec-tag">Care Plans</span>
-        <h2>One plan. Everything visible.</h2>
-        <p>Membership covers the checks that catch things early — so care stays calm, scheduled and unsurprising.</p>
-      </div>
-      <div class="plans">
-        <article class="plan frost">
-          <div class="plan-name">Essential</div>
-          <div class="plan-price">$29<span>/month</span></div>
-          <ul>
-            <li>Annual full health screening</li>
-            <li>Same-day GP access</li>
-            <li>Results explained in 24h</li>
-            <li>Digital health record</li>
-          </ul>
-          <a class="btn btn-glass plan-btn" href="#services">Start Essential</a>
-        </article>
-        <article class="plan featured frost">
-          <div class="plan-badge">Most Chosen</div>
-          <div class="plan-name">Complete</div>
-          <div class="plan-price">$59<span>/month</span></div>
-          <ul>
-            <li>Everything in Essential</li>
-            <li>Imaging included, twice a year</li>
-            <li>Heart &amp; skin programs</li>
-            <li>Priority booking, 7 days a week</li>
-            <li>Family member at half price</li>
-          </ul>
-          <a class="btn btn-teal plan-btn" href="#services">Start Complete</a>
-        </article>
-        <article class="plan frost">
-          <div class="plan-name">Family</div>
-          <div class="plan-price">$99<span>/month</span></div>
-          <ul>
-            <li>Two adults + children covered</li>
-            <li>Everything in Complete</li>
-            <li>One shared family dashboard</li>
-            <li>School &amp; sports health checks</li>
-          </ul>
-          <a class="btn btn-glass plan-btn" href="#services">Start Family</a>
-        </article>
-      </div>
-      <p class="plans-note frost">No joining fee · Cancel any time · Every price shown before you book — <b>the Lumen promise.</b></p>
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Our Services</span>
+      <h2>Everything your family needs, in one building</h2>
+      <p>No referrals across town, no waiting a week for results. Four departments working together on your health.</p>
     </div>
-  </section>
-
-  <!-- STORIES -->
-  <section id="stories" style="padding-top:20px">
-    <div class="testi frost">
-      <span class="sec-tag">Patient Stories</span>
-      <blockquote>“For the first time, I actually <span>understood my own scan</span>. The doctor drew on it, explained it, and the worry I'd carried for a year just… dissolved.”</blockquote>
-      <cite>
-        <span class="avatar">MR</span>
-        <div><b>Maya Rahal</b><span>Heart Health Program, 2026</span></div>
-      </cite>
-    </div>
-    <div class="wrap" style="margin-top:80px">
-      <div class="app-strip frost">
-        <div>
-          <h3>Your results, in your pocket.</h3>
-          <p>The Lumen app holds your record, explains trends over time, and lets you message your care team directly — replies within one working day.</p>
+    <div class="svc-grid">
+      <article class="svc rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/4266936/pexels-photo-4266936.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="A Lumen Care doctor discussing results with a patient on a tablet" loading="lazy"></div>
+        <div class="bd">
+          <h3>General Medicine</h3>
+          <p>Everyday illness, ongoing conditions and honest advice from family doctors who know your history.</p>
+          <ul><li>Fever, flu &amp; infections</li><li>Diabetes &amp; blood pressure care</li><li>ECG &amp; heart screening</li></ul>
+          <div class="foot"><span class="price"><small>Consultation from</small> $25</span><a class="go" href="#book">Book →</a></div>
         </div>
-        <a class="btn btn-teal" href="#services">Get the App</a>
+      </article>
+      <article class="svc rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/4687346/pexels-photo-4687346.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="The modern dental suite at Lumen Care with chair and equipment" loading="lazy"></div>
+        <div class="bd">
+          <h3>Dental Care</h3>
+          <p>Gentle, pain-managed dentistry for the whole family — from a six-month clean to a full smile repair.</p>
+          <ul><li>Checkup, clean &amp; polish</li><li>Fillings, crowns &amp; implants</li><li>Kids' dentistry</li></ul>
+          <div class="foot"><span class="price"><small>Checkup from</small> $35</span><a class="go" href="#book">Book →</a></div>
+        </div>
+      </article>
+      <article class="svc rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/9574448/pexels-photo-9574448.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="A laboratory scientist holding a rack of blood test samples" loading="lazy"></div>
+        <div class="bd">
+          <h3>Diagnostics &amp; Lab</h3>
+          <p>Our own accredited laboratory on site — 300+ tests with most reports ready the same or next day.</p>
+          <ul><li>Blood, urine &amp; hormone tests</li><li>Ultrasound &amp; X-ray</li><li>Reports in 24 hours</li></ul>
+          <div class="foot"><span class="price"><small>Tests from</small> $9</span><a class="go" href="#book">Book →</a></div>
+        </div>
+      </article>
+      <article class="svc rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/8460047/pexels-photo-8460047.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="A paediatrician examining a smiling child while the mother watches" loading="lazy"></div>
+        <div class="bd">
+          <h3>Mother &amp; Child</h3>
+          <p>Pregnancy care, newborn checks and a paediatric team children actually look forward to visiting.</p>
+          <ul><li>Pregnancy scans &amp; care</li><li>Vaccinations</li><li>Child growth checkups</li></ul>
+          <div class="foot"><span class="price"><small>Consultation from</small> $25</span><a class="go" href="#book">Book →</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="pharmacy rv">
+      <div class="ph"><img src="https://images.pexels.com/photos/14797864/pexels-photo-14797864.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="The Lumen Care in-house pharmacy with shelves of medicine" loading="lazy"></div>
+      <div class="bd">
+        <h3>An in-house pharmacy, so you leave with everything</h3>
+        <p>Your prescription is prepared while you finish your consultation. Our pharmacists check every dose against your file and explain exactly how to take it — no second trip, no guesswork.</p>
+        <div class="tags"><span>Open till 9 PM</span><span>Genuine, sourced medicines</span><span>Free dose counselling</span><span>Home delivery in the district</span></div>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="sec docs" id="doctors">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Meet Your Doctors</span>
+      <h2>Specialists who listen first, treat second</h2>
+      <p>Every Lumen Care doctor is fully licensed, background-checked and reviewed by patients after each visit.</p>
+    </div>
+    <div class="doc-grid">
+      <article class="doc rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Portrait of Dr. Sarah Linden" loading="lazy"></div>
+        <div class="bd">
+          <h3>Dr. Sarah Linden</h3>
+          <div class="spec">Family Medicine · Clinic Director</div>
+          <div class="meta"><span><b>Experience:</b> 14 years</span><span><b>At clinic:</b> Mon–Fri, 9 AM – 5 PM</span><span><b>Languages:</b> English, Spanish</span></div>
+          <a class="bk" href="#book">Book with Dr. Linden →</a>
+        </div>
+      </article>
+      <article class="doc rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/6129497/pexels-photo-6129497.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Portrait of Dr. Michael Reyes" loading="lazy"></div>
+        <div class="bd">
+          <h3>Dr. Michael Reyes</h3>
+          <div class="spec">Internal Medicine &amp; Heart Health</div>
+          <div class="meta"><span><b>Experience:</b> 21 years</span><span><b>At clinic:</b> Mon–Thu, 10 AM – 6 PM</span><span><b>Languages:</b> English</span></div>
+          <a class="bk" href="#book">Book with Dr. Reyes →</a>
+        </div>
+      </article>
+      <article class="doc rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/5355867/pexels-photo-5355867.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Portrait of Dr. Daniel Kovac in the dental suite" loading="lazy"></div>
+        <div class="bd">
+          <h3>Dr. Daniel Kovac</h3>
+          <div class="spec">Dental Surgeon · Implants</div>
+          <div class="meta"><span><b>Experience:</b> 11 years</span><span><b>At clinic:</b> Tue–Sat, 9 AM – 7 PM</span><span><b>Languages:</b> English, German</span></div>
+          <a class="bk" href="#book">Book with Dr. Kovac →</a>
+        </div>
+      </article>
+      <article class="doc rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/6749770/pexels-photo-6749770.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Portrait of Dr. Amara Osei holding a stethoscope" loading="lazy"></div>
+        <div class="bd">
+          <h3>Dr. Amara Osei</h3>
+          <div class="spec">Paediatrics &amp; Child Health</div>
+          <div class="meta"><span><b>Experience:</b> 9 years</span><span><b>At clinic:</b> Mon–Sat, 8 AM – 4 PM</span><span><b>Languages:</b> English, French</span></div>
+          <a class="bk" href="#book">Book with Dr. Osei →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="sec pkgs" id="packages">
+  <div class="wrap">
+    <div class="pkg-grid">
+      <div class="pkg-side rv">
+        <span class="kicker">Health Checkup Packages</span>
+        <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin:.55rem 0 .7rem">One visit. Every answer about your health.</h2>
+        <p style="color:var(--muted);margin-bottom:1.4rem">Fixed prices, no surprises at the till. Fast from midnight, walk in any morning — most reports are in your hands, and explained by a doctor, within 24 hours.</p>
+        <img src="https://images.pexels.com/photos/8460126/pexels-photo-8460126.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="A doctor reviewing a patient's ECG results" loading="lazy">
+        <div class="note"><b>Not sure which package fits?</b> Book the Essential Check and upgrade on the day — you only pay the difference.</div>
+      </div>
+      <div>
+        <article class="pkg rv">
+          <div><h3>Essential Check</h3><p class="who">The yearly once-over for adults who feel fine and want to stay that way.</p></div>
+          <div class="amt"><div class="v">$49</div><div class="u">per person</div></div>
+          <ul><li>Doctor consultation</li><li>Blood pressure &amp; BMI</li><li>Full blood count</li><li>Blood sugar</li><li>Urine analysis</li></ul>
+        </article>
+        <article class="pkg hot rv">
+          <span class="tag">Most Booked</span>
+          <div><h3>Full Body Check</h3><p class="who">Our complete screening — the one most families choose once a year.</p></div>
+          <div class="amt"><div class="v">$119</div><div class="u">per person</div></div>
+          <ul><li>Everything in Essential</li><li>ECG &amp; heart review</li><li>Liver &amp; kidney panels</li><li>Cholesterol profile</li><li>Vitamin D &amp; B12</li><li>Doctor report review</li></ul>
+        </article>
+        <article class="pkg rv">
+          <div><h3>Executive Check</h3><p class="who">The deepest look we offer, with imaging and a full hour with a senior doctor.</p></div>
+          <div class="amt"><div class="v">$229</div><div class="u">per person</div></div>
+          <ul><li>Everything in Full Body</li><li>Ultrasound abdomen</li><li>Chest X-ray</li><li>Thyroid panel</li><li>Dental check included</li><li>1-hour senior consult</li></ul>
+        </article>
+        <a class="btn btn-coral" href="#book" style="margin-top:.4rem">Book a Checkup</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-photo rv">
+        <img src="https://images.pexels.com/photos/6129676/pexels-photo-6129676.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A Lumen Care nurse measuring a patient's blood pressure" loading="lazy">
+        <div class="chip">Vitals checked at every visit<span>Free for all registered patients</span></div>
+      </div>
+      <div class="rv">
+        <span class="kicker">Why Lumen Care</span>
+        <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin:.55rem 0 .4rem">Care that treats you like a neighbour, not a number</h2>
+        <div class="why-list">
+          <div class="why-item">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6l4.2 2.5-.8 1.3L11 13.5V7h2z"/></svg></span>
+            <div><h3>Seen today, not next week</h3><p>Same-day slots every morning and evening, and a 12-minute average wait for walk-ins.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9 17l-4-4 1.4-1.4L9 14.2l6.6-6.6L17 9z"/></svg></span>
+            <div><h3>Reports you actually understand</h3><p>Every lab report comes with a plain-language summary and a doctor's call if anything needs attention.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L3 6v6c0 5 4 8.4 9 10 5-1.6 9-5 9-10V6zm-1.5 14.6L7 13.1l1.4-1.4 2.1 2.1 4.6-4.6L16.5 10.6z"/></svg></span>
+            <div><h3>Honest, fixed pricing</h3><p>The price on this page is the price you pay. If a test isn't needed, we will tell you not to take it.</p></div>
+          </div>
+          <div class="why-item">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9C.4 8.9 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4C21.7 5 23.6 8.9 22 12c-2.5 4.3-10 9-10 9z" transform="scale(.92) translate(1,0)"/></svg></span>
+            <div><h3>One file, whole family</h3><p>Your family's records live in one secure file, so any Lumen doctor sees the full picture instantly.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec testi" id="reviews">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Patient Reviews</span>
+      <h2>4.9 out of 5, from the people who matter</h2>
+      <p>Real reviews from registered patients, collected after their visits.</p>
+    </div>
+    <div class="testi-grid">
+      <article class="tst rv">
+        <div class="stars">★★★★★</div>
+        <p>"Booked at 9 in the morning, seen by 9:20, and my blood reports were explained to me the next day — on the phone, in words I understood. This is how a clinic should feel."</p>
+        <div class="who"><span class="av">MK</span><div><b>Meena Krishnan</b><span>Full Body Check patient</span></div></div>
+      </article>
+      <article class="tst rv">
+        <div class="stars">★★★★★</div>
+        <p>"My daughter used to dread the dentist. Dr. Kovac's team had her laughing in the chair, and my own implant was painless from start to finish. Worth every cent."</p>
+        <div class="who"><span class="av">JO</span><div><b>James O'Neill</b><span>Dental patient</span></div></div>
+      </article>
+      <article class="tst rv">
+        <div class="stars">★★★★★</div>
+        <p>"Through my whole pregnancy, Dr. Osei and the mother &amp; child team knew our names, our file, our worries. Our son now sees her too — we wouldn't go anywhere else."</p>
+        <div class="who"><span class="av">FA</span><div><b>Fatima Al-Sayed</b><span>Mother &amp; Child patient</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <img class="bg" src="https://images.pexels.com/photos/7108318/pexels-photo-7108318.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Feeling unwell? Book today, be seen today.</h2>
+      <p>Same-day appointments for registered and new patients alike. Walk in, call, or send the booking form — whichever is easiest.</p>
+    </div>
+    <div class="call rv">
+      <small>Call the front desk</small>
+      <div class="ph">+1 (555) 013-4470</div>
+      <a class="btn btn-coral" href="#book">Book an Appointment</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  <div class="foot-shell">
+  <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="foot-logo">LUMEN<span>CARE</span></div>
-        <p style="color:#b9d4d4;font-size:14px;margin-top:14px;max-width:280px;line-height:1.7">14 Clarity Square, open Monday–Saturday, 7:30–20:00. Emergencies: always call your local emergency number first.</p>
+        <a class="logo" href="#top">
+          <span class="mark"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
+          <span>Lumen Care<small>Clinic &amp; Diagnostics</small></span>
+        </a>
+        <p>A private family clinic and diagnostics centre — doctors, dental care, laboratory tests and mother &amp; child care under one roof since 2011.</p>
       </div>
-      <div><h4>Services</h4><a href="#services">Health Screening</a><a href="#services">Imaging</a><a href="#services">Heart Program</a><a href="#services">Skin Clinic</a></div>
-      <div><h4>Clinic</h4><a href="#approach">Approach</a><a href="#stories">Stories</a><a href="#">Careers</a></div>
-      <div><h4>Patients</h4><a href="#">Book a Visit</a><a href="#">Your Record</a><a href="#">Insurance</a></div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#doctors">Meet the Doctors</a></li>
+          <li><a href="#packages">Health Packages</a></li>
+          <li><a href="#reviews">Patient Reviews</a></li>
+          <li><a href="#book">Book an Appointment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li>General Medicine</li>
+          <li>Dental Care</li>
+          <li>Diagnostics &amp; Lab Tests</li>
+          <li>Mother &amp; Child</li>
+          <li>In-house Pharmacy</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <div class="frow"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>124 Wellness Avenue, Maple District</span></div>
+        <div class="frow"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6l4.2 2.5-.8 1.3L11 13.5V7h2z"/></svg><span>Mon–Sat: 8:00 AM – 9:00 PM<br>Sun: 9:00 AM – 2:00 PM</span></div>
+        <div class="frow"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg><span>+1 (555) 013-4470<br>care@lumencare.example</span></div>
+      </div>
     </div>
-    <div class="foot-base"><span>© 2026 Lumen Care Clinics</span><span>Glass &amp; Air — Concept C</span></div>
+    <div class="foot-bot">
+      <span>© 2026 Lumen Care Clinic &amp; Diagnostics. A concept website — not a real medical provider.</span>
+      <span>Photography via Pexels: Vitaly Gariev, Cedric Fauntleroy, Polina Zimmerman, Tima Miroshnichenko, Los Muertos Crew, Pavel Danilyuk, RDNE Stock project &amp; others.</span>
+    </div>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- THREE: floating glass blocks around a warm core ---------- */
-  try{
-    if(window.THREE && !reduce){
-      var cv = document.getElementById('glass-canvas');
-      var rend = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
-      rend.setPixelRatio(Math.min(window.devicePixelRatio,1.6));
-      rend.setSize(innerWidth, innerHeight);
-      var scene = new THREE.Scene();
-      scene.fog = new THREE.Fog(0xe8f6f7, 14, 30);
-      var cam = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, .1, 100);
-      cam.position.set(0, 0, 12);
-
-      /* bright clinical env → PMREM for glass reflections */
-      var pmrem = new THREE.PMREMGenerator(rend);
-      var es = new THREE.Scene();
-      var panel = function(c,x,y,z,w,h,i){ var col=new THREE.Color(c); col.multiplyScalar(i||1);
-        var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));
-        m.position.set(x,y,z); m.lookAt(0,0,0); es.add(m); };
-      panel(0xffffff, 0, 8, 2, 14, 6, 7);
-      panel(0xbfeef2, -9, 2, 0, 8, 10, 2.4);
-      panel(0xffffff, 9, 1, 2, 8, 10, 3.4);
-      panel(0xffd9ae, 3, -6, 5, 8, 5, 2.6);   /* warm floor bounce */
-      panel(0xe8f6f7, 0, 0, -10, 24, 14, 1.4);
-      scene.environment = pmrem.fromScene(es, .05).texture;
-
-      scene.add(new THREE.AmbientLight(0xffffff, .7));
-      var coreLight = new THREE.PointLight(0xff9e5e, 90, 26);
-      scene.add(coreLight);
-      var cool = new THREE.DirectionalLight(0xcfeef2, 1.4); cool.position.set(-6,8,6); scene.add(cool);
-
-      /* the warm core — a soft heart of light inside the glass */
-      var core = new THREE.Mesh(new THREE.IcosahedronGeometry(.62, 3),
-        new THREE.MeshStandardMaterial({color:0xffb37a, emissive:0xff8b3d, emissiveIntensity:1.6, roughness:.4}));
-      core.position.set(3.4, .6, -1);
-      scene.add(core);
-      var halo = new THREE.Mesh(new THREE.SphereGeometry(1.25, 32, 32),
-        new THREE.MeshBasicMaterial({color:0xffc490, transparent:true, opacity:.16, depthWrite:false}));
-      halo.position.copy(core.position); scene.add(halo);
-
-      /* glass blocks */
-      var glassMat = new THREE.MeshPhysicalMaterial({
-        color:0xeafcfd, metalness:0, roughness:.06, transparent:true, opacity:.30,
-        clearcoat:1, clearcoatRoughness:.08, envMapIntensity:1.7, side:THREE.DoubleSide});
-      var blocks = [];
-      var defs = [
-        [1.9,1.9,1.9, 3.4,.6,-1], [1.1,1.5,.9, 1.6,2.2,-2.5], [1.3,.8,1.2, 5.3,2.0,-2],
-        [.8,.8,.8, 5.6,-1.2,-1.5], [1.5,1.1,1.0, 1.2,-1.8,-2.2], [.9,1.3,.8, -4.5,2.6,-3],
-        [1.2,1.2,1.2, -5.6,-.6,-2.6], [.7,.9,.7, -3.4,-2.4,-2], [1.0,.7,1.4, 6.8,.4,-3.4],
-        [.65,.65,.65, 2.2,3.4,-3.2]
-      ];
-      defs.forEach(function(d, i){
-        var b = new THREE.Mesh(new THREE.BoxGeometry(d[0],d[1],d[2]), glassMat);
-        b.position.set(d[3],d[4],d[5]);
-        b.rotation.set(Math.random()*.7, Math.random()*.9, Math.random()*.5);
-        b.userData = {ph:Math.random()*6.28, sp:.25+Math.random()*.3, by:d[4],
-                      rx:(Math.random()-.5)*.0016, ry:(Math.random()-.5)*.0022};
-        scene.add(b); blocks.push(b);
-      });
-
-      var mx = 0, my = 0, tx = 0, ty = 0;
-      addEventListener('mousemove', function(e){ tx = e.clientX/innerWidth-.5; ty = e.clientY/innerHeight-.5; }, {passive:true});
-      addEventListener('resize', function(){
-        rend.setSize(innerWidth, innerHeight);
-        cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
-      });
-
-      var t = 0, scrollP = 0;
-      addEventListener('scroll', function(){ scrollP = Math.min(scrollY/innerHeight, 2); }, {passive:true});
-      (function animate(){
-        requestAnimationFrame(animate);
-        t += .009;
-        mx += (tx-mx)*.03; my += (ty-my)*.03;
-        blocks.forEach(function(b){
-          b.position.y = b.userData.by + Math.sin(t*b.userData.sp*2.4 + b.userData.ph)*.3;
-          b.rotation.x += b.userData.rx; b.rotation.y += b.userData.ry;
-        });
-        core.scale.setScalar(1 + Math.sin(t*1.8)*.05);
-        halo.scale.setScalar(1 + Math.sin(t*1.8)*.09);
-        coreLight.intensity = 90 + Math.sin(t*1.8)*16;
-        cam.position.x = mx*1.4; cam.position.y = -my*.9 - scrollP*.55;
-        cam.lookAt(.8, -scrollP*.3, 0);
-        rend.render(scene, cam);
-      })();
-    }
-  }catch(e){ /* glass world is an enhancement */ }
-
-  /* ---------- GSAP: frost-dissolve reveals ---------- */
-  if(window.gsap && !reduce){
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.to('.mask > span', {y:0, duration:1.25, ease:'power4.out', stagger:.13, delay:.2});
-    gsap.utils.toArray('.frost').forEach(function(el){
-      gsap.fromTo(el,
-        {opacity:0, filter:'blur(16px)', y:26, scale:.985},
-        {opacity:1, filter:'blur(0px)', y:0, scale:1, duration:1.25, ease:'power3.out',
-         scrollTrigger:{trigger:el, start:'top 88%'}});
+  "use strict";
+  var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  if(burger&&menu){
+    burger.addEventListener('click',function(){menu.classList.toggle('open');});
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
+  }
+  var form=document.getElementById('bookForm'),ok=document.getElementById('bookOk');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      form.style.display='none';
+      if(ok){ok.classList.add('show');}
     });
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function runCounters(){
     document.querySelectorAll('[data-count]').forEach(function(el){
-      var target = +el.getAttribute('data-count'), obj = {v:0};
-      gsap.to(obj, {v:target, duration:1.9, ease:'power2.out',
-        scrollTrigger:{trigger:el, start:'top 92%'},
-        onUpdate:function(){ el.textContent = Math.round(obj.v).toLocaleString(); }});
+      var target=parseInt(el.getAttribute('data-count'),10)||0;
+      if(reduce){el.textContent=target;return;}
+      var obj={v:0};
+      gsap.to(obj,{v:target,duration:1.6,ease:'power2.out',
+        onUpdate:function(){el.textContent=Math.round(obj.v);},
+        scrollTrigger:{trigger:el,start:'top 92%',once:true}});
     });
-  } else {
-    document.querySelectorAll('.frost').forEach(function(el){ el.style.opacity=1; });
-    document.querySelectorAll('.mask > span').forEach(function(el){ el.style.transform='none'; });
-    document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = (+el.getAttribute('data-count')).toLocaleString(); });
+  }
+  if(window.gsap&&window.ScrollTrigger&&!reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.rv').forEach(function(el){
+      gsap.from(el,{y:36,opacity:0,duration:.9,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+    });
+    gsap.from('.hero-copy > *',{y:30,opacity:0,duration:.9,stagger:.1,ease:'power3.out',delay:.1});
+    runCounters();
+  }else{
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      el.textContent=el.getAttribute('data-count');
+    });
   }
 })();
 </script>
