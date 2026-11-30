@@ -64,10 +64,11 @@
   @media(max-width:520px){.langbtn{display:none}}
 
   /* hero */
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:108px 4.5vw 44px}
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:108px 4.5vw 74px}
   @media(max-width:900px){.hero{padding:96px 5vw 34px}}
   .hero-left{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-start;padding:0;max-width:920px}
-  .hero-giant{position:absolute;top:9%;left:2vw;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(110px,17vw,260px);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.5px rgba(243,237,226,.30);white-space:nowrap;pointer-events:none;z-index:1}
+  .hero-left p{color:#D9D0BC}
+  .hero-giant{position:absolute;top:9%;left:2vw;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(110px,17vw,260px);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.5px rgba(243,237,226,.20);white-space:nowrap;pointer-events:none;z-index:1}
   .hero-kicker{font-size:11px;font-weight:800;letter-spacing:.5em;color:var(--gold);margin-bottom:16px}
   .hero h1{font-size:clamp(52px,7.4vw,108px);line-height:.98;font-weight:600;position:relative;z-index:3}
   .hero h1 .w{display:inline-block}
@@ -106,9 +107,9 @@
   .hero-rule span:last-child{background:linear-gradient(90deg,transparent,var(--gold))}
   .hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:3}
   .hero-chips i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.26em;color:var(--gold2);border:1px solid rgba(230,190,110,.4);border-radius:999px;padding:8px 13px;background:rgba(14,13,11,.35)}
-  #gem3d{position:absolute;z-index:5;left:50%;top:47%;width:min(360px,32vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
-  @media(max-width:1100px){#gem3d{top:45%;width:min(240px,46vw)}}
-  .scroll-hint{position:absolute;left:4.5vw;bottom:20px;z-index:5;font-size:10px;letter-spacing:.4em;color:var(--mut);font-weight:700;animation:hint 2.2s ease-in-out infinite}
+  #gem3d{position:absolute;z-index:5;left:50%;top:39%;width:min(320px,29vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+  @media(max-width:1100px){#gem3d{top:38%;width:min(215px,44vw)}}
+  .scroll-hint{display:none;position:absolute;left:4.5vw;bottom:20px;z-index:5;font-size:10px;letter-spacing:.4em;color:var(--mut);font-weight:700;animation:hint 2.2s ease-in-out infinite}
   @keyframes hint{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
   /* marquee */
