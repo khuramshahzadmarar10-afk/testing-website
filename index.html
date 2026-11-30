@@ -143,6 +143,24 @@
   .card .info .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
   .card .price{font-weight:800;letter-spacing:.06em}
   .card .tag{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--gold2);border:1px solid rgba(198,161,91,.5);padding:5px 10px;border-radius:999px}
+  .card{transition:box-shadow .35s ease,border-color .35s ease}
+  .card:hover{box-shadow:0 26px 50px rgba(0,0,0,.5),0 0 0 1px rgba(230,190,110,.18);border-color:rgba(230,190,110,.65)}
+
+  /* full-page motion pass — shine sweeps, link underlines, image zoom, drifting glows */
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:'';position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+  .btn:hover::after{left:135%}
+  nav .links a{position:relative}
+  nav .links a::after{content:'';position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+  nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .hbox .himg{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .hbox:hover .himg{transform:scale(1.07)}
+  .hero-glow{animation:glowdrift 14s ease-in-out infinite alternate}
+  @keyframes glowdrift{from{transform:translate(0,0) scale(1);opacity:.85}to{transform:translate(3%,2.5%) scale(1.07);opacity:1}}
+  .endcard{position:relative;overflow:hidden}
+  .endcard>*{position:relative;z-index:1}
+  .endcard::before{content:'';position:absolute;left:50%;top:-24%;width:72%;height:72%;background:radial-gradient(50% 50% at 50% 50%,rgba(233,201,136,.17),transparent 70%);pointer-events:none;animation:endglow 12s ease-in-out infinite alternate}
+  @keyframes endglow{from{transform:translateX(-57%) scale(1);opacity:.65}to{transform:translateX(-43%) scale(1.14);opacity:1}}
 
   /* lookbook */
   .lookwrap{margin-top:60px}
@@ -270,7 +288,7 @@
     
     .scroll-hint{display:none}
   }
-  @media (prefers-reduced-motion: reduce){.mq-track,.grain,.scroll-hint{animation:none!important}}
+  @media (prefers-reduced-motion: reduce){.mq-track,.grain,.scroll-hint,.hero-glow,.endcard::before{animation:none!important}.btn::after{display:none}}
 </style>
 </head>
 <body>
@@ -930,6 +948,44 @@
       {y:-190, opacity:0, rotation:function(i){ return i % 2 ? -3 : 3; }},
       {y:0, opacity:1, rotation:0, duration:.9, ease:'back.out(1.15)', stagger:.14,
        scrollTrigger:{trigger:'#grid', start:'top 86%', once:true}});
+  }
+
+  /* ---------- full-page motion pass — heading-group staggers + lookbook image life ---------- */
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* section heading groups: children rise in staggered (generic .reveal loop below skips these) */
+    [
+      {trigger:'#collection', kids:'#collection .sec-kicker, #collection .sec-title, #collection .sec-sub, #collection .filters'},
+      {trigger:'.look-head', kids:'.look-head .sec-kicker, .look-head .sec-title'},
+      {trigger:'.stats', kids:'.stats .stat'},
+      {trigger:'.news', kids:'.news .sec-kicker, .news h2, .news p, .news form'},
+      {trigger:'.endcard', kids:'.endcard .big, .endcard p, .endcard .cols'}
+    ].forEach(function(g){
+      var kids = document.querySelectorAll(g.kids);
+      if(!kids.length) return;
+      kids.forEach(function(k){ k.classList.remove('reveal'); });
+      gsap.from(kids, {y:44, opacity:0, duration:.9, ease:'power3.out', stagger:.12,
+        scrollTrigger:{trigger:g.trigger, start:'top 85%'}});
+    });
+
+    /* lookbook editorial images: reveal + parallax drift + hover zoom */
+    gsap.utils.toArray('.look figure').forEach(function(fig, i){
+      var img = fig.querySelector('img');
+      gsap.from(fig, {y:46, opacity:0, scale:.97, duration:.9, ease:'power3.out', delay:(i % 3) * .08,
+        scrollTrigger:{trigger:fig, start:'top 94%'}});
+      if(img){
+        gsap.set(img, {scale:1.14});
+        gsap.to(img, {yPercent:5, ease:'none',
+          scrollTrigger:{trigger:'.lookwrap', start:'top bottom', end:'bottom top', scrub:true}});
+        fig.addEventListener('mouseenter', function(){ gsap.to(img, {scale:1.24, duration:.9, ease:'power3.out'}); });
+        fig.addEventListener('mouseleave', function(){ gsap.to(img, {scale:1.14, duration:.9, ease:'power3.out'}); });
+      }
+    });
+
+    /* gentle parallax drift on the hero boxes row */
+    gsap.to('.hero-boxes', {y:-34, ease:'none',
+      scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
   }
 
   /* ---------- GSAP scroll animations ---------- */
