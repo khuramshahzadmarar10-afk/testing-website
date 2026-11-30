@@ -127,13 +127,9 @@
   .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
   .fbtn{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:10px 20px;font-size:10px;font-weight:800;letter-spacing:.22em;transition:all .25s}
   .fbtn.on{background:var(--gold);color:#171410;border-color:var(--gold)}
-  .pview{overflow:hidden;margin:34px -4.5vw 0;padding:8px 4.5vw 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-  .grid{display:flex;gap:22px;width:max-content;animation:pscroll 85s linear infinite}
-  .pview:hover .grid,.pview:active .grid{animation-play-state:paused}
-  .grid .card{flex:0 0 300px}
-  @keyframes pscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media(max-width:900px){.grid .card{flex-basis:262px}}
-  @media (prefers-reduced-motion: reduce){.grid{animation:none}.pview{overflow-x:auto}}
+  .pview{overflow:visible;margin-top:34px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:22px;width:100%}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}}
   .card{background:var(--bg2);border:1px solid rgba(230,190,110,.32);border-radius:18px;overflow:hidden;transform-style:preserve-3d;will-change:transform;position:relative;cursor:pointer}
   .card.hide{display:none}
   .card .ph{overflow:hidden;position:relative}
@@ -650,7 +646,7 @@
       document.querySelectorAll('#grid .card').forEach(function(card){
         var show = (f === 'all' || card.getAttribute('data-cat') === f);
         card.classList.toggle('hide', !show);
-        if(show && window.gsap && !reduce) gsap.from(card, {opacity:0, y:24, duration:.5, ease:'power2.out'});
+        if(show && window.gsap && !reduce) gsap.fromTo(card, {opacity:0, y:-90}, {opacity:1, y:0, duration:.65, ease:'back.out(1.3)'});
       });
       setupLoop();
       if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); }, 80);
@@ -695,23 +691,8 @@
   /* ---------- products: slow auto-scroll loop ---------- */
   function setupLoop(){
     var track = document.getElementById('grid');
-    if(!track || reduce) return;
+    if(!track) return;
     track.querySelectorAll('[data-clone]').forEach(function(n){ n.remove(); });
-    var vis = Array.prototype.filter.call(track.querySelectorAll('.card'), function(c){ return !c.classList.contains('hide'); });
-    if(!vis.length) return;
-    var total = vis.length >= 5 ? 2 : 4;
-    for(var r = 1; r < total; r++){
-      vis.forEach(function(c){
-        var cl = c.cloneNode(true);
-        cl.setAttribute('data-clone', '1');
-        cl.classList.remove('reveal');
-        cl.style.opacity = ''; cl.style.transform = ''; cl.style.translate = '';
-        cl.addEventListener('click', function(){ openModal(cl); });
-        addTilt(cl, 8);
-        track.appendChild(cl);
-      });
-    }
-    track.style.animation = 'none'; void track.offsetWidth; track.style.animation = '';
   }
   setupLoop();
   document.getElementById('modalClose').addEventListener('click', closeModal);
@@ -839,6 +820,46 @@
         camera.aspect = innerWidth / innerHeight;
         camera.updateProjectionMatrix();
       }
+      // mahaul ki roshni ka aks (environment reflections) - sona aur sheesha asal isi se lagta hai
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      var envScene = new THREE.Scene();
+      function envPanel(hex, k, w, h, x, y, z, rx, ry){
+        var col = new THREE.Color(hex); col.multiplyScalar(k);
+        var pm = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:col, side:THREE.DoubleSide}));
+        pm.position.set(x, y, z); pm.rotation.set(rx, ry, 0); envScene.add(pm);
+      }
+      envPanel(0xFFF1D6, 9, 12, 5, 0, 9, 2, Math.PI / 2.3, 0);
+      envPanel(0xFF5F9E, 3.4, 7, 9, -10, 2, 0, 0, Math.PI / 2);
+      envPanel(0x7C4DFF, 2.8, 7, 9, 10, 1, -2, 0, -Math.PI / 2);
+      envPanel(0xE5C888, 2.2, 16, 4, 0, -5, 5, -Math.PI / 2.6, 0);
+      scene.environment = pmrem.fromScene(envScene, .04).texture;
+
+      // asal 3D hero - ISI scene ke andar: sunehray halkay (rings) aur kaala moti (core)
+      var heroG = new THREE.Group();
+      var goldMat = new THREE.MeshStandardMaterial({color:0xC8A24A, metalness:1, roughness:.24, envMapIntensity:1.25});
+      var goldMat2 = new THREE.MeshStandardMaterial({color:0xE9CD8F, metalness:1, roughness:.15, envMapIntensity:1.45});
+      var pearlMat = new THREE.MeshPhysicalMaterial({color:0x17130F, metalness:.35, roughness:.07, clearcoat:1, clearcoatRoughness:.08, envMapIntensity:1.6});
+      heroG.add(new THREE.Mesh(new THREE.SphereGeometry(.85, 48, 32), pearlMat));
+      var rings = [], sats = [];
+      var ringDefs = [[1.45, goldMat, .5, .2], [1.8, goldMat2, -.35, .9], [2.12, goldMat, 1.1, -.5]];
+      ringDefs.forEach(function(rd, ri){
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(rd[0], .045, 20, 140), rd[1]);
+        ring.rotation.set(rd[2], rd[3], 0);
+        heroG.add(ring); rings.push(ring);
+        var s = new THREE.Mesh(new THREE.SphereGeometry(.11, 20, 14), goldMat2);
+        s.userData = {ring:ri, ang:ri * 2.1, r:rd[0]};
+        heroG.add(s); sats.push(s);
+      });
+      scene.add(heroG);
+      var heroBase = {x:3.1, y:.85, s:1};
+      function layoutHero(){
+        var a = innerWidth / innerHeight;
+        if(a < .8){ heroBase.x = 0; heroBase.y = 2.15; heroBase.s = .6; }
+        else if(a < 1.3){ heroBase.x = 1.7; heroBase.y = 1.1; heroBase.s = .8; }
+        else { heroBase.x = 3.1; heroBase.y = .85; heroBase.s = 1; }
+      }
+      layoutHero(); addEventListener('resize', layoutHero);
+
       doSize(); addEventListener('resize', doSize);
       var mx = 0, my = 0;
       addEventListener('mousemove', function(e){ mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive:true});
@@ -864,10 +885,22 @@
         }
         pgeo.attributes.position.needsUpdate = true;
         ftex.offset.y -= .0021;
-        orbs.forEach(function(sp){ sp.position.y = sp.userData.y + Math.sin(t * .35 + sp.userData.ph) * .35; });
+        orbs.forEach(function(sp2){ sp2.position.y = sp2.userData.y + Math.sin(t * .35 + sp2.userData.ph) * .35; });
+        var sp = Math.min((window.scrollY || 0) / (window.innerHeight || 1), 1.3);
+        heroG.position.set(heroBase.x, heroBase.y + Math.sin(t * .5) * .14 + sp * 3.6, 0);
+        heroG.rotation.y = t * .22; heroG.rotation.x = Math.sin(t * .18) * .12;
+        var hs = heroBase.s * (1 - sp * .15); heroG.scale.set(hs, hs, hs);
+        rings[0].rotation.z = t * .3; rings[1].rotation.z = -t * .22; rings[2].rotation.z = t * .16;
+        sats.forEach(function(s){
+          var a2 = t * .55 + s.userData.ang;
+          var v = new THREE.Vector3(Math.cos(a2) * s.userData.r, Math.sin(a2) * s.userData.r, 0);
+          v.applyEuler(rings[s.userData.ring].rotation);
+          s.position.copy(v);
+        });
         camera.position.x += ((mx * 2.3) - camera.position.x) * .03;
-        camera.position.y += ((0.4 - my * 1.3) - camera.position.y) * .03;
-        camera.lookAt(0, 0.4, 0);
+        camera.position.y += ((0.4 - my * 1.3 + sp * 1.5) - camera.position.y) * .03;
+        camera.position.z = 11 - sp * 2.6;
+        camera.lookAt(0, 0.4 + sp * .9, 0);
         renderer.render(scene, camera);
       })();
     }catch(err){ /* gradient background remains */ }
@@ -886,6 +919,17 @@
       });
       box.addEventListener('mouseleave', function(){ box.style.transform = ''; });
     });
+  }
+
+  /* ---------- products: slide khatam - upar se gir ke ek ek apni jagah ---------- */
+  var gridCards = document.querySelectorAll('#grid .card');
+  gridCards.forEach(function(c){ c.classList.remove('reveal'); });
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo(gridCards,
+      {y:-190, opacity:0, rotation:function(i){ return i % 2 ? -3 : 3; }},
+      {y:0, opacity:1, rotation:0, duration:.9, ease:'back.out(1.15)', stagger:.14,
+       scrollTrigger:{trigger:'#grid', start:'top 86%', once:true}});
   }
 
   /* ---------- GSAP scroll animations ---------- */
