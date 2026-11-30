@@ -4,319 +4,478 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VEKTOR FORGED — Precision Performance Parts</title>
+<meta name="description" content="Forged brake systems, wheels, turbochargers and suspension hardware. Machined from aerospace-grade billet, proven on track.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Archivo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --black:#0a0a0b; --panel:#121214; --steel:#1b1b1e; --line:#26262a;
-  --txt:#f2f2f0; --dim:#8b8b90; --acc:#ff5c00; --acc2:#ffb300;
+  --txt:#f2f2f0; --dim:#9a9aa0; --acc:#ff5c00; --acc2:#ffb300;
+  --pad:clamp(70px,9vw,120px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--txt);font-family:'Archivo',sans-serif;overflow-x:hidden}
+body{background:var(--black);color:var(--txt);font-family:'Archivo',sans-serif;overflow-x:hidden;line-height:1.55}
 ::selection{background:var(--acc);color:#000}
-body::after{content:"";position:fixed;inset:-50%;z-index:2000;pointer-events:none;opacity:.055;
+img{display:block;max-width:100%}
+a{color:inherit}
+body::after{content:"";position:fixed;inset:-50%;z-index:2000;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 7s steps(5) infinite}
 @keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-2%,-3%)}}
-#forge-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
-  padding:18px 4vw;background:linear-gradient(180deg,rgba(10,10,11,.92),rgba(10,10,11,0));}
-.logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:24px;letter-spacing:.14em}
+.wrap{max-width:1440px;margin:0 auto;padding-left:4vw;padding-right:4vw}
+section{padding:var(--pad) 0}
+.kicker{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:.34em;color:var(--acc);text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:38px;height:2px;background:var(--acc)}
+.sec-title{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(30px,4.4vw,54px);line-height:1.04;letter-spacing:.01em;margin:16px 0 14px}
+.sec-sub{color:var(--dim);max-width:560px;font-size:16px}
+.btn{display:inline-block;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;
+  padding:16px 34px;text-decoration:none;cursor:pointer;border:0;transition:transform .25s,background .25s,color .25s;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn-acc{background:var(--acc);color:#0a0a0b}
+.btn-acc:hover{background:var(--acc2);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--txt);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.reveal{opacity:0;transform:translateY(30px)}
+.no-anim .reveal{opacity:1;transform:none}
+
+/* ---------- top bar + nav ---------- */
+.topbar{background:#000;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--dim);display:flex;justify-content:center;gap:34px;padding:9px 4vw;flex-wrap:wrap;text-align:center}
+.topbar b{color:var(--acc);font-weight:700}
+nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 4vw;background:rgba(10,10,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:24px;letter-spacing:.14em;text-decoration:none}
 .logo span{color:var(--acc)}
-.nav-links{display:flex;gap:36px;font-size:12px;font-weight:700;letter-spacing:.22em}
-.nav-links a{color:var(--dim);text-decoration:none;transition:color .25s}
+.nav-links{display:flex;gap:34px;font-size:12px;font-weight:700;letter-spacing:.22em}
+.nav-links a{color:var(--dim);text-decoration:none;transition:color .25s;text-transform:uppercase}
 .nav-links a:hover{color:var(--txt)}
-.nav-cta{background:var(--acc);color:#0a0a0b;font-weight:900;font-size:12px;letter-spacing:.18em;padding:12px 24px;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.25s}
+.nav-cta{background:var(--acc);color:#0a0a0b;font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:.18em;
+  padding:11px 22px;text-decoration:none;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:background .25s}
 .nav-cta:hover{background:var(--acc2)}
-/* hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px 4vw 80px;overflow:hidden;
-  background:radial-gradient(1100px 600px at 78% 40%,#1d150c 0%,var(--black) 55%)}
-.hero-inner{position:relative;z-index:3;max-width:640px}
-.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--acc);
-  border:1px solid rgba(255,92,0,.4);padding:8px 16px;margin-bottom:28px}
-.hero-tag::before{content:"";width:7px;height:7px;background:var(--acc);animation:blink 1.1s steps(2) infinite}
-@keyframes blink{50%{opacity:.15}}
-h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(58px,8.6vw,124px);line-height:.94;text-transform:uppercase;letter-spacing:.005em}
-h1 .out{color:transparent;-webkit-text-stroke:2px var(--txt)}
-h1 .acc{color:var(--acc)}
-.mask{display:block;overflow:hidden}
-.mask>span{display:block;transform:translateY(110%)}
-.hero-sub{margin-top:26px;font-size:16.5px;line-height:1.7;color:var(--dim);max-width:480px}
-.hero-sub b{color:var(--txt)}
-.hero-btns{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
-.btn{font-weight:900;font-size:12.5px;letter-spacing:.2em;padding:17px 34px;text-decoration:none;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:.25s;display:inline-block}
-.btn-acc{background:var(--acc);color:#0a0a0b}.btn-acc:hover{background:var(--acc2);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--txt);border:1px solid #3a3a40;clip-path:none}
-.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
-.hero-stats{position:relative;z-index:3;display:flex;gap:0;margin-top:64px;border:1px solid var(--line);background:rgba(18,18,20,.72);backdrop-filter:blur(6px);max-width:640px}
-.hstat{flex:1;padding:18px 20px;border-right:1px solid var(--line)}
-.hstat:last-child{border-right:none}
-.hstat b{font-family:'Oswald',sans-serif;font-size:30px;font-weight:600;display:block;color:var(--txt)}
-.hstat b i{color:var(--acc);font-style:normal}
-.hstat span{font-size:10px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase}
-.hero-side{position:absolute;right:3vw;bottom:110px;z-index:3;writing-mode:vertical-rl;font-size:10.5px;letter-spacing:.5em;color:var(--dim);text-transform:uppercase}
-/* marquee */
-.marquee{background:var(--acc);color:#0a0a0b;overflow:hidden;padding:13px 0;transform:rotate(-1.2deg) scale(1.02);position:relative;z-index:5}
-.mq-track{display:flex;width:max-content;animation:mq 16s linear infinite}
-.mq-track span{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;letter-spacing:.14em;text-transform:uppercase;padding:0 26px;white-space:nowrap}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;opacity:.92}
+.hero-shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.45) 46%,rgba(10,10,11,.05) 75%),
+  linear-gradient(0deg,var(--black) 0%,rgba(10,10,11,0) 34%),
+  linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 26%)}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;padding:120px 4vw 0}
+.hero-tag{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#e8e8e6;
+  background:rgba(10,10,11,.55);border:1px solid rgba(255,255,255,.22);padding:9px 16px;backdrop-filter:blur(4px)}
+.hero-tag i{width:8px;height:8px;background:var(--acc);display:inline-block}
+.hero h1{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;line-height:.94;letter-spacing:.005em;
+  font-size:clamp(56px,10.5vw,148px);margin:26px 0 8px;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.hero h1 .row{display:block;overflow:hidden}
+.hero h1 .row > span{display:inline-block;transform:translateY(110%)}
+.hero h1 .hollow{color:transparent;-webkit-text-stroke:2px var(--acc)}
+.hero-sub{color:#d7d7d2;max-width:520px;font-size:17px;margin-top:18px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero-btns{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap}
+.hero-stats{position:relative;z-index:2;margin-top:64px;border-top:1px solid rgba(255,255,255,.18);
+  display:grid;grid-template-columns:repeat(4,1fr);background:rgba(10,10,11,.55);backdrop-filter:blur(8px)}
+.hero-stats div{padding:22px 26px;border-right:1px solid rgba(255,255,255,.12)}
+.hero-stats div:last-child{border-right:0}
+.hero-stats b{font-family:'Oswald',sans-serif;font-size:clamp(22px,2.6vw,34px);font-weight:600;display:block;line-height:1}
+.hero-stats b em{font-style:normal;color:var(--acc)}
+.hero-stats span{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:820px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-stats div{border-bottom:1px solid rgba(255,255,255,.12)}}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d0d0f;overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:0;animation:mq 30s linear infinite;will-change:transform}
+.marquee span{font-family:'Oswald',sans-serif;font-size:15px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);padding:0 28px}
+.marquee span b{color:var(--acc);font-weight:500}
 @keyframes mq{to{transform:translateX(-50%)}}
-.marquee.dark{background:#101012;color:var(--txt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transform:none}
-.marquee.dark .mq-track{animation-duration:26s;animation-direction:reverse}
-.marquee.dark span{color:var(--dim)} .marquee.dark b{color:var(--acc);font-weight:600}
-/* sections */
-section{padding:110px 4vw;position:relative}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px;flex-wrap:wrap}
-.sec-head h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(38px,5vw,66px);text-transform:uppercase;line-height:1}
-.sec-head h2 span{color:var(--acc)}
-.sec-tag{font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--acc);text-transform:uppercase;margin-bottom:14px;display:block}
-.sec-note{color:var(--dim);font-size:14px;max-width:300px;line-height:1.65}
-/* parts grid */
-.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.part{background:var(--panel);border:1px solid var(--line);padding:26px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
-.part::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--acc),transparent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.19,1,.22,1)}
-.part:hover{border-color:#3d3d44;transform:translateY(-5px)}
-.part:hover::before{transform:scaleX(1)}
-.part-art{height:170px;margin-bottom:22px;position:relative;background:
-  radial-gradient(220px 120px at 50% 60%,rgba(255,92,0,.14),transparent 70%),var(--steel);
-  display:flex;align-items:center;justify-content:center;overflow:hidden}
-.part-art svg{width:120px;height:120px;transition:transform .6s cubic-bezier(.19,1,.22,1)}
-.part:hover .part-art svg{transform:rotate(24deg) scale(1.07)}
-.part-cat{font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--acc);text-transform:uppercase}
-.part h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:23px;text-transform:uppercase;margin:9px 0 8px}
-.part p{font-size:13.5px;color:var(--dim);line-height:1.65;min-height:44px}
-.part-row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.part-price{font-family:'Oswald',sans-serif;font-size:21px;font-weight:600}
-.part-price i{color:var(--acc);font-style:normal;font-size:13px;vertical-align:top}
-.part-link{font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--txt);text-decoration:none}
-.part-link:hover{color:var(--acc)}
-/* forge process */
-.forge{background:linear-gradient(180deg,#0d0d0f,#0a0a0b);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.step{border:1px solid var(--line);padding:30px 24px;background:rgba(255,255,255,.012);position:relative}
-.step-no{font-family:'Oswald',sans-serif;font-size:56px;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--acc);line-height:1}
-.step h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;margin:16px 0 10px}
-.step p{font-size:13.5px;color:var(--dim);line-height:1.7}
-.big-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;text-align:left}
-.big-stat b{font-family:'Oswald',sans-serif;font-size:clamp(40px,4.6vw,62px);font-weight:700;display:block;line-height:1}
-.big-stat b i{color:var(--acc);font-style:normal}
-.big-stat span{font-size:10.5px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;display:block;margin-top:8px}
-.big-stat{border-top:2px solid var(--acc);padding-top:20px}
-/* dyno proof */
-.dyno-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:22px;align-items:stretch}
-.dyno-chart{background:var(--panel);border:1px solid var(--line);padding:30px 26px 22px}
-.dyno-legend{display:flex;gap:26px;align-items:center;margin-top:16px;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--dim);flex-wrap:wrap}
-.dyno-legend i{display:inline-block;width:22px;height:3px;margin-right:9px;vertical-align:middle}
-.dyno-gain{color:var(--acc);margin-left:auto;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.08em}
-.quotes{display:flex;flex-direction:column;gap:18px}
-.quotes blockquote{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);padding:24px 26px;
-  font-size:15.5px;line-height:1.65;color:#d8d8d4;flex:1}
-.quotes cite{display:block;margin-top:13px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--acc)}
-/* fitment strip */
-.fitment{border:1px solid var(--line);background:var(--panel);padding:36px 40px}
-.fit-label{font-size:11px;font-weight:900;letter-spacing:.3em;color:var(--acc);display:block;margin-bottom:20px}
-.fit-list{display:flex;flex-wrap:wrap;gap:12px 34px;font-family:'Oswald',sans-serif;font-size:17px;font-weight:500;letter-spacing:.05em}
-.fit-list b{color:var(--acc);font-weight:600;font-size:13px;margin-left:5px}
-.fit-note{margin-top:22px;color:var(--dim);font-size:14px;line-height:1.65}
-.fit-note a{color:var(--acc);text-decoration:none;font-weight:700}
-/* CTA band */
-.cta-band{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
-  background:linear-gradient(100deg,#17110a,#0d0d0f 60%);border:1px solid rgba(255,92,0,.3);padding:56px 5vw;margin:0 4vw 110px}
-.cta-band h2{font-family:'Oswald',sans-serif;font-size:clamp(30px,4vw,50px);font-weight:600;text-transform:uppercase;line-height:1.08}
-.cta-band h2 span{color:var(--acc)}
-.cta-band p{color:var(--dim);margin-top:12px;font-size:15px;max-width:520px;line-height:1.65}
-/* footer */
-footer{border-top:1px solid var(--line);padding:64px 4vw 34px;background:#080809}
-.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:48px}
-.foot-grid h4{font-size:11px;font-weight:900;letter-spacing:.3em;color:var(--acc);text-transform:uppercase;margin-bottom:16px}
-.foot-grid a{display:block;color:var(--dim);text-decoration:none;font-size:14px;margin-bottom:9px}
-.foot-grid a:hover{color:var(--txt)}
-.foot-logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:30px;letter-spacing:.12em}
-.foot-logo span{color:var(--acc)}
-.foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:22px;font-size:10.5px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
-.reveal{opacity:0;transform:translateY(34px)}
-@media(max-width:1020px){.parts{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.big-stats{grid-template-columns:1fr 1fr}.dyno-grid{grid-template-columns:1fr}}
-@media(max-width:640px){
-  .parts{grid-template-columns:1fr}.nav-links{display:none}.hero-side{display:none}
-  .hero-stats{flex-direction:column}.hstat{border-right:none;border-bottom:1px solid var(--line)}
-  .steps{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:none}.mask>span{transform:none}.mq-track{animation:none}
+
+/* ---------- categories ---------- */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.cat{position:relative;height:420px;overflow:hidden;text-decoration:none;background:var(--steel);isolation:isolate}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.85}
+.cat:hover img{transform:scale(1.07);opacity:1}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.92) 0%,rgba(10,10,11,.25) 45%,rgba(10,10,11,.15) 100%);z-index:1}
+.cat-body{position:absolute;left:0;right:0;bottom:0;padding:26px;z-index:2}
+.cat-num{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.3em;color:var(--acc)}
+.cat h3{font-family:'Oswald',sans-serif;font-size:27px;font-weight:600;text-transform:uppercase;margin:8px 0 6px}
+.cat p{color:#c9c9c4;font-size:13.5px;max-width:230px}
+.cat-meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.cat-meta .go{color:var(--txt);transition:color .25s,transform .25s}
+.cat:hover .go{color:var(--acc);transform:translateX(4px)}
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}.cat{height:340px}}
+
+/* ---------- featured parts ---------- */
+.parts-sec{background:#0d0d0f;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.parts-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.parts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.part{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s,transform .3s;will-change:transform}
+.part:hover{border-color:#3d3d44;transform:translateY(-4px)}
+.part-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--steel)}
+.part-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.part:hover .part-ph img{transform:scale(1.06)}
+.part-tag{position:absolute;top:14px;left:14px;background:var(--acc);color:#0a0a0b;font-size:10px;font-weight:900;letter-spacing:.18em;
+  padding:6px 10px;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.part-tag.dark{background:#f2f2f0}
+.part-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.part-cat{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.part h3{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;line-height:1.15;margin:9px 0 7px}
+.part-spec{color:var(--dim);font-size:13px;flex:1}
+.part-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.price{font-family:'Oswald',sans-serif;font-size:22px;font-weight:600}
+.price small{display:block;font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.add{background:transparent;color:var(--txt);border:1px solid #3d3d44;font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;
+  letter-spacing:.16em;padding:11px 18px;cursor:pointer;text-transform:uppercase;transition:background .25s,border-color .25s,color .25s;
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.add:hover{background:var(--acc);border-color:var(--acc);color:#0a0a0b}
+@media(max-width:1100px){.parts-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.parts-grid{grid-template-columns:1fr}}
+
+/* ---------- forge / showcase ---------- */
+.forge-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;margin-top:10px}
+.forge-media{position:relative}
+.forge-media .main-img{width:100%;height:520px;object-fit:cover}
+.forge-media .sub-img{position:absolute;right:-22px;bottom:-38px;width:46%;height:210px;object-fit:cover;border:6px solid var(--black);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.forge-cap{position:absolute;left:22px;bottom:22px;background:rgba(10,10,11,.78);backdrop-filter:blur(6px);padding:12px 18px;
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e8e8e6;border-left:3px solid var(--acc)}
+.steps{margin-top:38px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step n{font-family:'Oswald',sans-serif;font-size:26px;font-weight:600;color:transparent;-webkit-text-stroke:1.2px var(--acc)}
+.step h4{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.step p{color:var(--dim);font-size:14px;max-width:480px}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:76px}
+.counter{border:1px solid var(--line);background:var(--panel);padding:26px 24px}
+.counter b{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.4vw,44px);font-weight:600;line-height:1;display:block}
+.counter b em{font-style:normal;color:var(--acc);font-size:.55em;vertical-align:top}
+.counter span{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:1000px){.forge-grid{grid-template-columns:1fr}.forge-media .sub-img{right:0}}
+@media(max-width:640px){.counters{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- 3D accent ---------- */
+.accent-sec{padding-top:0}
+.accent-panel{position:relative;border:1px solid var(--line);background:radial-gradient(1100px 480px at 72% 40%,#1d1d21 0%,#101012 55%,#0b0b0c 100%);
+  display:grid;grid-template-columns:1fr 1.15fr;min-height:460px;overflow:hidden}
+.accent-copy{padding:clamp(30px,4vw,58px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.accent-copy h3{font-family:'Oswald',sans-serif;font-size:clamp(26px,3vw,40px);font-weight:600;text-transform:uppercase;line-height:1.08;margin:14px 0 12px}
+.accent-copy p{color:var(--dim);font-size:15px;max-width:420px}
+.accent-specs{display:flex;gap:34px;margin-top:30px;flex-wrap:wrap}
+.accent-specs div b{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;display:block}
+.accent-specs div span{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.accent-stage{position:relative;min-height:340px}
+#forge-canvas{position:absolute;inset:0;width:100%;height:100%}
+.accent-note{position:absolute;right:18px;bottom:14px;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);z-index:2}
+@media(max-width:900px){.accent-panel{grid-template-columns:1fr}.accent-stage{min-height:300px}}
+
+/* ---------- testimonials ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.quote{background:var(--panel);border:1px solid var(--line);padding:32px 30px;display:flex;flex-direction:column}
+.quote .stars{color:var(--acc);letter-spacing:.3em;font-size:13px}
+.quote p{font-size:16.5px;line-height:1.6;margin:18px 0 24px;flex:1}
+.quote p::before{content:"“";color:var(--acc)}
+.quote p::after{content:"”"}
+.quote-who b{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;display:block}
+.quote-who span{font-size:12px;color:var(--dim);letter-spacing:.06em}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* ---------- CTA band ---------- */
+.cta{position:relative;padding:130px 0;overflow:hidden;text-align:center}
+.cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.94),rgba(10,10,11,.55) 55%,rgba(10,10,11,.75))}
+.cta-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 4vw}
+.cta h2{font-family:'Oswald',sans-serif;font-size:clamp(36px,6vw,72px);font-weight:700;text-transform:uppercase;line-height:1}
+.cta h2 span{color:var(--acc)}
+.cta p{color:#d7d7d2;margin:18px auto 30px;max-width:480px}
+.cta-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta-form input{background:rgba(10,10,11,.7);border:1px solid rgba(255,255,255,.35);color:var(--txt);padding:15px 20px;width:min(340px,90vw);
+  font-family:'Archivo',sans-serif;font-size:14px;outline:none}
+.cta-form input:focus{border-color:var(--acc)}
+
+/* ---------- footer ---------- */
+footer{background:#060607;border-top:1px solid var(--line);padding:70px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot-grid h5{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:18px;color:var(--txt)}
+.foot-grid a{display:block;color:var(--dim);text-decoration:none;font-size:14px;padding:5px 0;transition:color .25s}
+.foot-grid a:hover{color:var(--acc)}
+.foot-about{color:var(--dim);font-size:14px;max-width:300px;margin-top:14px}
+.foot-bottom{margin-top:56px;border-top:1px solid var(--line);padding:22px 4vw;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:11.5px;color:#6d6d73;letter-spacing:.08em;max-width:1440px;margin-left:auto;margin-right:auto}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero h1 .row > span{transform:none!important}
 }
 </style>
 </head>
 <body>
+
+<div class="topbar"><span><b>Free shipping</b> on orders over $499</span><span><b>2-year</b> track warranty</span><span><b>TÜV SÜD</b> certified production</span></div>
+
 <nav>
-  <div class="logo">VEKTOR<span>FORGED</span></div>
-  <div class="nav-links"><a href="#parts">PARTS</a><a href="#forge">THE FORGE</a><a href="#racing">RACING</a></div>
-  <a class="nav-cta" href="#parts">SHOP PARTS</a>
+  <a class="logo" href="#">VEKTOR<span>FORGED</span></a>
+  <div class="nav-links">
+    <a href="#systems">Braking</a><a href="#systems">Wheels</a><a href="#systems">Induction</a><a href="#systems">Suspension</a><a href="#forge">The Forge</a>
+  </div>
+  <a class="nav-cta" href="#parts">Shop Parts</a>
 </nav>
 
-<!-- HERO -->
+<!-- ============ HERO ============ -->
 <header class="hero">
-  <canvas id="forge-canvas"></canvas>
+  <img class="hero-img" src="https://images.pexels.com/photos/26954168/pexels-photo-26954168.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Black Lamborghini front view in a dark studio" fetchpriority="high">
+  <div class="hero-shade"></div>
   <div class="hero-inner">
-    <div class="hero-tag">CNC · FORGED · DYNO-PROVEN</div>
+    <span class="hero-tag"><i></i> Precision Performance Parts — Est. 2009</span>
     <h1>
-      <span class="mask"><span class="out">Forged</span></span>
-      <span class="mask"><span>Not <span class="acc">Cast.</span></span></span>
+      <span class="row"><span>Forged,</span></span>
+      <span class="row"><span>Not <span class="hollow">Cast.</span></span></span>
     </h1>
-    <p class="hero-sub">Performance parts machined from <b>single billets of 7075 aluminium and titanium</b> — built for boost, punished on the dyno, proven on track. If it can't survive 9,000 RPM, it doesn't ship.</p>
+    <p class="hero-sub">Brake systems, wheels and forced-induction hardware machined from aerospace-grade billet and forged under 4,000 tons of pressure — built for the last lap, not the first.</p>
     <div class="hero-btns">
-      <a class="btn btn-acc" href="#parts">Browse Parts</a>
-      <a class="btn btn-ghost" href="#forge">How We Forge</a>
+      <a class="btn btn-acc" href="#parts">Shop the Range</a>
+      <a class="btn btn-ghost" href="#forge">Inside the Forge</a>
     </div>
     <div class="hero-stats">
-      <div class="hstat"><b>7075<i>-T6</i></b><span>Billet Alloy</span></div>
-      <div class="hstat"><b>+38<i>HP</i></b><span>Avg. Dyno Gain</span></div>
-      <div class="hstat"><b>0.02<i>mm</i></b><span>CNC Tolerance</span></div>
+      <div><b>40K<em>+</em></b><span>Drivers equipped</span></div>
+      <div><b>680<em>°C</em></b><span>Rotor temp tested</span></div>
+      <div><b>4,000<em>t</em></b><span>Forging pressure</span></div>
+      <div><b>TÜV<em>·</em>SÜD</b><span>Certified plant</span></div>
     </div>
   </div>
-  <div class="hero-side">Est. 2011 — Stuttgart · Detroit · Osaka</div>
 </header>
 
-<!-- MARQUEE -->
-<div class="marquee"><div class="mq-track" id="mq1"></div></div>
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack">
+  <span>GT Series <b>◆</b></span><span>Carbon Ceramic <b>◆</b></span><span>Monoblock Calipers <b>◆</b></span><span>Flow-Formed <b>◆</b></span><span>Titanium Hardware <b>◆</b></span><span>Track Division <b>◆</b></span><span>Dyno Proven <b>◆</b></span><span>Made to Race <b>◆</b></span>
+</div></div>
 
-<!-- PARTS -->
-<section id="parts">
-  <div class="sec-head reveal">
-    <div><span class="sec-tag">The Arsenal</span><h2>Hard <span>Parts</span></h2></div>
-    <p class="sec-note">Every component is serialized, weight-certified and shipped with its own dyno sheet. No exceptions.</p>
-  </div>
-  <div class="parts">
-    <article class="part reveal">
-      <div class="part-art"><svg viewBox="0 0 100 100" fill="none" stroke="#ff5c00" stroke-width="2.4"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="9"/><path d="M50 20 v10 M50 70 v10 M20 50 h10 M70 50 h10 M29 29 l7 7 M64 64 l7 7 M71 29 l-7 7 M36 64 l-7 7"/></svg></div>
-      <div class="part-cat">Forced Induction</div><h3>VX-9 Turbocharger</h3>
-      <p>Billet compressor wheel, ball-bearing core, rated to 2.4 bar. Spools 400 RPM earlier than the unit it replaces.</p>
-      <div class="part-row"><span class="part-price"><i>$</i>1,899</span><a class="part-link" href="#">ADD →</a></div>
-    </article>
-    <article class="part reveal">
-      <div class="part-art"><svg viewBox="0 0 100 100" fill="none" stroke="#ff5c00" stroke-width="2.4"><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="20" stroke-dasharray="4 5"/><circle cx="50" cy="50" r="5"/><path d="M50 18 v8 M50 74 v8 M18 50 h8 M74 50 h8"/></svg></div>
-      <div class="part-cat">Braking</div><h3>Carbon Brake Kit</h3>
-      <p>380mm carbon-ceramic rotors with forged monoblock calipers. Zero fade after 25 consecutive stops from 200.</p>
-      <div class="part-row"><span class="part-price"><i>$</i>3,450</span><a class="part-link" href="#">ADD →</a></div>
-    </article>
-    <article class="part reveal">
-      <div class="part-art"><svg viewBox="0 0 100 100" fill="none" stroke="#ff5c00" stroke-width="2.4"><path d="M22 78 V38 q0-14 14-14 h28 q14 0 14 14 v40"/><path d="M22 60 h56 M36 78 V48 M64 78 V48"/><circle cx="50" cy="36" r="5"/></svg></div>
-      <div class="part-cat">Suspension</div><h3>Coilover System GT</h3>
-      <p>3-way adjustable dampers, forged aluminium bodies, 4.1 kg lighter per corner than OEM steel.</p>
-      <div class="part-row"><span class="part-price"><i>$</i>2,275</span><a class="part-link" href="#">ADD →</a></div>
-    </article>
-    <article class="part reveal">
-      <div class="part-art"><svg viewBox="0 0 100 100" fill="none" stroke="#ff5c00" stroke-width="2.4"><path d="M14 66 C34 66 38 34 58 34 H86"/><path d="M14 78 C34 78 44 50 62 50 H86" opacity=".55"/><circle cx="16" cy="66" r="4"/><circle cx="16" cy="78" r="4"/></svg></div>
-      <div class="part-cat">Exhaust</div><h3>Titanium Exhaust</h3>
-      <p>Full titanium from turbo back. 11.8 kg total, hand-welded, with a valved bypass for street manners.</p>
-      <div class="part-row"><span class="part-price"><i>$</i>2,940</span><a class="part-link" href="#">ADD →</a></div>
-    </article>
-    <article class="part reveal">
-      <div class="part-art"><svg viewBox="0 0 100 100" fill="none" stroke="#ff5c00" stroke-width="2.4"><rect x="24" y="30" width="52" height="40" rx="3"/><path d="M24 44 h52 M38 30 v40 M62 30 v40" opacity=".6"/><circle cx="50" cy="57" r="6"/></svg></div>
-      <div class="part-cat">Cooling</div><h3>Intercooler Core</h3>
-      <p>Bar-and-plate core, CFD-shaped end tanks. Charge temps down 22°C at full boost, pressure drop under 0.08 bar.</p>
-      <div class="part-row"><span class="part-price"><i>$</i>865</span><a class="part-link" href="#">ADD →</a></div>
-    </article>
-    <article class="part reveal">
-      <div class="part-art"><svg viewBox="0 0 100 100" fill="none" stroke="#ff5c00" stroke-width="2.4"><circle cx="50" cy="50" r="30"/><path d="M50 50 L50 24 M50 50 L72 62 M50 50 L28 62" /><circle cx="50" cy="50" r="4.5"/></svg></div>
-      <div class="part-cat">Wheels</div><h3>Monoblock Wheel</h3>
-      <p>One-piece forged wheel, 7.9 kg in 19×9.5. Load-rated to 690 kg and finished in gunmetal or raw billet.</p>
-      <div class="part-row"><span class="part-price"><i>$</i>1,120</span><a class="part-link" href="#">ADD →</a></div>
-    </article>
+<!-- ============ CATEGORIES ============ -->
+<section id="systems">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">01 — Shop by System</div>
+      <h2 class="sec-title">Pick your weapon.</h2>
+      <p class="sec-sub">Four systems. One standard: if it would not survive a full race weekend at the Nürburgring, it does not carry our name.</p>
+    </div>
+    <div class="cat-grid">
+      <a class="cat reveal" href="#parts">
+        <img src="https://images.pexels.com/photos/34277923/pexels-photo-34277923.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Close-up of a performance disc brake and caliper" loading="lazy">
+        <div class="cat-body">
+          <div class="cat-num">/ 01</div><h3>Braking</h3>
+          <p>Two-piece floating rotors and monoblock calipers that bite at 680°C.</p>
+          <div class="cat-meta"><span>46 part numbers</span><span class="go">Explore →</span></div>
+        </div>
+      </a>
+      <a class="cat reveal" href="#parts">
+        <img src="https://images.pexels.com/photos/12499788/pexels-photo-12499788.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Black forged alloy wheel with red brake caliper" loading="lazy">
+        <div class="cat-body">
+          <div class="cat-num">/ 02</div><h3>Wheels</h3>
+          <p>Forged monoblock and flow-formed wheels, up to 38% lighter than cast.</p>
+          <div class="cat-meta"><span>128 fitments</span><span class="go">Explore →</span></div>
+        </div>
+      </a>
+      <a class="cat reveal" href="#parts">
+        <img src="https://images.pexels.com/photos/26083202/pexels-photo-26083202.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Macro shot of a Garrett turbocharger" loading="lazy">
+        <div class="cat-body">
+          <div class="cat-num">/ 03</div><h3>Forced Induction</h3>
+          <p>Ball-bearing turbochargers and intercoolers rated to 620 hp.</p>
+          <div class="cat-meta"><span>32 part numbers</span><span class="go">Explore →</span></div>
+        </div>
+      </a>
+      <a class="cat reveal" href="#parts">
+        <img src="https://images.pexels.com/photos/5330289/pexels-photo-5330289.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Formula car suspension and damper detail" loading="lazy">
+        <div class="cat-body">
+          <div class="cat-num">/ 04</div><h3>Suspension</h3>
+          <p>Monotube coilovers with 32-way damping, valved for your chassis.</p>
+          <div class="cat-meta"><span>54 part numbers</span><span class="go">Explore →</span></div>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 
-<div class="marquee dark"><div class="mq-track" id="mq2"></div></div>
-
-<!-- FORGE PROCESS -->
-<section class="forge" id="forge">
-  <div class="sec-head reveal">
-    <div><span class="sec-tag">The Forge</span><h2>Raw Billet → <span>Race Part</span></h2></div>
-    <p class="sec-note">Four stages. No shortcuts, no castings, no mystery metal. This is the process behind every serial number.</p>
-  </div>
-  <div class="steps">
-    <div class="step reveal"><div class="step-no">01</div><h3>Forge</h3><p>A 6,000-ton press compresses heated billet, aligning the grain structure of the metal along the load path.</p></div>
-    <div class="step reveal"><div class="step-no">02</div><h3>Machine</h3><p>5-axis CNC mills cut to 0.02 mm. A part that misses tolerance by a hair is scrapped, not shipped.</p></div>
-    <div class="step reveal"><div class="step-no">03</div><h3>Punish</h3><p>Fatigue rigs, thermal cycles and a full dyno session. Every design survives 3× its rated load before release.</p></div>
-    <div class="step reveal"><div class="step-no">04</div><h3>Certify</h3><p>Serialized, weighed, X-ray inspected and logged. Your part's full test history ships in the box.</p></div>
-  </div>
-  <div class="big-stats" id="racing">
-    <div class="big-stat reveal"><b><span data-count="14">0</span><i>yrs</i></b><span>On Track</span></div>
-    <div class="big-stat reveal"><b><span data-count="320">0</span><i>+</i></b><span>Race Wins</span></div>
-    <div class="big-stat reveal"><b><span data-count="48">0</span><i>k</i></b><span>Parts Shipped</span></div>
-    <div class="big-stat reveal"><b><span data-count="0">0</span></b><span>Structural Failures</span></div>
+<!-- ============ FEATURED PARTS ============ -->
+<section class="parts-sec" id="parts">
+  <div class="wrap">
+    <div class="parts-head reveal">
+      <div>
+        <div class="kicker">02 — Featured Hardware</div>
+        <h2 class="sec-title">Best sellers,<br>bench-tested.</h2>
+      </div>
+      <p class="sec-sub">Every part below ships with its own dyno or thermal test sheet — measured on our benches, not copied from a brochure.</p>
+    </div>
+    <div class="parts-grid">
+      <article class="part reveal">
+        <div class="part-ph">
+          <img src="https://images.pexels.com/photos/3642618/pexels-photo-3642618.jpeg?auto=compress&cs=tinysrgb&w=900" alt="High-performance brake disc and caliper close-up" loading="lazy">
+          <span class="part-tag">Best Seller</span>
+        </div>
+        <div class="part-body">
+          <div class="part-cat">Braking</div>
+          <h3>VF-380 Big Brake Kit</h3>
+          <p class="part-spec">380&nbsp;mm two-piece floating rotors · 6-piston monoblock calipers · track pads included</p>
+          <div class="part-foot"><div class="price">$1,899<small>Per axle set</small></div><button class="add" type="button">Add +</button></div>
+        </div>
+      </article>
+      <article class="part reveal">
+        <div class="part-ph">
+          <img src="https://images.pexels.com/photos/14676014/pexels-photo-14676014.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Forged alloy wheel rim close-up" loading="lazy">
+          <span class="part-tag dark">New</span>
+        </div>
+        <div class="part-body">
+          <div class="part-cat">Wheels</div>
+          <h3>VF-Mono Forged Wheel</h3>
+          <p class="part-spec">19×9.5J · 6061-T6 forged monoblock · 8.9&nbsp;kg per corner · knurled bead seat</p>
+          <div class="part-foot"><div class="price">$749<small>Per wheel</small></div><button class="add" type="button">Add +</button></div>
+        </div>
+      </article>
+      <article class="part reveal">
+        <div class="part-ph">
+          <img src="https://images.pexels.com/photos/31618512/pexels-photo-31618512.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Turbocharged engine bay with performance turbo" loading="lazy">
+        </div>
+        <div class="part-body">
+          <div class="part-cat">Forced Induction</div>
+          <h3>VF-GTX Ball-Bearing Turbo</h3>
+          <p class="part-spec">Gen II 62&nbsp;mm billet compressor · dual ceramic bearings · rated to 620&nbsp;hp</p>
+          <div class="part-foot"><div class="price">$1,649<small>Core charge waived</small></div><button class="add" type="button">Add +</button></div>
+        </div>
+      </article>
+      <article class="part reveal">
+        <div class="part-ph">
+          <img src="https://images.pexels.com/photos/14136805/pexels-photo-14136805.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Coilover shock absorber and spring close-up" loading="lazy">
+          <span class="part-tag">Track Proven</span>
+        </div>
+        <div class="part-body">
+          <div class="part-cat">Suspension</div>
+          <h3>VF-RS Coilover System</h3>
+          <p class="part-spec">Monotube dampers · 32-way adjustable · Swift springs · camber plates included</p>
+          <div class="part-foot"><div class="price">$1,299<small>Full car set</small></div><button class="add" type="button">Add +</button></div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- DYNO PROOF -->
-<section id="dyno" style="padding-top:20px">
-  <div class="sec-head reveal">
-    <div><span class="sec-tag">Dyno Room</span><h2>Claims Are Cheap. <span>Curves Aren't.</span></h2></div>
-    <p class="sec-note">VX-9 turbo kit on a 2.0L test engine, fourth-gear pull, corrected to DIN. Stock vs. Vektor — same car, same day, same dyno.</p>
+<!-- ============ THE FORGE / SHOWCASE ============ -->
+<section id="forge">
+  <div class="wrap">
+    <div class="forge-grid">
+      <div class="forge-media reveal">
+        <img class="main-img" src="https://images.pexels.com/photos/19233057/pexels-photo-19233057.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Robotic arms assembling cars on the Vektor Forged production line" loading="lazy">
+        <img class="sub-img" src="https://images.pexels.com/photos/8478212/pexels-photo-8478212.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Technician inspecting an engine bay by hand" loading="lazy">
+        <div class="forge-cap">Hall 2 — Forging &amp; Machining, Stuttgart</div>
+      </div>
+      <div class="reveal">
+        <div class="kicker">03 — The Forge</div>
+        <h2 class="sec-title">Born under 4,000 tons of pressure.</h2>
+        <p class="sec-sub">Casting pours metal into a mould and hopes for the best. Forging squeezes the grain of the metal into the shape of the part — so the strength runs exactly where the load does. That is the whole difference, and it is why our parts outlast cast ones by seasons, not weekends.</p>
+        <div class="steps">
+          <div class="step"><n>01</n><div><h4>Billet Selection</h4><p>Aerospace-grade 6061-T6 and 7075 aluminium, ultrasonically inspected and certified batch by batch.</p></div></div>
+          <div class="step"><n>02</n><div><h4>Forging</h4><p>Heated to 480°C and pressed at 4,000 tons, aligning the grain structure with the load path of the finished part.</p></div></div>
+          <div class="step"><n>03</n><div><h4>CNC Machining</h4><p>Five-axis machining to ±0.02&nbsp;mm, then shot-peened, hard-anodised and laser-etched with a traceable serial.</p></div></div>
+          <div class="step"><n>04</n><div><h4>Dyno &amp; Track Validation</h4><p>Every design survives 500 thermal cycles on the brake dyno and a full race weekend before a single unit ships.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="counters">
+      <div class="counter reveal"><b><span data-count="4000">0</span><em> t</em></b><span>Press force</span></div>
+      <div class="counter reveal"><b><span data-count="0.02" data-dec="2">0</span><em> mm</em></b><span>Machining tolerance</span></div>
+      <div class="counter reveal"><b><span data-count="500">0</span><em>×</em></b><span>Thermal cycles</span></div>
+      <div class="counter reveal"><b><span data-count="16">0</span><em> yrs</em></b><span>On the grid</span></div>
+    </div>
   </div>
-  <div class="dyno-grid">
-    <div class="dyno-chart reveal">
-      <svg viewBox="0 0 560 320" style="width:100%;height:auto;display:block">
-        <g stroke="#26262a" stroke-width="1">
-          <line x1="50" y1="20" x2="50" y2="280"/><line x1="50" y1="280" x2="540" y2="280"/>
-          <line x1="50" y1="215" x2="540" y2="215" stroke-dasharray="3 5"/><line x1="50" y1="150" x2="540" y2="150" stroke-dasharray="3 5"/>
-          <line x1="50" y1="85" x2="540" y2="85" stroke-dasharray="3 5"/>
-        </g>
-        <path d="M50 262 C 160 250 260 218 350 178 C 430 142 490 118 540 104" fill="none" stroke="#5a5a60" stroke-width="2.5" stroke-dasharray="7 6"/>
-        <path d="M50 258 C 150 236 240 178 340 118 C 420 72 490 48 540 38" fill="none" stroke="#ff5c00" stroke-width="3.5"/>
-        <circle cx="540" cy="38" r="5" fill="#ff5c00"/>
-        <g font-family="Archivo,sans-serif" font-size="12" fill="#8b8b90">
-          <text x="52" y="305">3,000 RPM</text><text x="470" y="305">8,500 RPM</text>
-          <text x="380" y="30" fill="#ff5c00" font-weight="700">VEKTOR — 486 HP</text>
-          <text x="392" y="96" fill="#8b8b90">STOCK — 348 HP</text>
-        </g>
-      </svg>
-      <div class="dyno-legend"><span><i style="background:#ff5c00"></i>VX-9 Kit</span><span><i style="background:#5a5a60"></i>Stock</span><span class="dyno-gain">+138 HP / +121 Nm</span></div>
+</section>
+
+<!-- ============ 3D ACCENT ============ -->
+<section class="accent-sec">
+  <div class="wrap">
+    <div class="accent-panel reveal">
+      <div class="accent-copy">
+        <div class="kicker">04 — The Material</div>
+        <h3>One billet.<br>Zero shortcuts.</h3>
+        <p>Before it is a wheel, a caliper or a turbine housing, every Vektor part is a single forged blank — rendered here in real time, lit the way it sits under our inspection lamps. Drag your cursor across it: the orange you see is the same light our engineers check every surface with.</p>
+        <div class="accent-specs">
+          <div><b>6061-T6</b><span>Alloy grade</span></div>
+          <div><b>Grain-aligned</b><span>Structure</span></div>
+          <div><b>−38%</b><span>Weight vs cast</span></div>
+        </div>
+      </div>
+      <div class="accent-stage">
+        <canvas id="forge-canvas"></canvas>
+        <div class="accent-note">Real-time render — WebGL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">05 — From the Paddock</div>
+      <h2 class="sec-title">Trusted where it counts.</h2>
     </div>
     <div class="quotes">
-      <blockquote class="reveal">“We bolted the kit on Friday, won on Sunday. The dyno sheet in the box matched our own rollers to within two horsepower.”<cite>— M. OKAFOR, GT4 TEAM PRINCIPAL</cite></blockquote>
-      <blockquote class="reveal">“Four seasons on the same forged internals. In this paddock, that sentence is the whole review.”<cite>— J. LINDQVIST, ENDURANCE DRIVER</cite></blockquote>
-      <blockquote class="reveal">“The only supplier whose tolerances we don't re-measure. We stopped checking because they never miss.”<cite>— R. TANAKA, ENGINE BUILDER</cite></blockquote>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>Swapped to the VF-380 kit mid-season. Pedal feel went from a suggestion to a certainty — we picked up two tenths in the braking zones alone.</p>
+        <div class="quote-who"><b>Marcus Reid</b><span>Team Principal, Reid Motorsport GT4</span></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>Three seasons, 41 race weekends, one set of rotors. Nothing else we have run comes close — the test sheet in the box matched our own dyno numbers.</p>
+        <div class="quote-who"><b>Elena Vargas</b><span>Endurance Driver, Vargas Racing</span></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>The only wheels that survived our rallycross season without a single crack. We checked them twice — dye penetrant, the lot. Still straight.</p>
+        <div class="quote-who"><b>Tom Okafor</b><span>Chief Engineer, Okafor Rally Team</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FITMENT STRIP -->
-<section style="padding:0 4vw 100px">
-  <div class="fitment reveal">
-    <span class="fit-label">CONFIRMED FITMENT</span>
-    <div class="fit-list">
-      <span>GOLF GTI / R <b>MK7–8</b></span><span>SUPRA <b>A90</b></span><span>M2 / M3 / M4 <b>G8X</b></span>
-      <span>CIVIC TYPE R <b>FK8 · FL5</b></span><span>GR86 / BRZ <b>ZN8</b></span><span>911 CARRERA <b>992</b></span>
-      <span>WRX STI <b>VA</b></span><span>MUSTANG GT <b>S650</b></span><span>ELANTRA N <b>CN7</b></span><span>MODEL 3 PERFORMANCE <b>HIGHLAND</b></span>
-    </div>
-    <p class="fit-note" style="margin-top:14px">Every fitment above was verified on our in-house cars — bought, scanned, driven hard, and measured again after 10,000 km. If a part drifts out of tolerance in that distance, it never reaches this list.</p>
-    <p class="fit-note">Don't see your chassis? Every Vektor part begins life as a scan of the car it must fit — <a href="#dyno">ask engineering</a> about development slots for new platforms.</p>
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <img src="https://images.pexels.com/photos/15397463/pexels-photo-15397463.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Race car at speed on the Daytona track" loading="lazy">
+  <div class="cta-inner reveal">
+    <h2>Your fastest lap<br>is <span>waiting.</span></h2>
+    <p>Join the pit list for 10% off your first order, early access to limited runs and setup sheets from our race engineers.</p>
+    <form class="cta-form" onsubmit="return false">
+      <input type="email" placeholder="your@email.com" aria-label="Email address" required>
+      <button class="btn btn-acc" type="submit">Join the Pit List</button>
+    </form>
   </div>
 </section>
 
-<!-- CTA -->
-<div style="height:110px"></div>
-<div class="cta-band reveal">
-  <div>
-    <h2>Building something <span>fast?</span></h2>
-    <p>Send us your spec. Our engineers reply within one business day with fitment, expected gains and a dyno estimate.</p>
-  </div>
-  <a class="btn btn-acc" href="#parts">Talk to Engineering</a>
-</div>
-
+<!-- ============ FOOTER ============ -->
 <footer>
-  <div class="foot-grid">
-    <div>
-      <div class="foot-logo">VEKTOR<span>FORGED</span></div>
-      <p style="color:var(--dim);font-size:14px;margin-top:14px;max-width:280px;line-height:1.65">Precision performance parts, forged and machined in-house since 2011.</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#">VEKTOR<span>FORGED</span></a>
+        <p class="foot-about">Forged performance parts engineered in Stuttgart and raced on five continents. If it carries our name, it has survived the dyno — and the weekend.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <a href="#systems">Braking</a><a href="#systems">Wheels</a><a href="#systems">Forced Induction</a><a href="#systems">Suspension</a><a href="#parts">Gift Cards</a>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <a href="#forge">Fitment Guide</a><a href="#forge">Torque Specs</a><a href="#forge">Warranty</a><a href="#forge">Returns</a><a href="#forge">Shipping</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#forge">The Forge</a><a href="#forge">Motorsport Program</a><a href="#forge">Dealers</a><a href="#forge">Careers</a><a href="#forge">Contact</a>
+      </div>
     </div>
-    <div><h4>Parts</h4><a href="#parts">Turbochargers</a><a href="#parts">Braking</a><a href="#parts">Suspension</a><a href="#parts">Exhaust</a></div>
-    <div><h4>Company</h4><a href="#forge">The Forge</a><a href="#racing">Racing Program</a><a href="#">Careers</a></div>
-    <div><h4>Support</h4><a href="#">Fitment Guide</a><a href="#">Warranty</a><a href="#">Shipping</a></div>
   </div>
-  <div class="foot-base"><span>© 2026 Vektor Forged GmbH</span><span>Liquid Metal — Concept B</span></div>
+  <div class="foot-bottom">
+    <span>© 2026 VEKTOR FORGED GmbH — All rights reserved.</span>
+    <span>Photography: Pexels (Image Hunter, Hyundai Motor Group, Erik Mclean, Daniel Andraski, Sergey Meshkov, Gustavo Salazar)</span>
+  </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
@@ -324,24 +483,23 @@ footer{border-top:1px solid var(--line);padding:64px 4vw 34px;background:#080809
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) document.body.classList.add('no-anim');
 
-  /* marquees */
-  var words = 'FORGED NOT CAST ✦ 7075 BILLET ✦ DYNO PROVEN ✦ 0.02MM TOLERANCE ✦ TRACK TESTED ✦ ';
-  var html = '<span>' + words.repeat(3) + '</span><span>' + words.repeat(3) + '</span>';
-  document.getElementById('mq1').innerHTML = html;
-  var words2 = 'TURBO <b>◆</b> BRAKES <b>◆</b> SUSPENSION <b>◆</b> EXHAUST <b>◆</b> COOLING <b>◆</b> WHEELS <b>◆</b> ';
-  document.getElementById('mq2').innerHTML = '<span>' + words2.repeat(3) + '</span><span>' + words2.repeat(3) + '</span>';
+  /* duplicate marquee content for a seamless loop */
+  var mq = document.getElementById('mqTrack');
+  if(mq) mq.innerHTML += mq.innerHTML;
 
-  /* ---------- THREE: liquid-metal knot with environment reflections ---------- */
+  /* ---------- 3D accent: forged blank, real-time ---------- */
   try{
     if(window.THREE && !reduce){
       var cv = document.getElementById('forge-canvas');
+      var stage = document.querySelector('.accent-stage');
       var rend = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
       rend.setPixelRatio(Math.min(window.devicePixelRatio,1.6));
       var scene = new THREE.Scene();
-      var cam = new THREE.PerspectiveCamera(46, 1, .1, 100);
-      cam.position.set(0, 0, 9);
+      var cam = new THREE.PerspectiveCamera(42, 1, .1, 100);
+      cam.position.set(0, 0, 8.6);
 
       /* gradient env scene → PMREM reflections */
       var pmrem = new THREE.PMREMGenerator(rend);
@@ -357,27 +515,24 @@ footer{border-top:1px solid var(--line);padding:64px 4vw 34px;background:#080809
       scene.environment = pmrem.fromScene(es, .06).texture;
 
       var knot = new THREE.Mesh(
-        new THREE.TorusKnotGeometry(1.62, .52, 260, 36),
+        new THREE.TorusKnotGeometry(1.45, .47, 260, 36),
         new THREE.MeshStandardMaterial({color:0xd8d8de, metalness:1, roughness:.16, envMapIntensity:1.5}));
-      knot.position.set(2.9, .15, 0);
       scene.add(knot);
       /* dark gear ring behind it */
       var gear = new THREE.Mesh(
-        new THREE.TorusGeometry(2.9, .10, 10, 72),
+        new THREE.TorusGeometry(2.55, .09, 10, 72),
         new THREE.MeshStandardMaterial({color:0x2a2a2e, metalness:1, roughness:.38, envMapIntensity:.8}));
-      gear.position.copy(knot.position); gear.rotation.x = 1.1;
+      gear.rotation.x = 1.1;
       scene.add(gear);
       /* orange rim light that follows the mouse */
       var rim = new THREE.PointLight(0xff5c00, 60, 30); rim.position.set(-5,2,4); scene.add(rim);
       var key = new THREE.PointLight(0xffffff, 30, 30); key.position.set(5,4,5); scene.add(key);
 
-      var hero = document.querySelector('.hero');
       function size(){
-        var w = hero.clientWidth, h = hero.clientHeight;
+        var w = stage.clientWidth, h = stage.clientHeight;
+        if(!w || !h) return;
         rend.setSize(w, h, false);
         cam.aspect = w/h; cam.updateProjectionMatrix();
-        knot.position.x = w < 900 ? 0 : 2.9;
-        knot.position.y = w < 900 ? 1.9 : .15;
       }
       size(); addEventListener('resize', size);
 
@@ -393,51 +548,62 @@ footer{border-top:1px solid var(--line);padding:64px 4vw 34px;background:#080809
         t += .01;
         mx += (tx - mx)*.045; my += (ty - my)*.045; vel *= .94;
         knot.rotation.x = t*.32; knot.rotation.y = t*.44;
-        /* mouse = ripple: the knot breathes/scales with pointer velocity */
-        var s = 1 + vel*.10 + Math.sin(t*1.4)*.012;
+        var s = 1 + vel*.08 + Math.sin(t*1.4)*.012;
         knot.scale.set(s, s, s);
         gear.rotation.z = -t*.14; gear.rotation.y = t*.1;
         rim.position.x = -5 + mx*11; rim.position.y = 2 - my*7;
         rim.intensity = 60 + vel*130;
-        cam.position.x = mx*1.1; cam.position.y = -my*.7;
-        cam.lookAt(1.1, 0, 0);
+        cam.position.x = mx*1.2; cam.position.y = -my*.8;
+        cam.lookAt(0, 0, 0);
         rend.render(scene, cam);
       })();
     }
-  }catch(e){ /* hero stands on type alone */ }
+  }catch(e){ /* panel stands on copy alone */ }
 
   /* ---------- GSAP: fast, punchy ---------- */
-  if(window.gsap && !reduce){
+  function showAll(){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; });
+    document.querySelectorAll('.hero h1 .row > span').forEach(function(el){ el.style.transform='none'; });
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var d = +(el.getAttribute('data-dec')||0);
+      el.textContent = (+el.getAttribute('data-count')).toFixed(d);
+    });
+  }
+  if(window.gsap && window.ScrollTrigger && !reduce){
     gsap.registerPlugin(ScrollTrigger);
-    gsap.to('.mask > span', {y:0, duration:.95, ease:'power4.out', stagger:.1, delay:.15});
+    gsap.to('.hero h1 .row > span', {y:0, duration:1, ease:'power4.out', stagger:.12, delay:.15});
     gsap.from('.hero-tag', {x:-34, opacity:0, duration:.7, ease:'power3.out', delay:.1});
-    gsap.from('.hero-sub, .hero-btns', {y:26, opacity:0, duration:.8, ease:'power3.out', stagger:.12, delay:.5});
-    gsap.from('.hero-stats', {y:34, opacity:0, duration:.8, ease:'power3.out', delay:.75});
+    gsap.from('.hero-sub, .hero-btns', {y:26, opacity:0, duration:.8, ease:'power3.out', stagger:.12, delay:.55});
+    gsap.from('.hero-stats', {y:34, opacity:0, duration:.8, ease:'power3.out', delay:.8});
     gsap.utils.toArray('.reveal').forEach(function(el){
       gsap.to(el, {opacity:1, y:0, duration:.85, ease:'power3.out',
         scrollTrigger:{trigger:el, start:'top 88%'}});
     });
     document.querySelectorAll('[data-count]').forEach(function(el){
-      var target = +el.getAttribute('data-count'), obj = {v:0};
-      gsap.to(obj, {v:target, duration:1.5, ease:'power2.out',
+      var target = parseFloat(el.getAttribute('data-count')), dec = +(el.getAttribute('data-dec')||0), obj = {v:0};
+      gsap.to(obj, {v:target, duration:1.6, ease:'power2.out',
         scrollTrigger:{trigger:el, start:'top 92%'},
-        onUpdate:function(){ el.textContent = Math.round(obj.v); }});
+        onUpdate:function(){ el.textContent = obj.v.toFixed(dec); }});
     });
     /* scroll-velocity skew on the parts grid — speed you can feel */
     var proxy = {skew:0}, skewSetter = gsap.quickSetter('.part', 'skewY', 'deg'),
-        clampSkew = gsap.utils.clamp(-4, 4);
+        clampSkew = gsap.utils.clamp(-3.5, 3.5);
     ScrollTrigger.create({ onUpdate:function(self){
-      var skew = clampSkew(self.getVelocity()/-260);
+      var skew = clampSkew(self.getVelocity()/-280);
       if(Math.abs(skew) > Math.abs(proxy.skew)){
         proxy.skew = skew;
         gsap.to(proxy, {skew:0, duration:.7, ease:'power3', overwrite:true,
           onUpdate:function(){ skewSetter(proxy.skew); }});
       }
     }});
+    /* failsafe: never leave content hidden */
+    setTimeout(function(){
+      document.querySelectorAll('.reveal').forEach(function(el){
+        if(parseFloat(getComputedStyle(el).opacity) < .05){ el.style.opacity=1; el.style.transform='none'; }
+      });
+    }, 4000);
   } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; });
-    document.querySelectorAll('.mask > span').forEach(function(el){ el.style.transform='none'; });
-    document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = el.getAttribute('data-count'); });
+    showAll();
   }
 })();
 </script>
