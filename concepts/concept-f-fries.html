@@ -155,17 +155,19 @@ nav.main a:hover::after{width:100%}
 .fall-points b{font-family:'Fraunces',serif;font-size:19px;color:var(--yellow)}
 .fall-points p{font-size:14.5px;color:#FFE9D2}
 .fall-stage{position:relative;height:470px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(43,22,8,.28),rgba(43,22,8,.05) 45%,rgba(43,22,8,.18));border:1.5px solid rgba(255,246,233,.25)}
-.fry{position:absolute;top:-90px;width:13px;height:66px;border-radius:7px;left:var(--x);
-  background:linear-gradient(180deg,var(--yellow2),#F2A93B);box-shadow:inset -3px 0 0 rgba(176,102,12,.4);
-  animation:fall var(--d) linear infinite;animation-delay:var(--dl);will-change:transform}
-@keyframes fall{0%{transform:translateY(-90px) rotate(var(--r));opacity:0}7%{opacity:1}86%{opacity:1}100%{transform:translateY(452px) rotate(calc(var(--r) + 46deg));opacity:0}}
-.pan{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:72%;height:48px;z-index:3;
-  background:linear-gradient(180deg,#59371E,#2B1608);border-radius:12px 12px 130px 130px/12px 12px 74px 74px;
-  box-shadow:0 24px 30px -14px rgba(0,0,0,.5)}
-.pan::before{content:"";position:absolute;left:3%;right:3%;top:-9px;height:18px;border-radius:50%;background:radial-gradient(50% 100% at 50% 50%,#7A4E26,#3A2412)}
-.pan::after{content:"";position:absolute;right:-72px;top:15px;width:78px;height:15px;border-radius:9px;background:#2B1608}
-.pan-fry{position:absolute;bottom:64px;width:12px;height:58px;border-radius:6px;z-index:2;
-  background:linear-gradient(180deg,var(--yellow2),#F2A93B);box-shadow:inset -3px 0 0 rgba(176,102,12,.4)}
+.fall-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fall-visual{display:flex;flex-direction:column;gap:16px;min-width:0}
+.journey-chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jchip{display:flex;gap:12px;align-items:flex-start;background:rgba(255,246,233,.09);border:1.5px solid rgba(255,246,233,.18);border-radius:14px;padding:13px 15px;transition:background .35s,border-color .35s,transform .35s,box-shadow .35s}
+.jchip b{font-family:'Fraunces',serif;font-size:18px;line-height:1.15;color:var(--yellow);transition:color .35s}
+.jchip p{font-size:13.5px;line-height:1.4;color:#FFE9D2;transition:color .35s}
+.jchip p strong{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#FFF6E9;transition:color .35s}
+.jchip.on{background:var(--yellow);border-color:var(--yellow);transform:translateY(-3px);box-shadow:0 14px 26px -12px rgba(0,0,0,.45)}
+.jchip.on b{color:var(--red2)}
+.jchip.on p{color:var(--ink2)}
+.jchip.on p strong{color:var(--ink)}
+@media(max-width:640px){.fall-stage{height:410px}}
+@media(max-width:400px){.journey-chips{grid-template-columns:1fr}}
 .fall-photo{position:absolute;left:18px;bottom:18px;width:172px;z-index:4;border-radius:14px;overflow:hidden;transform:rotate(-4deg);border:4px solid var(--paper);box-shadow:0 22px 34px -14px rgba(0,0,0,.5)}
 .fall-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .fall-photo span{position:absolute;left:0;right:0;bottom:0;background:rgba(43,22,8,.82);color:#FFE9BD;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px}
@@ -300,38 +302,30 @@ footer nav a:hover{color:var(--yellow)}
   </div>
 </div></section>
 
-<!-- FALLING FRIES -->
+<!-- THE JOURNEY -->
 <section class="fall" id="fall"><div class="wrap">
   <div class="fall-grid">
     <div data-reveal-group>
-      <p class="kicker light">The Fry Rain</p>
+      <p class="kicker light">The Journey</p>
       <h2 class="sec-title">This is how every box <em>starts.</em></h2>
-      <p class="sec-sub">Twice a day the fryers roar, the baskets lift, and it rains gold. Watch the stage — that pan catches roughly 400 boxes an hour at peak.</p>
+      <p class="sec-sub">Twice a day the fryers roar — and every single box takes the same trip: potato in one end, golden fries out the other. Watch the stage: cut, fried, golden, packed.</p>
       <div class="fall-points">
         <div><b>01</b><p><strong>First fry at 150°C</strong> — cooks the inside soft and fluffy.</p></div>
         <div><b>02</b><p><strong>Rest, then 190°C</strong> — the second fry is where the crunch is born.</p></div>
         <div><b>03</b><p><strong>Salt in the air</strong> — seasoned mid-fall, so every side gets hit.</p></div>
       </div>
     </div>
+    <div class="fall-visual">
     <div class="fall-stage" id="fallStage" aria-hidden="true">
-      <span class="fry" style="--x:6%;--d:3.4s;--dl:0s;--r:-14deg"></span>
-      <span class="fry" style="--x:14%;--d:4.1s;--dl:.7s;--r:10deg"></span>
-      <span class="fry" style="--x:23%;--d:3.1s;--dl:1.5s;--r:-6deg"></span>
-      <span class="fry" style="--x:31%;--d:4.6s;--dl:.3s;--r:18deg"></span>
-      <span class="fry" style="--x:40%;--d:3.7s;--dl:2s;--r:-20deg"></span>
-      <span class="fry" style="--x:48%;--d:4.3s;--dl:1.1s;--r:8deg"></span>
-      <span class="fry" style="--x:56%;--d:3.2s;--dl:2.6s;--r:-11deg"></span>
-      <span class="fry" style="--x:64%;--d:4.8s;--dl:.9s;--r:15deg"></span>
-      <span class="fry" style="--x:72%;--d:3.5s;--dl:1.8s;--r:-17deg"></span>
-      <span class="fry" style="--x:80%;--d:4.4s;--dl:.5s;--r:6deg"></span>
-      <span class="fry" style="--x:88%;--d:3.9s;--dl:2.3s;--r:-9deg"></span>
-      <span class="fry" style="--x:95%;--d:4.9s;--dl:1.3s;--r:20deg"></span>
-      <span class="pan-fry" style="left:34%;transform:rotate(-16deg)"></span>
-      <span class="pan-fry" style="left:47%;transform:rotate(7deg)"></span>
-      <span class="pan-fry" style="left:58%;transform:rotate(-5deg)"></span>
-      <span class="pan-fry" style="left:66%;transform:rotate(14deg)"></span>
-      <div class="pan"></div>
+      <span class="stage-tag">Real-time 3D <i>◆</i> The Journey</span>
       <div class="fall-photo"><img src="https://images.pexels.com/photos/12548553/pexels-photo-12548553.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Fries with a bowl of ketchup for dipping" loading="lazy"><span>Every fry gets a dip</span></div>
+    </div>
+    <div class="journey-chips" id="journeyChips">
+      <div class="jchip on"><b>01</b><p><strong>Cut</strong>Fresh potato, thick sticks</p></div>
+      <div class="jchip"><b>02</b><p><strong>Fry</strong>Into the pan at 190°</p></div>
+      <div class="jchip"><b>03</b><p><strong>Golden</strong>Crisp outside, soft inside</p></div>
+      <div class="jchip"><b>04</b><p><strong>Packed</strong>Boxed hot, straight to you</p></div>
+    </div>
     </div>
   </div>
 </div></section>
@@ -618,6 +612,385 @@ footer nav a:hover{color:var(--yellow)}
   }
   if (reduce){ renderer.render(scene, camera); }
   else { tick(); }
+})();
+</script>
+<script>
+/* ================= 3D JOURNEY — CUT · FRY · GOLDEN · PACKED ================= */
+(function(){
+  "use strict";
+  var stage = document.getElementById("fallStage");
+  if (!stage || !window.THREE) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".jchip"));
+  function setPhase(i){
+    chips.forEach(function(c, j){ c.classList.toggle("on", i === j); });
+  }
+
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+  catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  stage.insertBefore(renderer.domElement, stage.firstChild);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(40, 1.5, .1, 100);
+  var camZ = 8.4;
+  camera.position.set(0, 1.55, camZ);
+  camera.lookAt(0, -.15, 0);
+
+  scene.add(new THREE.AmbientLight(0xfff2d8, .8));
+  var key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3.5, 6, 4.5); scene.add(key);
+  var rim = new THREE.PointLight(0xffc531, .9, 30); rim.position.set(-4.5, 2.5, 3.5); scene.add(rim);
+  var fill = new THREE.PointLight(0xffe9bd, .35, 30); fill.position.set(4, -1, 3); scene.add(fill);
+
+  /* soft floor shadow */
+  var floor = new THREE.Mesh(new THREE.CircleGeometry(1, 40),
+    new THREE.MeshBasicMaterial({color:0x2B1608, transparent:true, opacity:.3}));
+  floor.rotation.x = -Math.PI/2; floor.scale.set(4.9, 1.25, 1); floor.position.y = -1.78;
+  scene.add(floor);
+
+  var POT = {x:-2.55, y:-.92, z:0};
+  var PAN = {x:.1, y:-1.28, z:0};
+  var BOX = {x:2.55, y:-.98, z:0};
+  var OIL_Y = PAN.y + .22;
+
+  /* ---- potato: lumpy brown sphere with bumps and eyes ---- */
+  var potato = new THREE.Group();
+  var potMat = new THREE.MeshStandardMaterial({color:0xB5854C, roughness:.95});
+  var potDark = new THREE.MeshStandardMaterial({color:0x9A6E3A, roughness:.95});
+  var potBody = new THREE.Mesh(new THREE.SphereGeometry(.78, 24, 18), potMat);
+  potBody.scale.set(1.08, .82, .9);
+  potato.add(potBody);
+  [[.55,.28,.3],[-.5,.32,-.25],[-.2,-.45,.45],[.3,-.4,-.5],[0,.55,-.35],[-.62,-.1,.35]].forEach(function(p, i){
+    var b = new THREE.Mesh(new THREE.SphereGeometry(.16 + (i % 3) * .04, 12, 10), i % 2 ? potDark : potMat);
+    b.position.set(p[0], p[1], p[2]); b.scale.y = .7;
+    potato.add(b);
+  });
+  [[.4,.1,.6],[-.35,.2,.58],[.05,-.2,.66]].forEach(function(p){
+    var e = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 8), potDark);
+    e.position.set(p[0], p[1], p[2]);
+    potato.add(e);
+  });
+  potato.position.set(POT.x, POT.y, POT.z);
+  scene.add(potato);
+
+  /* ---- blade: steel knife with dark handle ---- */
+  var blade = new THREE.Group();
+  var bladeMesh = new THREE.Mesh(new THREE.BoxGeometry(1.7, .95, .07),
+    new THREE.MeshStandardMaterial({color:0xD7DEE8, roughness:.28, metalness:.85}));
+  blade.add(bladeMesh);
+  var edge = new THREE.Mesh(new THREE.BoxGeometry(1.7, .1, .075),
+    new THREE.MeshStandardMaterial({color:0xF4F7FB, roughness:.15, metalness:.9}));
+  edge.position.y = -.45; blade.add(edge);
+  var handle = new THREE.Mesh(new THREE.BoxGeometry(.55, .3, .14),
+    new THREE.MeshStandardMaterial({color:0x2B1608, roughness:.6}));
+  handle.position.y = .62; blade.add(handle);
+  blade.position.set(POT.x, 2.05, 0);
+  blade.rotation.z = -.06;
+  scene.add(blade);
+
+  /* ---- fryer pan: dark cylinder, rim, oil disc, handle swung toward viewer ---- */
+  var pan = new THREE.Group();
+  var panMat = new THREE.MeshStandardMaterial({color:0x33200F, roughness:.45, metalness:.35});
+  pan.add(new THREE.Mesh(new THREE.CylinderGeometry(1.32, 1.02, .52, 28), panMat));
+  var panRim = new THREE.Mesh(new THREE.TorusGeometry(1.32, .06, 10, 40),
+    new THREE.MeshStandardMaterial({color:0x59371E, roughness:.4, metalness:.4}));
+  panRim.rotation.x = Math.PI/2; panRim.position.y = .26; pan.add(panRim);
+  var oil = new THREE.Mesh(new THREE.CircleGeometry(1.18, 28),
+    new THREE.MeshStandardMaterial({color:0xD98A1F, roughness:.22, metalness:.15, emissive:0x2A1500}));
+  oil.rotation.x = -Math.PI/2; oil.position.y = .22; pan.add(oil);
+  var pHandle = new THREE.Mesh(new THREE.BoxGeometry(.95, .09, .17), panMat);
+  pHandle.position.set(1.75, .08, 0); pan.add(pHandle);
+  pan.rotation.y = -.55;
+  pan.position.set(PAN.x, PAN.y, PAN.z);
+  scene.add(pan);
+
+  /* ---- carton: same build as the hero box (red frustum + cream band + F logo) ---- */
+  var box3d = new THREE.Group();
+  var cartonMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.02, .72, 1.55, 4, 1),
+    new THREE.MeshStandardMaterial({color:0xD92323, roughness:.55, metalness:.05}));
+  cartonMesh.rotation.y = Math.PI/4; box3d.add(cartonMesh);
+  var bandMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.035, .99, .3, 4, 1),
+    new THREE.MeshStandardMaterial({color:0xFFF6E9, roughness:.6}));
+  bandMesh.rotation.y = Math.PI/4; bandMesh.position.y = .52; box3d.add(bandMesh);
+  var innerMesh = new THREE.Mesh(new THREE.CylinderGeometry(.94, .94, .06, 4, 1),
+    new THREE.MeshStandardMaterial({color:0x8F0E1E, roughness:.9}));
+  innerMesh.rotation.y = Math.PI/4; innerMesh.position.y = .76; box3d.add(innerMesh);
+  var cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  var cx2 = cv.getContext("2d");
+  cx2.fillStyle = "#FFC531"; cx2.beginPath(); cx2.arc(128,128,118,0,Math.PI*2); cx2.fill();
+  cx2.fillStyle = "#C8102E"; cx2.font = "900 168px Archivo, Arial, sans-serif";
+  cx2.textAlign = "center"; cx2.textBaseline = "middle"; cx2.fillText("F", 128, 140);
+  var logoMesh = new THREE.Mesh(new THREE.PlaneGeometry(.92,.92),
+    new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cv), transparent:true, roughness:.5}));
+  logoMesh.position.set(0, -.08, .94); logoMesh.rotation.x = -.185;
+  box3d.add(logoMesh);
+  box3d.position.set(BOX.x, BOX.y, BOX.z);
+  box3d.scale.setScalar(.95);
+  scene.add(box3d);
+
+  /* ---- sticks: one shared material so GOLDEN can lerp the colour ---- */
+  var PALE = 0xF6E7BC, GOLD = 0xEE9A1F;
+  var stickMat = new THREE.MeshStandardMaterial({color:PALE, roughness:.65, metalness:.02});
+  var stickGeo = new THREE.BoxGeometry(.17, 1, .17);
+  var PILE = [
+    [-2.9,-1.6,.2,.1,1.5],[-2.25,-1.62,-.15,-.08,1.42],[-2.6,-1.58,.35,.15,1.62],
+    [-2.7,-1.44,-.3,.05,1.38],[-2.4,-1.42,.15,-.12,1.55],[-2.55,-1.3,0,.2,1.45],
+    [-2.95,-1.35,.3,-.15,.75],[-2.15,-1.33,-.25,.1,.85],[-2.5,-1.18,-.1,0,1.5],
+    [-2.68,-1.5,.05,-.2,1.28],[-2.38,-1.22,.3,.25,1.6]
+  ];
+  var PANSLOTS = [
+    [-.45,.2,.18,-.14],[.1,-.3,-.1,.08],[.5,.25,-.2,.16],[-.15,.42,.24,.05],[.35,-.05,.06,-.2],
+    [-.55,-.2,-.14,.22],[.6,-.3,.12,.1],[-.3,-.42,-.22,-.06],[.2,.45,.16,.18],[0,.05,-.06,-.1],
+    [.45,.5,-.16,-.18]
+  ];
+  var BOXSLOTS = [
+    [-.42,-.1,.1,-.16],[-.2,.14,-.06,.08],[0,-.16,.14,-.05],[.22,.1,.05,.14],[.44,-.12,-.12,.2],
+    [-.55,.16,-.04,-.24],[.56,.18,.1,.26],[-.3,-.3,-.18,-.1],[.3,-.3,.2,.06],[.05,.3,.08,-.14],
+    [-.08,-.02,-.02,.02]
+  ];
+  var sticks = [];
+  for (var i = 0; i < 11; i++){
+    (function(i){
+      var len = 1.05 + ((i * 37) % 40) / 100;
+      var m = new THREE.Mesh(stickGeo, stickMat);
+      m.userData = {
+        len: len,
+        pile: PILE[i],
+        pan: [PAN.x + PANSLOTS[i][0], -.52 + ((i * 29) % 20) / 100, PAN.z + PANSLOTS[i][1], PANSLOTS[i][2], PANSLOTS[i][3]],
+        box: [BOX.x + BOXSLOTS[i][0] * .95, len/2 - .58 + ((i * 23) % 16) / 100, BOX.z + BOXSLOTS[i][1] * .95, BOXSLOTS[i][2], BOXSLOTS[i][3]]
+      };
+      scene.add(m);
+      sticks.push(m);
+    })(i);
+  }
+  function place(m, slot){
+    m.position.set(slot[0], slot[1], slot[2]);
+    m.rotation.set(slot[3], 0, slot[4]);
+  }
+
+  /* ---- oil bubbles (pooled spheres, driven from the tick loop) ---- */
+  var heat = {bubbles:0, steam:0};
+  var bubbleMat = new THREE.MeshBasicMaterial({color:0xFFE9A8, transparent:true, opacity:0});
+  var bubbles = [];
+  for (var b = 0; b < 24; b++){
+    (function(b){
+      var bm = new THREE.Mesh(new THREE.SphereGeometry(.035 + ((b * 53) % 40) / 1000, 8, 8), bubbleMat);
+      var ang = (b * 2.399) % (Math.PI * 2), rad = .25 + ((b * 37) % 75) / 100;
+      bm.userData = {x: PAN.x + Math.cos(ang) * rad * .95, z: PAN.z + Math.sin(ang) * rad * .7,
+                     sp: .5 + ((b * 31) % 60) / 100, off: (b * 17) % 100 / 100};
+      bm.visible = false;
+      scene.add(bm);
+      bubbles.push(bm);
+    })(b);
+  }
+
+  /* ---- steam wisps (pooled soft sprites above the pan) ---- */
+  var sc = document.createElement("canvas"); sc.width = sc.height = 128;
+  var sg = sc.getContext("2d");
+  var grad = sg.createRadialGradient(64,64,4,64,64,62);
+  grad.addColorStop(0, "rgba(255,246,233,.85)"); grad.addColorStop(1, "rgba(255,246,233,0)");
+  sg.fillStyle = grad; sg.fillRect(0,0,128,128);
+  var steamTex = new THREE.CanvasTexture(sc);
+  var steams = [];
+  for (var s2 = 0; s2 < 9; s2++){
+    (function(s2){
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex, transparent:true, opacity:0, depthWrite:false}));
+      sp.userData = {x: PAN.x + (((s2 * 41) % 90) / 100 - .45), z: PAN.z + (((s2 * 29) % 50) / 100 - .25),
+                     sp: .22 + ((s2 * 13) % 14) / 100, off: (s2 * 23) % 100 / 100};
+      sp.visible = false;
+      scene.add(sp);
+      steams.push(sp);
+    })(s2);
+  }
+
+  /* ---- spark burst + ring pulse for the PACKED beat ---- */
+  var sparks = [];
+  var sparkGeo = new THREE.SphereGeometry(.05, 8, 8);
+  for (var k = 0; k < 12; k++){
+    var sk = new THREE.Mesh(sparkGeo, new THREE.MeshBasicMaterial({color: k % 3 ? 0xFFC531 : 0xFF7A45}));
+    sk.visible = false;
+    scene.add(sk);
+    sparks.push(sk);
+  }
+  function burst(){
+    if (!window.gsap) return;
+    sparks.forEach(function(sk, i){
+      sk.visible = true;
+      sk.position.set(BOX.x + (((i * 37) % 60) / 100 - .3), .45, BOX.z + (((i * 53) % 40) / 100 - .2));
+      sk.scale.setScalar(1);
+      gsap.to(sk.position, {x: BOX.x + (((i * 61) % 140) / 100 - .7) * 1.6, y: .45 + .7 + ((i * 29) % 60) / 100,
+        z: BOX.z + (((i * 43) % 80) / 100 - .4), duration:.75, ease:"power2.out"});
+      gsap.to(sk.scale, {x:.01, y:.01, z:.01, duration:.4, delay:.4, ease:"power1.in",
+        onComplete:function(){ sk.visible = false; }});
+    });
+  }
+  var ring = new THREE.Mesh(new THREE.RingGeometry(.55, .68, 40),
+    new THREE.MeshBasicMaterial({color:0xFFC531, transparent:true, opacity:0, side:THREE.DoubleSide}));
+  ring.position.set(BOX.x, .05, 1.05);
+  scene.add(ring);
+  function pulse(){
+    if (!window.gsap) return;
+    gsap.fromTo(ring.scale, {x:1, y:1, z:1}, {x:2.3, y:2.3, z:2.3, duration:.9, ease:"power1.out"});
+    gsap.fromTo(ring.material, {opacity:.85}, {opacity:0, duration:.9, ease:"power1.out"});
+  }
+
+  /* ---- state reset (pure sets — safe with or without GSAP) ---- */
+  function resetScene(){
+    potato.visible = true; potato.scale.setScalar(1); potato.rotation.set(0, 0, 0);
+    blade.visible = true; blade.position.set(POT.x, 2.05, 0); blade.rotation.set(0, 0, -.06);
+    sticks.forEach(function(m){
+      place(m, m.userData.pile);
+      m.scale.set(0, 0, 0);
+      m.visible = true;
+    });
+    stickMat.color.setHex(PALE);
+    box3d.rotation.set(0, 0, 0);
+    box3d.position.set(BOX.x, BOX.y, BOX.z);
+    box3d.scale.setScalar(.95);
+    heat.bubbles = 0; heat.steam = 0;
+    sparks.forEach(function(s){ s.visible = false; });
+    ring.material.opacity = 0;
+    setPhase(0);
+  }
+
+  /* ---- one stick's arc flight between two slots ---- */
+  function flyTo(m, slot, dur){
+    var midX = (m.position.x + slot[0]) / 2;
+    var topY = Math.max(m.position.y, slot[1]) + 1.5;
+    var tl = gsap.timeline();
+    tl.to(m.position, {x: midX, y: topY, duration: dur * .5, ease: "power2.out"}, 0)
+      .to(m.rotation, {x: slot[3], z: slot[4], duration: dur, ease: "power1.inOut"}, 0)
+      .to(m.position, {x: slot[0], y: slot[1], duration: dur * .5, ease: "power2.in"}, dur * .5);
+    return tl;
+  }
+
+  /* ---- the ~14s master loop ---- */
+  var master = null;
+  function buildLoop(){
+    resetScene();
+    var tl = gsap.timeline({defaults:{ease:"power2.out"}, onComplete: loopEnd});
+
+    /* PHASE 1 — CUT (0–3.2s): potato spins, blade chops twice, sticks pop in */
+    tl.call(setPhase, [0], 0);
+    tl.fromTo(potato.scale, {x:.4, y:.4, z:.4}, {x:1, y:1, z:1, duration:.6, ease:"back.out(2)"}, 0);
+    tl.to(potato.rotation, {y: Math.PI * 1.6, duration: 3.1, ease: "none"}, 0);
+    [0.95, 1.75].forEach(function(tt){
+      tl.to(blade.position, {y:.5, duration:.16, ease:"power3.in"}, tt);
+      tl.to(blade.position, {y:2.05, duration:.34, ease:"power2.out"}, tt + .16);
+    });
+    tl.to(potato.scale, {x:.01, y:.01, z:.01, duration:.3, ease:"back.in(2)"}, 2.35);
+    tl.call(function(){ potato.visible = false; blade.visible = false; }, null, 2.66);
+    sticks.forEach(function(m, i){
+      tl.to(m.scale, {x:1, y:m.userData.len, z:1, duration:.45, ease:"back.out(2.2)"}, 2.45 + i * .06);
+    });
+
+    /* PHASE 2 — FRY (3.3–6.1s): sticks arc into the pan, oil bubbles, steam rises */
+    tl.call(setPhase, [1], 3.3);
+    sticks.forEach(function(m, i){
+      tl.add(flyTo(m, m.userData.pan, .78), 3.35 + i * .17);
+    });
+    tl.to(heat, {bubbles:1, duration:.6}, 3.5);
+    tl.to(heat, {steam:.9, duration:.8}, 3.9);
+
+    /* PHASE 3 — GOLDEN (6.2–9.3s): colour lerps pale → deep gold, bubbles calm */
+    tl.call(setPhase, [2], 6.2);
+    var gc = new THREE.Color(GOLD);
+    tl.to(stickMat.color, {r:gc.r, g:gc.g, b:gc.b, duration:3, ease:"sine.inOut"}, 6.2);
+    tl.to(heat, {bubbles:.25, duration:3}, 6.2);
+
+    /* PHASE 4 — PACKED (9.5–13.7s): sticks fly into the carton, bounce, spark, hold */
+    tl.call(setPhase, [3], 9.5);
+    tl.to(heat, {bubbles:0, steam:.12, duration:.6}, 9.5);
+    sticks.forEach(function(m, i){
+      tl.add(flyTo(m, m.userData.box, .72), 9.55 + i * .09);
+    });
+    tl.to(box3d.scale, {x:1.0, y:.86, z:1.0, duration:.14, ease:"power2.out"}, 11.2);
+    tl.to(box3d.scale, {x:.92, y:1.0, z:.92, duration:.32, ease:"back.out(3)"}, 11.34);
+    tl.to(box3d.scale, {x:.95, y:.95, z:.95, duration:.3, ease:"power2.out"}, 11.66);
+    tl.to(box3d.position, {y: BOX.y + .22, duration:.16, ease:"power2.out"}, 11.2);
+    tl.to(box3d.position, {y: BOX.y, duration:.4, ease:"bounce.out"}, 11.36);
+    tl.call(burst, null, 11.25);
+    tl.call(pulse, null, 11.25);
+    tl.to(box3d.rotation, {x:.22, y:-.18, duration:.7, ease:"back.out(1.6)"}, 11.3);
+    tl.to(renderer.domElement, {opacity:0, duration:.45, ease:"power1.inOut"}, 13.3);
+    return tl;
+  }
+  function loopEnd(){
+    if (master) master.kill();
+    resetScene();
+    gsap.to(renderer.domElement, {opacity:1, duration:.4});
+    master = buildLoop();
+    if (!visible) master.pause();
+  }
+
+  /* ---- static frame for reduced motion / no GSAP: the packed carton ---- */
+  function showStatic(){
+    resetScene();
+    sticks.forEach(function(m){
+      place(m, m.userData.box);
+      m.scale.set(1, m.userData.len, 1);
+    });
+    stickMat.color.setHex(GOLD);
+    potato.visible = false; blade.visible = false;
+    box3d.rotation.set(.22, -.18, 0);
+    setPhase(3);
+    renderer.render(scene, camera);
+  }
+
+  /* ---- sizing, visibility, render loop ---- */
+  var visible = true;
+  function resize(){
+    var w = stage.clientWidth || 640, h = stage.clientHeight || 470;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camZ = camera.aspect < 1.05 ? 11.2 : (camera.aspect < 1.3 ? 9.6 : 8.4);
+    camera.position.z = camZ;
+    camera.updateProjectionMatrix();
+    if (reduce || !window.gsap) renderer.render(scene, camera);
+  }
+  window.addEventListener("resize", resize);
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){
+      visible = en[0].isIntersecting;
+      if (master){ if (visible) master.play(); else master.pause(); }
+    }, {threshold:.05}).observe(stage);
+  }
+
+  var clock = new THREE.Clock();
+  function tick(){
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    var t = clock.getElapsedTime();
+    camera.position.x = Math.sin(t * .22) * .35;
+    camera.position.y = 1.55 + Math.sin(t * .17) * .12;
+    camera.lookAt(0, -.15, 0);
+    var bi = heat.bubbles;
+    bubbleMat.opacity = .85 * bi;
+    bubbles.forEach(function(bm){
+      bm.visible = bi > .03;
+      if (!bm.visible) return;
+      var p = (t * bm.userData.sp + bm.userData.off) % 1;
+      bm.position.set(bm.userData.x, OIL_Y - .1 + p * .14, bm.userData.z);
+      bm.scale.setScalar(1 + Math.max(0, p - .88) * 7);
+    });
+    var si = heat.steam;
+    steams.forEach(function(sp){
+      sp.visible = si > .03;
+      if (!sp.visible) return;
+      var p = (t * sp.userData.sp + sp.userData.off) % 1;
+      sp.position.set(sp.userData.x + Math.sin(t * .7 + sp.userData.off * 20) * .18 * p,
+        OIL_Y + .2 + p * 1.9, sp.userData.z);
+      var s = .5 + p * 1.2;
+      sp.scale.set(s, s, 1);
+      sp.material.opacity = Math.sin(p * Math.PI) * .3 * si;
+    });
+    renderer.render(scene, camera);
+  }
+
+  resize();
+  if (reduce || !window.gsap){ showStatic(); }
+  else { master = buildLoop(); if (!visible) master.pause(); tick(); }
 })();
 </script>
 </body>
