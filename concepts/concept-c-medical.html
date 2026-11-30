@@ -171,6 +171,17 @@ header{position:sticky;top:0;z-index:60;background:rgba(253,254,254,.94);backdro
 .why-item h3{font-size:1.12rem;font-family:'Inter',sans-serif;font-weight:700;color:var(--ink)}
 .why-item p{color:var(--muted);font-size:.94rem}
 
+/* lab 3d showcase */
+.lab3d{background:linear-gradient(180deg,var(--white) 0%,var(--mintsoft) 52%,var(--white) 100%);border-top:1px solid var(--line)}
+.lab3d .sec-head{margin-left:auto;margin-right:auto;text-align:center}
+.lab3d .kicker{justify-content:center}
+.lab-stage{position:relative;height:480px;border-radius:26px;overflow:hidden;background:radial-gradient(120% 135% at 50% 0%,#FFFFFF 0%,#EAF6F2 48%,#D6EEE6 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lab-stage canvas{display:block;width:100%;height:100%}
+.lab-tag{position:absolute;left:22px;bottom:20px;z-index:2;display:flex;align-items:center;gap:.55rem;background:rgba(253,254,254,.94);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.82rem;font-weight:700;color:var(--teal2);pointer-events:none}
+.lab-tag .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mintsoft)}
+.lab-note{margin-top:1.1rem;text-align:center;font-size:.88rem;color:var(--muted)}
+@media(max-width:640px){.lab-stage{height:360px}.lab-tag{left:14px;bottom:14px;font-size:.76rem}}
+
 /* testimonials */
 .testi{background:var(--white);border-top:1px solid var(--line)}
 .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
@@ -510,6 +521,21 @@ footer .frow svg{width:17px;height:17px;fill:var(--mint);flex:none;margin-top:4p
   </div>
 </section>
 
+<!-- LAB 3D SHOWCASE -->
+<section class="sec lab3d" id="lab">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Inside Our Lab</span>
+      <h2>Precision you can see</h2>
+      <p>Behind every report is a chain of precision: barcoded samples, analysers calibrated daily and scientists who check each result twice. From routine blood work to genetic screening across 300+ tests, this is the standard your results are held to — most of them in your hands within 24 hours.</p>
+    </div>
+    <div class="lab-stage rv" id="labStage" role="img" aria-label="A rotating 3D model of a DNA double helix, representing Lumen Care's advanced diagnostics laboratory">
+      <div class="lab-tag"><span class="dot"></span>Real-time 3D — DNA double helix</div>
+    </div>
+    <p class="lab-note">Rendered live in your browser — a small window into the science behind every Lumen Care report.</p>
+  </div>
+</section>
+
 <!-- TESTIMONIALS -->
 <section class="sec testi" id="reviews">
   <div class="wrap">
@@ -641,6 +667,126 @@ footer .frow svg{width:17px;height:17px;fill:var(--mint);flex:none;margin-top:4p
       el.textContent=el.getAttribute('data-count');
     });
   }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var stage=document.getElementById('labStage');
+  if(!stage||!window.THREE){return;}
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var renderer;
+  try{
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  }catch(err){return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.domElement.setAttribute('aria-hidden','true');
+  stage.insertBefore(renderer.domElement,stage.firstChild);
+
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+  camera.position.set(0,0.3,12.6);
+  camera.lookAt(0,0,0);
+
+  /* soft studio lighting */
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8fd0c0,1.15));
+  var key=new THREE.DirectionalLight(0xffffff,2.4);
+  key.position.set(5,9,7);
+  scene.add(key);
+  var glowMint=new THREE.PointLight(0x57C4AD,50,0,2);
+  glowMint.position.set(-7,2,6);
+  scene.add(glowMint);
+  var glowWhite=new THREE.PointLight(0xffffff,30,0,2);
+  glowWhite.position.set(7,-4,-6);
+  scene.add(glowWhite);
+
+  var root=new THREE.Group();
+  var helix=new THREE.Group();
+  root.add(helix);
+  scene.add(root);
+
+  /* DNA double helix: two sphere strands + connecting rods + backbone tubes */
+  var STEPS=30,TURNS=3.1,RADIUS=1.55,HEIGHT=7.4;
+  var tealMat=new THREE.MeshStandardMaterial({color:0x0B5563,roughness:.3,metalness:.18});
+  var mintMat=new THREE.MeshStandardMaterial({color:0x57C4AD,roughness:.3,metalness:.18});
+  var rungMat=new THREE.MeshStandardMaterial({color:0xCDEAE4,roughness:.55,metalness:.05});
+  var ballGeo=new THREE.SphereGeometry(.3,28,28);
+  var up=new THREE.Vector3(0,1,0);
+  var ptsA=[],ptsB=[];
+  for(var i=0;i<STEPS;i++){
+    var t=i/(STEPS-1),a=t*Math.PI*2*TURNS,y=(t-.5)*HEIGHT;
+    var pa=new THREE.Vector3(Math.cos(a)*RADIUS,y,Math.sin(a)*RADIUS);
+    var pb=new THREE.Vector3(Math.cos(a+Math.PI)*RADIUS,y,Math.sin(a+Math.PI)*RADIUS);
+    ptsA.push(pa);ptsB.push(pb);
+    var sa=new THREE.Mesh(ballGeo,tealMat);sa.position.copy(pa);helix.add(sa);
+    var sb=new THREE.Mesh(ballGeo,mintMat);sb.position.copy(pb);helix.add(sb);
+    var dir=new THREE.Vector3().subVectors(pb,pa),len=dir.length();
+    var rung=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,len,12),rungMat);
+    rung.position.copy(pa).addScaledVector(dir,.5);
+    rung.quaternion.setFromUnitVectors(up,dir.normalize());
+    helix.add(rung);
+  }
+  [ptsA,ptsB].forEach(function(pts,idx){
+    var curve=new THREE.CatmullRomCurve3(pts);
+    var tube=new THREE.Mesh(new THREE.TubeGeometry(curve,120,.09,10),idx===0?tealMat:mintMat);
+    helix.add(tube);
+  });
+  helix.rotation.z=.1;
+
+  /* gentle mouse parallax */
+  var targetRX=0,targetRY=0,curRX=0,curRY=0;
+  stage.addEventListener('pointermove',function(e){
+    var r=stage.getBoundingClientRect();
+    targetRY=((e.clientX-r.left)/r.width-.5)*.7;
+    targetRX=((e.clientY-r.top)/r.height-.5)*.45;
+  });
+  stage.addEventListener('pointerleave',function(){targetRX=0;targetRY=0;});
+
+  function fit(){
+    var w=stage.clientWidth,h=stage.clientHeight;
+    if(!w||!h){return;}
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+    root.scale.setScalar(camera.aspect<1?Math.max(.55,camera.aspect*1.02):1);
+  }
+  fit();
+  window.addEventListener('resize',fit);
+
+  if(reduce){
+    helix.rotation.y=.7;
+    root.rotation.x=.06;
+    renderer.render(scene,camera);
+    window.addEventListener('resize',function(){
+      helix.rotation.y=.7;
+      root.rotation.x=.06;
+      renderer.render(scene,camera);
+    });
+    return;
+  }
+
+  /* pause when off-screen */
+  var inView=false;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      inView=entries[0].isIntersecting;
+    },{threshold:.08}).observe(stage);
+  }else{inView=true;}
+
+  var clock=new THREE.Clock();
+  (function tick(){
+    requestAnimationFrame(tick);
+    if(!inView){return;}
+    var t=clock.getElapsedTime();
+    helix.rotation.y=t*.35;
+    root.position.y=Math.sin(t*.8)*.16;
+    curRX+=(targetRX-curRX)*.045;
+    curRY+=(targetRY-curRY)*.045;
+    root.rotation.x=curRX;
+    root.rotation.y=curRY;
+    renderer.render(scene,camera);
+  })();
 })();
 </script>
 </body>

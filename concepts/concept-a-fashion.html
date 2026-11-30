@@ -71,8 +71,8 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;color:var(--cream);overflow:hidden;background:var(--green-950)}
-.hero-img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:center 22%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,42,29,.93) 0%,rgba(14,53,36,.78) 38%,rgba(14,53,36,.28) 68%,rgba(14,53,36,.45) 100%),linear-gradient(to top,rgba(10,42,29,.92) 0%,rgba(10,42,29,0) 42%)}
+.hero-img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:center 35%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,42,29,.88) 0%,rgba(14,53,36,.58) 40%,rgba(14,53,36,.14) 70%,rgba(14,53,36,.3) 100%),linear-gradient(to top,rgba(10,42,29,.85) 0%,rgba(10,42,29,0) 46%)}
 .hero-in{position:relative;z-index:2;width:100%;padding:130px 0 0}
 .hero .kicker{color:var(--tan-soft)}
 .hero h1{font-size:clamp(3rem,8.2vw,7rem);max-width:10.5em;margin:22px 0 8px}
@@ -142,19 +142,19 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 .counters b i{font-style:normal;color:var(--tan)}
 .counters span{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:#5A7263}
 
-/* ---------- 3d medallion ---------- */
-.medallion{background:var(--cream-2)}
-.med-panel{background:var(--green-950);border:1px solid var(--green-700);display:grid;grid-template-columns:1fr 1.15fr;overflow:hidden}
-.med-txt{padding:60px;color:var(--cream);display:flex;flex-direction:column;justify-content:center}
-.med-txt .kicker{color:var(--tan-soft)}
-.med-txt h2{font-size:clamp(1.9rem,3.4vw,2.8rem);margin:16px 0 14px}
-.med-txt p{font-weight:300;color:var(--cream-dim);max-width:42ch}
-.med-txt .specs{margin-top:28px;display:flex;gap:34px}
-.med-txt .specs div b{font-family:var(--serif);font-size:1.3rem;display:block}
-.med-txt .specs div span{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cream-dim)}
-.med-stage{position:relative;min-height:440px}
-#medCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.med-tag{position:absolute;left:18px;bottom:14px;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,238,225,.55);z-index:2}
+/* ---------- 3d showcase band ---------- */
+.band3d{background:var(--green-950);color:var(--cream);padding:0;overflow:hidden;border-top:1px solid var(--green-700);border-bottom:1px solid var(--green-700)}
+.band3d-in{display:grid;grid-template-columns:.92fr 1.08fr;align-items:stretch}
+.band3d-txt{padding:90px 48px 90px 5vw;display:flex;flex-direction:column;justify-content:center}
+.band3d-txt .kicker{color:var(--tan-soft)}
+.band3d-txt h2{font-size:clamp(2rem,3.6vw,3rem);margin:16px 0 14px}
+.band3d-txt p{font-weight:300;color:var(--cream-dim);max-width:44ch}
+.band3d-txt .specs{margin-top:30px;display:flex;gap:34px;flex-wrap:wrap}
+.band3d-txt .specs div b{font-family:var(--serif);font-size:1.35rem;display:block;color:var(--cream)}
+.band3d-txt .specs div span{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cream-dim)}
+.band3d-stage{position:relative;min-height:520px}
+#bandCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.band3d-tag{position:absolute;left:18px;bottom:14px;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,238,225,.55);z-index:2}
 
 /* ---------- press ---------- */
 .press-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -194,8 +194,9 @@ footer{background:var(--green-950);color:var(--cream-dim);padding:80px 0 0}
 @media(max-width:1024px){
   .cat-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
   .press-grid{grid-template-columns:1fr}
-  .med-panel{grid-template-columns:1fr}
-  .med-stage{min-height:360px}
+  .band3d-in{grid-template-columns:1fr}
+  .band3d-txt{padding:64px 5vw 12px}
+  .band3d-stage{min-height:440px}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
@@ -205,7 +206,8 @@ footer{background:var(--green-950);color:var(--cream-dim);padding:80px 0 0}
   .hero-stats div{padding:18px 14px 20px}
   .atelier-grid{grid-template-columns:1fr;gap:44px}
   .counters{grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .med-txt{padding:38px 26px}
+  .band3d-txt{padding:48px 5vw 8px}
+  .band3d-stage{min-height:360px}
   .cta-form{flex-direction:column;gap:12px}
   .cta-form input{border-right:1px solid rgba(244,238,225,.4)}
   .cta-form button{padding:16px}
@@ -244,7 +246,7 @@ footer{background:var(--green-950);color:var(--cream-dim);padding:80px 0 0}
 
 <!-- HERO -->
 <section class="hero" style="padding:0">
-  <img class="hero-img" id="heroImg" src="https://images.pexels.com/photos/34068422/pexels-photo-34068422.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Model wearing an emerald green silk gown in a theatre">
+  <img class="hero-img" id="heroImg" src="https://images.pexels.com/photos/16152545/pexels-photo-16152545.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Model in the full-length emerald Verte silk gown">
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <p class="kicker rv"><span class="rule"></span>Autumn–Winter 2026 · The Emerald Collection</p>
@@ -283,6 +285,26 @@ footer{background:var(--green-950);color:var(--cream-dim);padding:80px 0 0}
   </div>
 </div></section>
 
+<!-- 3D SHOWCASE -->
+<section class="band3d" id="medallion">
+  <div class="band3d-in">
+    <div class="band3d-txt rv">
+      <p class="kicker"><span class="rule"></span>The Aurele Medallion — Rendered Live</p>
+      <h2>Three crafts,<br>turning as one</h2>
+      <p>Silk, tailoring and leather — the three crafts of the house — orbit the deep green at the heart of Aurele. Cast in gold, closed around an enamel core, the medallion is sewn inside every piece we make. Here it turns in real time, lit the way the atelier lights it.</p>
+      <div class="specs">
+        <div><b>24k</b><span>Gold finish</span></div>
+        <div><b>1962</b><span>First struck</span></div>
+        <div><b>3</b><span>Crafts, one house</span></div>
+      </div>
+    </div>
+    <div class="band3d-stage">
+      <canvas id="bandCanvas"></canvas>
+      <span class="band3d-tag">Real-time render — WebGL</span>
+    </div>
+  </div>
+</section>
+
 <!-- FEATURED PIECES -->
 <section class="on-green" id="pieces"><div class="wrap">
   <div class="sec-head rv">
@@ -317,26 +339,6 @@ footer{background:var(--green-950);color:var(--cream-dim);padding:80px 0 0}
     <div><b><span data-count="214">0</span><i>h</i></b><span>Hours per gown</span></div>
     <div><b><span data-count="98">0</span></b><span>Master artisans</span></div>
     <div><b><span data-count="64">0</span></b><span>Years of craft</span></div>
-  </div>
-</div></section>
-
-<!-- 3D MEDALLION -->
-<section class="medallion" id="medallion"><div class="wrap">
-  <div class="med-panel rv">
-    <div class="med-txt">
-      <p class="kicker"><span class="rule"></span>The Aurele Medallion</p>
-      <h2>An emblem, in orbit</h2>
-      <p>Three interlaced rings — silk, tailoring and leather — turning around the house green. The medallion is stamped inside every Aurele piece; here it turns in real time, lit the way our salon lights it.</p>
-      <div class="specs">
-        <div><b>24k</b><span>Gold finish</span></div>
-        <div><b>1962</b><span>First struck</span></div>
-        <div><b>3</b><span>Crafts, one house</span></div>
-      </div>
-    </div>
-    <div class="med-stage">
-      <canvas id="medCanvas"></canvas>
-      <span class="med-tag">Real-time render — WebGL</span>
-    </div>
   </div>
 </div></section>
 
@@ -425,18 +427,21 @@ if(window.gsap && window.ScrollTrigger && !reduce){
   document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent = el.getAttribute('data-count'); });
 }
 
-/* ---------- 3D medallion: gold rings + house-green core, one bounded panel ---------- */
+/* ---------- 3D showcase: interlocked gold rings around the house-green enamel core ---------- */
 (function(){
-  var cv = document.getElementById('medCanvas');
+  var cv = document.getElementById('bandCanvas');
   if(!cv || !window.THREE) return;
   try{
     var renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:false});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
     var scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0A2A1D);
-    scene.fog = new THREE.Fog(0x0A2A1D, 12, 26);
-    var camera = new THREE.PerspectiveCamera(46, 1, .1, 100);
-    camera.position.set(0, .4, 9.2);
+    scene.fog = new THREE.Fog(0x0A2A1D, 13, 27);
+    var camera = new THREE.PerspectiveCamera(44, 1, .1, 100);
+    var camZ = {cur:10.6};               /* eased by the scroll dolly below */
+    camera.position.set(0, .5, camZ.cur);
 
     /* environment reflections, built from a tiny room of coloured panels */
     var pmrem = new THREE.PMREMGenerator(renderer);
@@ -446,22 +451,22 @@ if(window.gsap && window.ScrollTrigger && !reduce){
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide}));
       m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m);
     }
-    panel(0xF4EEE1, 7, 12, 5, 0, 9, 2, Math.PI/2.3, 0);
-    panel(0xB98A4E, 3.4, 7, 9, -10, 2, 0, 0, Math.PI/2);
-    panel(0x2A5C44, 2.6, 7, 9, 10, 1, -2, 0, -Math.PI/2);
-    panel(0xEFE7D6, 1.8, 16, 4, 0, -5, 5, -Math.PI/2.6, 0);
+    panel(0xF4EEE1, 7, 12, 5, 0, 9, 2, Math.PI/2.3, 0);      /* cream ceiling */
+    panel(0xB98A4E, 3.6, 7, 9, -10, 2, 0, 0, Math.PI/2);     /* caramel left */
+    panel(0x2A5C44, 2.8, 7, 9, 10, 1, -2, 0, -Math.PI/2);    /* house-green right */
+    panel(0xEFE7D6, 1.8, 16, 4, 0, -5, 5, -Math.PI/2.6, 0); /* cream floor */
     scene.environment = pmrem.fromScene(env, .04).texture;
 
     var group = new THREE.Group();
-    var gold = new THREE.MeshStandardMaterial({color:0xC9A35C, metalness:1, roughness:.22, envMapIntensity:1.3});
-    var gold2 = new THREE.MeshStandardMaterial({color:0xE3C078, metalness:1, roughness:.14, envMapIntensity:1.5});
-    var enamel = new THREE.MeshPhysicalMaterial({color:0x123B2A, metalness:.2, roughness:.08, clearcoat:1, clearcoatRoughness:.1, envMapIntensity:1.5});
-    var core = new THREE.Mesh(new THREE.SphereGeometry(.82, 48, 32), enamel);
+    var gold = new THREE.MeshStandardMaterial({color:0xC9A35C, metalness:1, roughness:.2, envMapIntensity:1.35});
+    var gold2 = new THREE.MeshStandardMaterial({color:0xE3C078, metalness:1, roughness:.13, envMapIntensity:1.55});
+    var enamel = new THREE.MeshPhysicalMaterial({color:0x123B2A, metalness:.15, roughness:.07, clearcoat:1, clearcoatRoughness:.08, envMapIntensity:1.6});
+    var core = new THREE.Mesh(new THREE.SphereGeometry(.85, 56, 36), enamel);
     group.add(core);
     var rings = [], sats = [];
-    var defs = [[1.42, gold, .5, .2], [1.76, gold2, -.35, .9], [2.08, gold, 1.1, -.5]];
+    var defs = [[1.4, gold, .55, .25], [1.74, gold2, -.4, .95], [2.06, gold, 1.15, -.55]];
     defs.forEach(function(d, i){
-      var r = new THREE.Mesh(new THREE.TorusGeometry(d[0], .045, 20, 140), d[1]);
+      var r = new THREE.Mesh(new THREE.TorusGeometry(d[0], .05, 20, 150), d[1]);
       r.rotation.set(d[2], d[3], 0);
       group.add(r); rings.push(r);
       var s = new THREE.Mesh(new THREE.SphereGeometry(.11, 20, 14), gold2);
@@ -482,19 +487,31 @@ if(window.gsap && window.ScrollTrigger && !reduce){
     }
     size(); addEventListener('resize', size);
 
+    /* mouse parallax over the band */
     var mx = 0, my = 0;
-    stage.addEventListener('mousemove', function(e){
+    var band = document.getElementById('medallion');
+    (band || stage).addEventListener('mousemove', function(e){
       var r = stage.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width - .5;
-      my = (e.clientY - r.top) / r.height - .5;
+      mx = (e.clientX - r.left) / Math.max(r.width, 1) - .5;
+      my = (e.clientY - r.top) / Math.max(r.height, 1) - .5;
     }, {passive:true});
 
-    var t = 0;
-    function frame(){
-      t += .011;
+    /* slight scroll dolly — camera eases closer as the band crosses the viewport */
+    if(window.gsap && window.ScrollTrigger && !reduce){
+      gsap.to(camZ, {cur:8.7, ease:'none',
+        scrollTrigger:{trigger:stage, start:'top bottom', end:'bottom top', scrub:true}});
+    }
+
+    /* pause while off-screen */
+    var inView = true;
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ inView = en[0].isIntersecting; }, {threshold:.04}).observe(stage);
+    }
+
+    function pose(t){
       group.rotation.y = t * .22;
-      group.rotation.x = Math.sin(t * .18) * .12 + my * .5;
-      group.position.y = Math.sin(t * .5) * .14;
+      group.rotation.x = Math.sin(t * .18) * .12 + my * .45;
+      group.position.y = Math.sin(t * .5) * .15;
       rings[0].rotation.z = t * .3; rings[1].rotation.z = -t * .22; rings[2].rotation.z = t * .16;
       sats.forEach(function(s){
         var a = t * .55 + s.userData.ang;
@@ -502,13 +519,26 @@ if(window.gsap && window.ScrollTrigger && !reduce){
         v.applyEuler(rings[s.userData.ring].rotation);
         s.position.copy(v);
       });
-      camera.position.x += ((mx * 1.6) - camera.position.x) * .04;
+      camera.position.x += ((mx * 1.7) - camera.position.x) * .045;
+      camera.position.y += (((.5 - my * 1.1)) - camera.position.y) * .045;
+      camera.position.z = camZ.cur;
       camera.lookAt(0, 0, 0);
-      renderer.render(scene, camera);
-      if(!reduce) requestAnimationFrame(frame);
     }
-    frame();
-  }catch(err){ /* panel keeps its deep-green ground */ }
+
+    if(reduce){
+      pose(2.4);                       /* one composed, static frame */
+      renderer.render(scene, camera);
+    } else {
+      var t = 0;
+      (function frame(){
+        requestAnimationFrame(frame);
+        if(!inView) return;            /* off-screen: hold the loop, skip the render */
+        t += .011;
+        pose(t);
+        renderer.render(scene, camera);
+      })();
+    }
+  }catch(err){ /* band keeps its deep-green ground */ }
 })();
 </script>
 </body>

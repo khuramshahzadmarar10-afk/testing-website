@@ -111,6 +111,23 @@ a:hover{color:var(--wine)}
 .btn.solid{background:var(--wine);border-color:var(--wine);color:#fff}
 .btn.solid:hover{background:var(--wine2)}
 
+/* ---------- world desk 3D band ---------- */
+.worlddesk{margin:56px 0 0;border-top:3px solid var(--wine);border-bottom:1px solid var(--rule);background:var(--paper);padding:60px 0 66px}
+.wd-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+.worlddesk h3{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1.08;color:var(--wine);margin:14px 0 16px}
+.worlddesk p{font-size:1.05rem;color:#38322C;max-width:46ch}
+.wd-stats{display:flex;margin-top:30px;border-top:1px solid var(--rule)}
+.wd-stats .st{flex:1;padding:16px 18px 4px 0}
+.wd-stats .st + .st{border-left:1px solid var(--rule);padding-left:18px}
+.wd-stats .n{font-family:"Playfair Display",serif;font-weight:900;font-size:2.1rem;color:var(--wine);line-height:1}
+.wd-stats .l{font-family:Inter,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.globe-stage{position:relative;height:480px}
+.globe-stage canvas{display:block;width:100%;height:100%}
+.globe-cap{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-family:Inter,sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.globe-cap b{color:var(--gold)}
+@media(max-width:980px){.wd-grid{grid-template-columns:1fr}.globe-stage{height:400px}}
+@media(max-width:620px){.globe-stage{height:330px}.wd-stats .n{font-size:1.7rem}}
+
 /* ---------- interview + most read ---------- */
 .two-col{display:grid;grid-template-columns:1.55fr 1fr;gap:40px;align-items:start}
 .interview{display:grid;grid-template-columns:250px 1fr;gap:26px;background:var(--paper2);border:1px solid var(--rule);padding:26px}
@@ -322,6 +339,27 @@ footer .credits b{color:var(--gold);letter-spacing:.14em;text-transform:uppercas
   </div>
 </section>
 
+<!-- world desk 3D showcase -->
+<section class="worlddesk" id="worlddesk">
+  <div class="wrap wd-grid">
+    <div class="rv">
+      <span class="kicker">Our World Desk</span>
+      <h3>Correspondents on Every Continent</h3>
+      <p>The Frame is not written from one newsroom. Our reporters live where they report — filing from street markets, parliaments, fishing ports and mountain villages on six continents, in the languages those places speak.</p>
+      <p style="margin-top:12px">When a story breaks at 3 a.m. in one hemisphere, a Frame correspondent is already awake in the other.</p>
+      <div class="wd-stats">
+        <div class="st"><div class="n">27</div><div class="l">Bureaus worldwide</div></div>
+        <div class="st"><div class="n">64</div><div class="l">Countries covered</div></div>
+        <div class="st"><div class="n">19</div><div class="l">Languages filed in</div></div>
+      </div>
+    </div>
+    <div class="globe-stage rv" id="globeStage" aria-hidden="true">
+      <canvas id="globeCanvas"></canvas>
+      <div class="globe-cap">The Frame World Desk <b>◆</b> Live on six continents</div>
+    </div>
+  </div>
+</section>
+
 <!-- interview + most read -->
 <section class="wrap">
   <div class="sec-head rv"><h3>The Interview</h3><a href="#interview">All interviews →</a></div>
@@ -394,6 +432,7 @@ footer .credits b{color:var(--gold);letter-spacing:.14em;text-transform:uppercas
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -435,6 +474,201 @@ footer .credits b{color:var(--gold);letter-spacing:.14em;text-transform:uppercas
         scrollTrigger:{trigger:el, start:"top 88%", once:true}
       });
     });
+  }
+})();
+</script>
+<script>
+/* ---------- World Desk globe (Three.js) ---------- */
+(function(){
+  "use strict";
+  var stage = document.getElementById("globeStage");
+  var canvas = document.getElementById("globeCanvas");
+  if(!stage || !canvas || !window.THREE) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var WINE = 0x6E1423, GOLD = 0xD9A441, PAPER2 = 0xF3EBDA;
+  var R = 2.35;
+
+  var renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  }catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0); /* page cream shows through */
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(0, 0, 10.4);
+
+  var rig = new THREE.Group();          /* mouse-parallax holder */
+  scene.add(rig);
+  var world = new THREE.Group();        /* the spinning globe */
+  world.rotation.z = 0.16;
+  rig.add(world);
+
+  /* cream core — hides the far side so the globe reads clean */
+  world.add(new THREE.Mesh(
+    new THREE.SphereGeometry(R * 0.985, 48, 48),
+    new THREE.MeshBasicMaterial({color:PAPER2})
+  ));
+
+  /* lat/long wireframe in burgundy */
+  world.add(new THREE.Mesh(
+    new THREE.SphereGeometry(R, 28, 18),
+    new THREE.MeshBasicMaterial({color:WINE, wireframe:true, transparent:true, opacity:0.13})
+  ));
+
+  /* dotted surface — fibonacci sphere, burgundy with gold flecks */
+  function dotTexture(){
+    var c = document.createElement("canvas"); c.width = c.height = 64;
+    var g = c.getContext("2d");
+    var grd = g.createRadialGradient(32,32,0,32,32,30);
+    grd.addColorStop(0, "rgba(255,255,255,1)");
+    grd.addColorStop(0.7, "rgba(255,255,255,1)");
+    grd.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grd; g.fillRect(0,0,64,64);
+    return new THREE.CanvasTexture(c);
+  }
+  var N = 1600, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+  var cWine = new THREE.Color(WINE), cGold = new THREE.Color(GOLD);
+  var goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  for(var i = 0; i < N; i++){
+    var y = 1 - (i / (N - 1)) * 2;
+    var rad = Math.sqrt(Math.max(0, 1 - y * y));
+    var th = goldenAngle * i;
+    pos[i*3]     = Math.cos(th) * rad * R;
+    pos[i*3 + 1] = y * R;
+    pos[i*3 + 2] = Math.sin(th) * rad * R;
+    var cc = (i % 9 === 0) ? cGold : cWine;
+    col[i*3] = cc.r; col[i*3 + 1] = cc.g; col[i*3 + 2] = cc.b;
+  }
+  var pgeo = new THREE.BufferGeometry();
+  pgeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  pgeo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  world.add(new THREE.Points(pgeo, new THREE.PointsMaterial({
+    size:0.055, map:dotTexture(), vertexColors:true, sizeAttenuation:true,
+    transparent:true, opacity:0.95, depthWrite:false
+  })));
+
+  /* gold route arcs + bureau hubs between real-world city pairs */
+  function surfPoint(lat, lon){
+    var phi = (90 - lat) * Math.PI / 180;
+    var theta = (lon + 180) * Math.PI / 180;
+    return new THREE.Vector3(
+      -R * Math.sin(phi) * Math.cos(theta),
+       R * Math.cos(phi),
+       R * Math.sin(phi) * Math.sin(theta)
+    );
+  }
+  var routes = [
+    [51.5,-0.12, 40.7,-74.0],   /* London – New York */
+    [51.5,-0.12, 28.6, 77.2],   /* London – Delhi */
+    [40.7,-74.0,-23.5,-46.6],   /* New York – São Paulo */
+    [30.0, 31.2, 51.5, -0.12],  /* Cairo – London */
+    [-1.3, 36.8, 19.0, 72.8],   /* Nairobi – Mumbai */
+    [55.7, 37.6, 39.9, 116.4],  /* Moscow – Beijing */
+    [-33.8,151.2, 35.6, 139.7]  /* Sydney – Tokyo */
+  ];
+  routes.forEach(function(r){
+    var a = surfPoint(r[0], r[1]), b = surfPoint(r[2], r[3]);
+    var mid = a.clone().add(b).multiplyScalar(0.5);
+    mid.normalize().multiplyScalar(R * (1 + a.distanceTo(b) / R * 0.22));
+    var curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+    var line = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(curve.getPoints(48)),
+      new THREE.LineBasicMaterial({color:GOLD, transparent:true, opacity:0.85})
+    );
+    world.add(line);
+    [a, b].forEach(function(p){
+      var hub = new THREE.Mesh(
+        new THREE.SphereGeometry(0.05, 10, 10),
+        new THREE.MeshBasicMaterial({color:GOLD})
+      );
+      hub.position.copy(p.clone().multiplyScalar(1.01));
+      world.add(hub);
+    });
+  });
+
+  /* orbiting satellites on tilted rings */
+  var orbits = [];
+  function addOrbit(radius, tiltX, tiltZ, speed, phase){
+    var g = new THREE.Group();
+    g.rotation.set(tiltX, 0, tiltZ);
+    var pts = [];
+    for(var i = 0; i <= 90; i++){
+      var a = i / 90 * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius));
+    }
+    g.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({color:WINE, transparent:true, opacity:0.25})
+    ));
+    var sat = new THREE.Mesh(
+      new THREE.SphereGeometry(0.055, 10, 10),
+      new THREE.MeshBasicMaterial({color:GOLD})
+    );
+    g.add(sat);
+    g.userData = {radius:radius, speed:speed, phase:phase, sat:sat};
+    rig.add(g);
+    orbits.push(g);
+  }
+  addOrbit(3.05,  0.50,  0.20,  0.50, 0.0);
+  addOrbit(3.35, -0.35,  0.55, -0.35, 2.4);
+  addOrbit(2.90,  1.05, -0.30,  0.70, 4.2);
+  function placeSats(t){
+    orbits.forEach(function(g){
+      var u = g.userData, a = t * u.speed + u.phase;
+      u.sat.position.set(Math.cos(a) * u.radius, 0, Math.sin(a) * u.radius);
+    });
+  }
+
+  /* sizing */
+  function resize(){
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if(!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  /* gentle mouse parallax */
+  var tx = 0, ty = 0, mx = 0, my = 0;
+  stage.addEventListener("pointermove", function(e){
+    var r = stage.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 0.55;
+    ty = ((e.clientY - r.top) / r.height - 0.5) * 0.38;
+  });
+  stage.addEventListener("pointerleave", function(){ tx = 0; ty = 0; });
+
+  /* pause when off-screen */
+  var visible = true;
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }, {threshold:0.05}).observe(stage);
+  }
+
+  if(reduce){
+    /* one still frame — no motion */
+    world.rotation.y = 0.7;
+    placeSats(2.0);
+    renderer.render(scene, camera);
+    window.addEventListener("resize", function(){ renderer.render(scene, camera); });
+  } else {
+    var clock = new THREE.Clock();
+    (function loop(){
+      requestAnimationFrame(loop);
+      if(!visible) return;
+      var t = clock.getElapsedTime();
+      world.rotation.y = t * 0.12;
+      world.rotation.x = Math.sin(t * 0.22) * 0.05;
+      placeSats(t);
+      mx += (tx - mx) * 0.045;
+      my += (ty - my) * 0.045;
+      rig.rotation.y = mx;
+      rig.rotation.x = my;
+      renderer.render(scene, camera);
+    })();
   }
 })();
 </script>
