@@ -37,7 +37,11 @@ section{padding:var(--pad) 0}
 .btn-acc:hover{background:var(--acc2);transform:translateY(-2px)}
 .btn-ghost{background:rgba(255,255,255,.06);color:var(--txt);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);backdrop-filter:blur(4px)}
 .btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-.reveal{opacity:0;transform:translateY(30px)}
+.btn,.nav-cta{position:relative;overflow:hidden}
+.btn::after,.nav-cta::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover::after,.nav-cta:hover::after{left:140%}
+/* reveal initial states are set from JS only — nothing is hidden if JS fails */
 .no-anim .reveal{opacity:1;transform:none}
 
 /* ---------- top bar + nav ---------- */
@@ -70,7 +74,7 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
 .hero h1{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;line-height:.94;letter-spacing:.005em;
   font-size:clamp(56px,10.5vw,148px);margin:26px 0 8px;text-shadow:0 6px 40px rgba(0,0,0,.45)}
 .hero h1 .row{display:block;overflow:hidden}
-.hero h1 .row > span{display:inline-block;transform:translateY(110%)}
+.hero h1 .row > span{display:inline-block}
 .hero h1 .hollow{color:transparent;-webkit-text-stroke:2px var(--acc)}
 .hero-sub{color:#d7d7d2;max-width:520px;font-size:17px;margin-top:18px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .hero-btns{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap}
@@ -89,10 +93,15 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
 .marquee span{font-family:'Oswald',sans-serif;font-size:15px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);padding:0 28px}
 .marquee span b{color:var(--acc);font-weight:500}
 @keyframes mq{to{transform:translateX(-50%)}}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee.rev{background:var(--deep)}
+.marquee.rev .marquee-track{animation-direction:reverse;animation-duration:38s}
 
 /* ---------- categories ---------- */
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
-.cat{position:relative;height:420px;overflow:hidden;text-decoration:none;background:var(--steel);isolation:isolate}
+.cat{position:relative;height:420px;overflow:hidden;text-decoration:none;background:var(--steel);isolation:isolate;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
+.cat:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(0,0,0,.5)}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.85}
 .cat:hover img{transform:scale(1.07);opacity:1}
 .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,30,60,.93) 0%,rgba(10,30,60,.28) 45%,rgba(10,30,60,.16) 100%);z-index:1}
@@ -111,8 +120,8 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
 .parts-sec{background:#081A36;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .parts-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .parts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
-.part{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s,transform .3s;will-change:transform}
-.part:hover{border-color:#3A5A8C;transform:translateY(-4px)}
+.part{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s,transform .3s,box-shadow .35s ease;will-change:transform}
+.part:hover{border-color:#3A5A8C;transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.45)}
 .part-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--steel)}
 .part-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .part:hover .part-ph img{transform:scale(1.06)}
@@ -168,7 +177,9 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
 
 /* ---------- testimonials ---------- */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
-.quote{background:var(--panel);border:1px solid var(--line);padding:32px 30px;display:flex;flex-direction:column}
+.quote{background:var(--panel);border:1px solid var(--line);padding:32px 30px;display:flex;flex-direction:column;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.quote:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.4);border-color:#3A5A8C}
 .quote .stars{color:var(--acc);letter-spacing:.3em;font-size:13px}
 .quote p{font-size:16.5px;line-height:1.6;margin:18px 0 24px;flex:1}
 .quote p::before{content:"“";color:var(--acc)}
@@ -190,6 +201,14 @@ nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between
   font-family:'Archivo',sans-serif;font-size:14px;outline:none}
 .cta-form input:focus{border-color:var(--acc)}
 
+/* ---------- ambient glow ---------- */
+.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(61,109,181,.55) 0%,rgba(61,109,181,.18) 42%,rgba(61,109,181,0) 68%);
+  animation:glowdrift 15s ease-in-out infinite alternate}
+.glow-a{width:62vw;height:62vw;min-width:540px;min-height:540px;right:-16vw;top:-14vw}
+.glow-b{width:54vw;height:54vw;min-width:480px;min-height:480px;left:50%;top:-18vw;margin-left:-27vw;animation-delay:-6s}
+@keyframes glowdrift{from{transform:translate(0,0) scale(1);opacity:.45}to{transform:translate(-5vw,4vh) scale(1.14);opacity:.8}}
+
 /* ---------- footer ---------- */
 footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
@@ -204,6 +223,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1!important;transform:none!important}
+  .glow{animation:none!important}
   .hero h1 .row > span{transform:none!important}
 }
 </style>
@@ -224,6 +244,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
 <header class="hero">
   <img class="hero-img" src="https://images.pexels.com/photos/26954168/pexels-photo-26954168.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Black Lamborghini front view in a dark studio" fetchpriority="high">
   <div class="hero-shade"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
   <div class="hero-inner">
     <span class="hero-tag"><i></i> Precision Performance Parts — Est. 2009</span>
     <h1>
@@ -434,6 +455,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
 <!-- ============ CTA ============ -->
 <section class="cta">
   <img src="https://images.pexels.com/photos/15397463/pexels-photo-15397463.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Race car at speed on the Daytona track" loading="lazy">
+  <div class="glow glow-b" aria-hidden="true"></div>
   <div class="cta-inner reveal">
     <h2>Your fastest lap<br>is <span>waiting.</span></h2>
     <p>Join the pit list for 10% off your first order, early access to limited runs and setup sheets from our race engineers.</p>
@@ -443,6 +465,11 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
     </form>
   </div>
 </section>
+
+<!-- ============ MARQUEE 2 ============ -->
+<div class="marquee rev" aria-hidden="true"><div class="marquee-track" id="mqTrack2">
+  <span>Forged in Stuttgart <b>◆</b></span><span>500 Thermal Cycles <b>◆</b></span><span>±0.02 mm Tolerance <b>◆</b></span><span>2-Year Track Warranty <b>◆</b></span><span>Free Shipping $499+ <b>◆</b></span><span>Dyno Sheet in Every Box <b>◆</b></span><span>Grain-Aligned Strength <b>◆</b></span>
+</div></div>
 
 <!-- ============ FOOTER ============ -->
 <footer>
@@ -481,8 +508,10 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
   if(reduce) document.body.classList.add('no-anim');
 
   /* duplicate marquee content for a seamless loop */
-  var mq = document.getElementById('mqTrack');
-  if(mq) mq.innerHTML += mq.innerHTML;
+  ['mqTrack','mqTrack2'].forEach(function(id){
+    var mq = document.getElementById(id);
+    if(mq) mq.innerHTML += mq.innerHTML;
+  });
 
   /* ---------- 3D showcase: gear ring + forged core, real-time ---------- */
   try{
@@ -598,8 +627,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
 
   /* ---------- GSAP: fast, punchy ---------- */
   function showAll(){
-    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; });
-    document.querySelectorAll('.hero h1 .row > span').forEach(function(el){ el.style.transform='none'; });
+    document.querySelectorAll('.reveal, .reveal > *, .hero h1 .row > span, .foot-grid > div, .foot-bottom').forEach(function(el){ el.style.opacity=1; el.style.transform='none'; el.style.clipPath='none'; });
     document.querySelectorAll('[data-count]').forEach(function(el){
       var d = +(el.getAttribute('data-dec')||0);
       el.textContent = (+el.getAttribute('data-count')).toFixed(d);
@@ -607,20 +635,93 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
   }
   if(window.gsap && window.ScrollTrigger && !reduce){
     gsap.registerPlugin(ScrollTrigger);
-    gsap.to('.hero h1 .row > span', {y:0, duration:1, ease:'power4.out', stagger:.12, delay:.15});
-    gsap.from('.hero-tag', {x:-34, opacity:0, duration:.7, ease:'power3.out', delay:.1});
-    gsap.from('.hero-sub, .hero-btns', {y:26, opacity:0, duration:.8, ease:'power3.out', stagger:.12, delay:.55});
-    gsap.from('.hero-stats', {y:34, opacity:0, duration:.8, ease:'power3.out', delay:.8});
+
+    /* ---------- HERO entrance: staggered lines, then sub, buttons, stats ---------- */
+    gsap.set('.hero h1 .row > span', {yPercent:115, opacity:0});
+    var intro = gsap.timeline({defaults:{ease:'power3.out'}});
+    intro.fromTo('.hero-tag', {x:-34, opacity:0}, {x:0, opacity:1, duration:.7}, .1)
+         .to('.hero h1 .row > span', {yPercent:0, opacity:1, duration:1, ease:'power4.out', stagger:.13}, .2)
+         .fromTo('.hero-sub', {y:26, opacity:0}, {y:0, opacity:1, duration:.8}, .75)
+         .fromTo('.hero-btns', {y:26, opacity:0}, {y:0, opacity:1, duration:.8}, .87)
+         .fromTo('.hero-stats', {y:34, opacity:0}, {y:0, opacity:1, duration:.8}, 1);
+
+    /* hero image: slow Ken Burns zoom + parallax drift on scroll */
+    gsap.set('.hero-img', {scale:1.08});
+    gsap.to('.hero-img', {scale:1.17, duration:16, ease:'sine.inOut', yoyo:true, repeat:-1});
+    gsap.fromTo('.hero-img', {yPercent:-5}, {yPercent:6, ease:'none',
+      scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    gsap.to('.hero-inner', {y:-46, ease:'none',
+      scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+
+    /* ---------- SCROLL REVEALS ---------- */
+    /* card grids: staggered rise-in as a batch */
+    var batchSel = '.cat-grid .cat, .parts-grid .part, .quotes .quote, .counters .counter';
+    gsap.set(batchSel, {opacity:0, y:38});
+    ScrollTrigger.batch(batchSel, {start:'top 90%',
+      onEnter:function(b){ gsap.to(b, {opacity:1, y:0, duration:.85, stagger:.12, ease:'power3.out', overwrite:true, clearProps:'transform,opacity'}); }});
+
     gsap.utils.toArray('.reveal').forEach(function(el){
-      gsap.to(el, {opacity:1, y:0, duration:.85, ease:'power3.out',
-        scrollTrigger:{trigger:el, start:'top 88%'}});
+      if(el.matches(batchSel)) return;
+      if(el.querySelector('.sec-title') || el.classList.contains('cta-inner')){
+        /* section headings: children rise in staggered */
+        var kids = el.children;
+        gsap.set(kids, {opacity:0, y:24});
+        ScrollTrigger.create({trigger:el, start:'top 88%', once:true,
+          onEnter:function(){ gsap.to(kids, {opacity:1, y:0, duration:.7, stagger:.1, ease:'power3.out', clearProps:'transform,opacity'}); }});
+      } else {
+        gsap.fromTo(el, {opacity:0, y:34}, {opacity:1, y:0, duration:.85, ease:'power3.out', clearProps:'transform,opacity',
+          scrollTrigger:{trigger:el, start:'top 88%'}});
+      }
     });
+
+    /* ---------- IMAGES: scale-in reveal + parallax drift while scrolling ---------- */
+    document.querySelectorAll('.cat img').forEach(function(img){
+      var card = img.closest('.cat');
+      gsap.fromTo(img, {scale:1.28}, {scale:1, duration:1.2, ease:'power3.out', clearProps:'transform',
+        scrollTrigger:{trigger:card, start:'top 90%'}});
+      gsap.fromTo(img, {objectPosition:'32% 50%'}, {objectPosition:'68% 50%', ease:'none',
+        scrollTrigger:{trigger:card, start:'top bottom', end:'bottom top', scrub:true}});
+    });
+    document.querySelectorAll('.part-ph img').forEach(function(img){
+      var card = img.closest('.part');
+      gsap.fromTo(img, {scale:1.28}, {scale:1, duration:1.2, ease:'power3.out', clearProps:'transform',
+        scrollTrigger:{trigger:card, start:'top 90%'}});
+      gsap.fromTo(img, {objectPosition:'50% 24%'}, {objectPosition:'50% 76%', ease:'none',
+        scrollTrigger:{trigger:card, start:'top bottom', end:'bottom top', scrub:true}});
+    });
+    /* forge photos: clip wipe open + drift, workshop inset rises in */
+    gsap.fromTo('.forge-media .main-img', {clipPath:'inset(14% 14% 14% 14%)', scale:1.15},
+      {clipPath:'inset(0% 0% 0% 0%)', scale:1, duration:1.15, ease:'power3.out', clearProps:'clipPath,transform',
+       scrollTrigger:{trigger:'.forge-media', start:'top 85%'}});
+    gsap.fromTo('.forge-media .main-img', {objectPosition:'30% 50%'}, {objectPosition:'70% 50%', ease:'none',
+      scrollTrigger:{trigger:'.forge-media', start:'top bottom', end:'bottom top', scrub:true}});
+    gsap.fromTo('.forge-media .sub-img', {opacity:0, y:44},
+      {opacity:1, y:0, duration:.9, delay:.25, ease:'power3.out', clearProps:'transform,opacity',
+       scrollTrigger:{trigger:'.forge-media', start:'top 85%'}});
+    /* CTA background: zoom settle + drift */
+    gsap.fromTo('.cta img', {scale:1.18}, {scale:1.08, duration:1.4, ease:'power3.out',
+      scrollTrigger:{trigger:'.cta', start:'top 85%'}});
+    gsap.fromTo('.cta img', {yPercent:-4}, {yPercent:4, ease:'none',
+      scrollTrigger:{trigger:'.cta', start:'top bottom', end:'bottom top', scrub:true}});
+
+    /* ---------- STATS: count-up when scrolled into view ---------- */
     document.querySelectorAll('[data-count]').forEach(function(el){
       var target = parseFloat(el.getAttribute('data-count')), dec = +(el.getAttribute('data-dec')||0), obj = {v:0};
       gsap.to(obj, {v:target, duration:1.6, ease:'power2.out',
         scrollTrigger:{trigger:el, start:'top 92%'},
         onUpdate:function(){ el.textContent = obj.v.toFixed(dec); }});
     });
+
+    /* ---------- FOOTER: gentle staggered fade/rise ---------- */
+    var footKids = document.querySelectorAll('.foot-grid > div');
+    gsap.set(footKids, {opacity:0, y:26});
+    gsap.set('.foot-bottom', {opacity:0});
+    ScrollTrigger.create({trigger:'footer', start:'top 94%', once:true,
+      onEnter:function(){
+        gsap.to(footKids, {opacity:1, y:0, duration:.7, stagger:.1, ease:'power3.out', clearProps:'transform,opacity'});
+        gsap.to('.foot-bottom', {opacity:1, duration:.9, delay:.35});
+      }});
+
     /* scroll-velocity skew on the parts grid — speed you can feel */
     var proxy = {skew:0}, skewSetter = gsap.quickSetter('.part', 'skewY', 'deg'),
         clampSkew = gsap.utils.clamp(-3.5, 3.5);
@@ -632,10 +733,13 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:70px 0 0}
           onUpdate:function(){ skewSetter(proxy.skew); }});
       }
     }});
-    /* failsafe: never leave content hidden */
+    /* failsafe: never leave in-view content hidden */
     setTimeout(function(){
-      document.querySelectorAll('.reveal').forEach(function(el){
-        if(parseFloat(getComputedStyle(el).opacity) < .05){ el.style.opacity=1; el.style.transform='none'; }
+      document.querySelectorAll('.reveal, .reveal > *, .foot-grid > div, .foot-bottom').forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.bottom > -200 && r.top < innerHeight + 200 && parseFloat(getComputedStyle(el).opacity) < .05){
+          el.style.opacity=1; el.style.transform='none';
+        }
       });
     }, 4000);
   } else {

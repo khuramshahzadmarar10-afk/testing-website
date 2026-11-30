@@ -217,6 +217,31 @@ footer .frow{display:flex;gap:.6rem;margin-bottom:.8rem;font-size:.93rem}
 footer .frow svg{width:17px;height:17px;fill:var(--mint);flex:none;margin-top:4px}
 .foot-bot{border-top:1px solid rgba(255,255,255,.12);padding:1.3rem 0;font-size:.82rem;color:#7FA8A0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
+/* ===== animation pass: glow, marquee, shine, hover polish ===== */
+.hero::before{content:"";position:absolute;top:-170px;right:-130px;width:580px;height:580px;border-radius:50%;background:radial-gradient(circle,rgba(87,196,173,.22),rgba(87,196,173,0) 65%);pointer-events:none;z-index:0;animation:glowdrift 16s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;bottom:-220px;left:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(87,196,173,.14),rgba(87,196,173,0) 65%);pointer-events:none;z-index:0;animation:glowdrift 20s ease-in-out infinite alternate-reverse}
+@keyframes glowdrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-72px,48px) scale(1.12)}}
+.hero-grid{position:relative;z-index:1}
+.stats{position:relative;z-index:1}
+.hero-photo{overflow:hidden}
+.pharmacy .ph{overflow:hidden}
+.why-photo{overflow:hidden;border-radius:22px}
+.marquee{background:var(--white);border-bottom:1px solid var(--line);overflow:hidden;padding:.95rem 0}
+.mq-track{display:flex;width:max-content;animation:mqmove 30s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-in{display:flex;align-items:center;gap:2.4rem;padding-right:2.4rem;white-space:nowrap;font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal2)}
+.mq-in i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+@keyframes mqmove{to{transform:translateX(-50%)}}
+.btn-coral{position:relative;overflow:hidden}
+.btn-coral::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn-coral:hover::after{left:140%}
+.tst{transition:transform .35s,box-shadow .35s}
+.tst:hover{transform:translateY(-6px);box-shadow:var(--shadow-s)}
+.svc .go,.doc a.bk{transition:color .25s}
+.svc .go:hover{color:var(--teal)}
+.pharmacy .tags span{transition:background .3s,transform .3s}
+.pharmacy .tags span:hover{background:rgba(87,196,173,.3);transform:translateY(-2px)}
+
 @media(max-width:1020px){
   .svc-grid,.doc-grid{grid-template-columns:repeat(2,1fr)}
   .book-form{grid-template-columns:1fr 1fr}
@@ -322,6 +347,14 @@ footer .frow svg{width:17px;height:17px;fill:var(--mint);flex:none;margin-top:4p
     </div>
   </div>
 </section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span class="mq-in">24/7 Emergency Care <i></i> Same-Day Appointments <i></i> 300+ Lab Tests <i></i> Reports in 24 Hours <i></i> In-House Pharmacy <i></i> Fixed, Honest Prices <i></i></span>
+    <span class="mq-in">24/7 Emergency Care <i></i> Same-Day Appointments <i></i> 300+ Lab Tests <i></i> Reports in 24 Hours <i></i> In-House Pharmacy <i></i> Fixed, Honest Prices <i></i></span>
+  </div>
+</div>
 
 <!-- BOOKING -->
 <div class="wrap" id="book">
@@ -656,12 +689,92 @@ footer .frow svg{width:17px;height:17px;fill:var(--mint);flex:none;margin-top:4p
   }
   if(window.gsap&&window.ScrollTrigger&&!reduce){
     gsap.registerPlugin(ScrollTrigger);
+    var CP='transform,opacity';
+
+    /* HERO intro — copy lines stagger up, photo settles, badge pops */
+    gsap.from('.hero-copy > *',{y:30,opacity:0,duration:.9,stagger:.1,ease:'power3.out',delay:.1,clearProps:CP});
+    gsap.from('.hero-photo',{opacity:0,scale:1.04,duration:1.2,ease:'power2.out',clearProps:CP});
+    gsap.from('.hero-badge',{y:18,opacity:0,duration:.8,delay:.55,ease:'power3.out',clearProps:CP});
+
+    /* HERO photo — very slow Ken Burns zoom + gentle scroll parallax */
+    var heroImg=document.querySelector('.hero-photo img');
+    if(heroImg){
+      gsap.fromTo(heroImg,{scale:1.06},{scale:1.16,duration:22,ease:'sine.inOut',repeat:-1,yoyo:true});
+      gsap.fromTo(heroImg,{yPercent:-5},{yPercent:5,ease:'none',
+        scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    }
+
+    /* grouped cards — staggered rise-in (batch) */
+    var grouped=new Set();
+    function staggerGroup(els){
+      if(!els.length){return;}
+      els.forEach(function(el){grouped.add(el);});
+      ScrollTrigger.batch(els,{start:'top 92%',once:true,
+        onEnter:function(batch){
+          gsap.fromTo(batch,{y:38,opacity:0},
+            {y:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out',clearProps:CP,overwrite:true});
+        }});
+    }
+    staggerGroup(gsap.utils.toArray('.svc'));
+    staggerGroup(gsap.utils.toArray('.doc'));
+    staggerGroup(gsap.utils.toArray('.tst'));
+    staggerGroup(gsap.utils.toArray('.pkg'));
+    staggerGroup(gsap.utils.toArray('.why-item'));
+    staggerGroup(gsap.utils.toArray('.stat'));
+    staggerGroup(gsap.utils.toArray('.foot-grid > div'));
+
+    /* section heads — children reveal in stagger */
+    gsap.utils.toArray('.sec-head').forEach(function(head){
+      grouped.add(head);
+      gsap.from(head.children,{y:24,opacity:0,duration:.8,stagger:.12,ease:'power3.out',clearProps:CP,
+        scrollTrigger:{trigger:head,start:'top 90%',once:true}});
+    });
+    /* packages side head */
+    var pkgSide=document.querySelector('.pkg-side');
+    if(pkgSide){
+      grouped.add(pkgSide);
+      gsap.from(pkgSide.children,{y:26,opacity:0,duration:.85,stagger:.12,ease:'power3.out',clearProps:CP,
+        scrollTrigger:{trigger:pkgSide,start:'top 88%',once:true}});
+    }
+    /* why-us head (kicker + h2; the list items stagger as their own group) */
+    gsap.utils.toArray('.why-grid > div.rv').forEach(function(col){
+      grouped.add(col);
+      var kids=Array.prototype.filter.call(col.children,function(c){return !c.classList.contains('why-list');});
+      gsap.from(kids,{y:24,opacity:0,duration:.8,stagger:.12,ease:'power3.out',clearProps:CP,
+        scrollTrigger:{trigger:col,start:'top 88%',once:true}});
+    });
+
+    /* remaining .rv blocks — booking card, pharmacy, why photo, lab stage, CTA */
     gsap.utils.toArray('.rv').forEach(function(el){
-      gsap.from(el,{y:36,opacity:0,duration:.9,ease:'power3.out',
+      if(grouped.has(el)){return;}
+      gsap.from(el,{y:36,opacity:0,duration:.9,ease:'power3.out',clearProps:CP,
         scrollTrigger:{trigger:el,start:'top 90%',once:true}});
     });
-    gsap.from('.hero-copy > *',{y:30,opacity:0,duration:.9,stagger:.1,ease:'power3.out',delay:.1});
+
+    /* card images — soft scale reveal (clearProps hands hover-zoom back to CSS) */
+    gsap.utils.toArray('.svc .ph img,.doc .ph img').forEach(function(img){
+      gsap.from(img,{scale:1.18,opacity:0,duration:1.1,ease:'power3.out',clearProps:CP,
+        scrollTrigger:{trigger:img,start:'top 94%',once:true}});
+    });
+
+    /* large images — gentle scroll parallax */
+    function parallax(sel,trig,amt){
+      var img=document.querySelector(sel);
+      if(!img){return;}
+      gsap.set(img,{scale:1.12});
+      gsap.fromTo(img,{yPercent:-amt},{yPercent:amt,ease:'none',
+        scrollTrigger:{trigger:trig,start:'top bottom',end:'bottom top',scrub:true}});
+    }
+    parallax('.pharmacy .ph img','.pharmacy',5);
+    parallax('.why-photo img','.why-photo',5);
+    parallax('.cta img.bg','.cta',6);
+
+    /* footer bottom line — gentle fade/rise */
+    gsap.from('.foot-bot',{opacity:0,y:14,duration:.8,ease:'power2.out',clearProps:CP,
+      scrollTrigger:{trigger:'.foot-bot',start:'top 98%',once:true}});
+
     runCounters();
+    window.addEventListener('load',function(){ScrollTrigger.refresh();});
   }else{
     document.querySelectorAll('[data-count]').forEach(function(el){
       el.textContent=el.getAttribute('data-count');

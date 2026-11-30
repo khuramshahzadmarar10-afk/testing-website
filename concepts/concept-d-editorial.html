@@ -163,6 +163,38 @@ footer li a:hover{color:var(--gold)}
 footer .credits{border-top:1px solid rgba(217,164,65,.35);padding:18px 0 26px;font-family:Inter,sans-serif;font-size:.68rem;color:#C9AE87;line-height:1.7}
 footer .credits b{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:.64rem}
 
+/* ---------- motion life (full-page animation pass) ---------- */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:-30px -10px auto;height:460px;pointer-events:none;background:radial-gradient(620px 300px at 18% 26%,rgba(217,164,65,.16),rgba(217,164,65,0) 62%),radial-gradient(720px 340px at 86% 8%,rgba(110,20,35,.12),rgba(110,20,35,0) 62%);animation:glowdrift 16s ease-in-out infinite alternate}
+.hero-grid{position:relative;z-index:1}
+@keyframes glowdrift{from{transform:translate3d(-24px,0,0) scale(1)}to{transform:translate3d(28px,14px,0) scale(1.06)}}
+.ticker:hover .belt{animation-play-state:paused}
+.wline{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.09em;margin-bottom:-.09em}
+.wi{display:inline-block;will-change:transform}
+.card .ph{transition:box-shadow .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph{box-shadow:0 16px 34px rgba(28,25,23,.20)}
+.card.lift-ready{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card.lift-ready:hover{transform:translateY(-5px)}
+.interview .ph{overflow:hidden}
+.interview .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.interview:hover .ph img{transform:scale(1.04)}
+.mostread li{transition:background .35s}
+.mostread li:hover{background:rgba(217,164,65,.08)}
+.newsletter input{transition:box-shadow .3s,background .3s}
+.newsletter input:focus{background:#fff;box-shadow:0 0 0 3px rgba(217,164,65,.45)}
+.lead h2 a,.card h4 a,.rail h4 a,.mostread h5 a,.sec-head a,footer li a{background-image:linear-gradient(currentColor,currentColor);background-size:0% 2px;background-repeat:no-repeat;background-position:0 97%;transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .3s}
+.lead h2 a:hover,.card h4 a:hover,.rail h4 a:hover,.mostread h5 a:hover,.sec-head a:hover,footer li a:hover{background-size:100% 2px}
+footer li a{background-size:0% 1px}
+footer li a:hover{background-size:100% 1px}
+
+/* ---------- section marquee ---------- */
+.marquee{margin:56px 0 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);background:var(--paper2);overflow:hidden;padding:13px 0}
+.marquee .mq-belt{display:inline-flex;white-space:nowrap;animation:mqmove 30s linear infinite;will-change:transform}
+.marquee .mq-set{display:inline-flex;align-items:center}
+.marquee .mq-set span{font-family:"Playfair Display",serif;font-weight:800;font-size:1.05rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);padding:0 22px}
+.marquee .mq-set i{color:var(--gold);font-style:normal;font-size:.8rem}
+@keyframes mqmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
 /* ---------- reveal (JS-gated) ---------- */
 .js-anim .rv{opacity:0;transform:translateY(26px)}
 
@@ -184,6 +216,9 @@ footer .credits b{color:var(--gold);letter-spacing:.14em;text-transform:uppercas
 }
 @media(prefers-reduced-motion:reduce){
   .ticker .belt{animation:none}
+  .marquee .mq-belt{animation:none}
+  .hero::before{animation:none}
+  .card.lift-ready{transition:none}
   .card .ph img,.lead .ph img,.rail .thumb img{transition:none}
   html{scroll-behavior:auto}
 }
@@ -390,6 +425,9 @@ footer .credits b{color:var(--gold);letter-spacing:.14em;text-transform:uppercas
   </div>
 </section>
 
+<!-- section marquee -->
+<div class="marquee rv" aria-hidden="true"><div class="mq-belt"><div class="mq-set"><span>Politics</span><i>◆</i><span>World</span><i>◆</i><span>Culture</span><i>◆</i><span>Science</span><i>◆</i><span>Sport</span><i>◆</i><span>Food</span><i>◆</i><span>Travel</span><i>◆</i><span>Books</span><i>◆</i></div><div class="mq-set"><span>Politics</span><i>◆</i><span>World</span><i>◆</i><span>Culture</span><i>◆</i><span>Science</span><i>◆</i><span>Sport</span><i>◆</i><span>Food</span><i>◆</i><span>Travel</span><i>◆</i><span>Books</span><i>◆</i></div></div></div>
+
 <!-- newsletter -->
 <section class="newsletter" id="newsletter">
   <span class="kicker gold">The Morning Frame · Newsletter</span>
@@ -463,16 +501,189 @@ footer .credits b{color:var(--gold);letter-spacing:.14em;text-transform:uppercas
     });
   }
 
-  /* reveals — only when motion is welcome and GSAP is present */
+  /* ---------- full-page motion system ----------
+     Every section moves: masthead load-in, staggered group reveals,
+     image clip/scale reveals with parallax drift, hover life.
+     Initial states are set from JS only — if this script or GSAP
+     fails, nothing is hidden and the page is static but complete. */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!reduce && window.gsap && window.ScrollTrigger){
     document.documentElement.classList.add("js-anim");
     gsap.registerPlugin(ScrollTrigger);
+
+    function ST(el, start){ return {trigger:el, start:start || "top 88%", once:true}; }
+    function hide(els, y){ if(els && els.length) gsap.set(els, {opacity:0, y:(y == null ? 24 : y)}); }
+    function rise(els, trigger, opts){
+      if(!els || !els.length) return;
+      opts = opts || {};
+      var vars = {opacity:1, y:0, duration:opts.duration || .9, ease:"power3.out",
+        stagger:opts.stagger || 0, delay:opts.delay || 0, scrollTrigger:ST(trigger, opts.start)};
+      if(opts.onComplete) vars.onComplete = opts.onComplete;
+      gsap.to(els, vars);
+    }
+    var handled = [];
+    function claim(el){ if(el && handled.indexOf(el) < 0) handled.push(el); }
+    function unhide(el){ if(el) gsap.set(el, {opacity:1, y:0}); }
+
+    /* 1 — masthead & page chrome: gentle load-in sequence */
+    var chromeEls = document.querySelectorAll(".util, .masthead .est, .masthead h1, .masthead .tagline, .masthead .dateline, .secnav, .ticker");
+    hide(chromeEls, 16);
+    gsap.to(chromeEls, {opacity:1, y:0, duration:.8, ease:"power3.out", stagger:.1, delay:.05});
+
+    /* 2 — lead story: headline word-mask reveal, staggered children,
+           photo clip reveal into a slow Ken Burns + scroll parallax */
+    var lead = document.querySelector(".lead");
+    if(lead){
+      claim(lead); unhide(lead);
+      var h2a = lead.querySelector("h2 a");
+      if(h2a){
+        try{
+          var words = h2a.textContent.trim().split(/\s+/);
+          h2a.textContent = "";
+          words.forEach(function(w, i){
+            var mask = document.createElement("span"); mask.className = "wline";
+            var inner = document.createElement("span"); inner.className = "wi"; inner.textContent = w;
+            mask.appendChild(inner); h2a.appendChild(mask);
+            if(i < words.length - 1) h2a.appendChild(document.createTextNode(" "));
+          });
+          var wis = lead.querySelectorAll(".wi");
+          gsap.set(wis, {yPercent:115});
+          gsap.to(wis, {yPercent:0, duration:.9, ease:"power3.out", stagger:.045, scrollTrigger:ST(lead, "top 86%")});
+        }catch(e){}
+      }
+      var leadKids = lead.querySelectorAll(".cap, .kicker, .standfirst, .byline");
+      hide(leadKids, 20);
+      rise(leadKids, lead, {stagger:.1, start:"top 86%"});
+
+      var leadPh = lead.querySelector(".ph"), leadImg = lead.querySelector(".ph img");
+      if(leadPh && leadImg){
+        leadImg.style.transition = "none";
+        gsap.set(leadImg, {scale:1.16});
+        gsap.fromTo(leadPh, {clipPath:"inset(0 0 100% 0)"}, {clipPath:"inset(0 0 0% 0)", duration:1.15, ease:"power3.out",
+          scrollTrigger:ST(lead, "top 86%"),
+          onComplete:function(){ gsap.set(leadPh, {clearProps:"clipPath"}); }});
+        gsap.to(leadImg, {scale:1.05, duration:1.15, ease:"power3.out", scrollTrigger:ST(lead, "top 86%"),
+          onComplete:function(){ gsap.to(leadImg, {scale:1.13, duration:17, ease:"sine.inOut", yoyo:true, repeat:-1}); }});
+        gsap.fromTo(leadImg, {objectPosition:"50% 28%"}, {objectPosition:"50% 72%", ease:"none",
+          scrollTrigger:{trigger:lead, start:"top bottom", end:"bottom top", scrub:true}});
+      }
+    }
+
+    /* 3 — top stories rail: heading + stories stagger in */
+    var rail = document.querySelector(".rail");
+    if(rail){
+      claim(rail); unhide(rail);
+      var railKids = rail.querySelectorAll("h3, article");
+      hide(railKids, 22);
+      rise(railKids, rail, {stagger:.12, start:"top 86%"});
+    }
+
+    /* 4 — every section heading: children stagger */
+    gsap.utils.toArray(".sec-head").forEach(function(head){
+      claim(head); unhide(head);
+      var kids = head.querySelectorAll("h3, a");
+      hide(kids, 14);
+      rise(kids, head, {stagger:.09, start:"top 90%"});
+    });
+
+    /* 5 — latest grid: cards rise staggered, then earn their hover lift */
+    var grid = document.querySelector(".grid");
+    var cards = gsap.utils.toArray(".grid .card");
+    if(grid && cards.length){
+      cards.forEach(claim);
+      gsap.set(cards, {opacity:0, y:30});
+      gsap.to(cards, {opacity:1, y:0, duration:.85, ease:"power3.out", stagger:.1,
+        scrollTrigger:ST(grid, "top 86%"),
+        onComplete:function(){ cards.forEach(function(c){ gsap.set(c, {clearProps:"transform"}); c.classList.add("lift-ready"); }); }});
+    }
+
+    /* 6 — story images everywhere: soft clip/scale reveal + parallax drift
+           (parallax rides on object-position, so the CSS hover zoom
+           stays free to use the transform) */
+    function imgLife(img){
+      var frame = img.parentElement;
+      if(!frame) return;
+      img.style.transition = "none";
+      gsap.set(img, {scale:1.16});
+      gsap.to(img, {scale:1, duration:1.1, ease:"power3.out", scrollTrigger:ST(frame, "top 88%"),
+        onComplete:function(){ gsap.set(img, {clearProps:"transform"}); img.style.transition = ""; }});
+      gsap.fromTo(frame, {clipPath:"inset(6% 4% 6% 4%)"}, {clipPath:"inset(0% 0% 0% 0%)", duration:1.1, ease:"power3.out",
+        scrollTrigger:ST(frame, "top 88%"),
+        onComplete:function(){ gsap.set(frame, {clearProps:"clipPath"}); }});
+      gsap.fromTo(img, {objectPosition:"50% 30%"}, {objectPosition:"50% 70%", ease:"none",
+        scrollTrigger:{trigger:frame, start:"top bottom", end:"bottom top", scrub:true}});
+    }
+    document.querySelectorAll(".card .ph img, .rail .thumb img, .interview .ph img").forEach(imgLife);
+
+    /* 7 — long read: background parallax + panel children stagger */
+    var feature = document.querySelector(".feature");
+    if(feature){
+      var panel = feature.querySelector(".panel");
+      claim(panel); unhide(panel);
+      var fbg = feature.querySelector(".bg img");
+      if(fbg){
+        gsap.set(fbg, {scale:1.16, yPercent:-5});
+        gsap.to(fbg, {yPercent:5, ease:"none",
+          scrollTrigger:{trigger:feature, start:"top bottom", end:"bottom top", scrub:true}});
+      }
+      var panelKids = feature.querySelectorAll(".panel > *");
+      hide(panelKids, 22);
+      rise(panelKids, feature, {stagger:.1, start:"top 78%"});
+    }
+
+    /* 8 — world desk: copy stagger + stat numbers pop
+           (the globe stage keeps its own classic .rv rise below) */
+    var wd = document.querySelector(".worlddesk");
+    if(wd){
+      var wdText = wd.querySelector(".wd-grid > div");
+      claim(wdText); unhide(wdText);
+      var wdKids = wd.querySelectorAll(".wd-grid > div:first-child > *");
+      hide(wdKids, 20);
+      rise(wdKids, wd, {stagger:.09, start:"top 82%"});
+      var wdNums = wd.querySelectorAll(".wd-stats .n");
+      if(wdNums.length){
+        gsap.set(wdNums, {scale:.55, opacity:0, transformOrigin:"left bottom"});
+        gsap.to(wdNums, {scale:1, opacity:1, duration:.8, ease:"power2.out", stagger:.12, scrollTrigger:ST(wd, "top 82%")});
+      }
+    }
+
+    /* 9 — most read: heading + rows stagger, big numbers pop */
+    var mr = document.querySelector(".mostread");
+    if(mr){
+      claim(mr); unhide(mr);
+      var mrHead = mr.querySelector("h3");
+      if(mrHead){ hide([mrHead], 14); rise([mrHead], mr, {start:"top 86%"}); }
+      var items = mr.querySelectorAll("li");
+      hide(items, 18);
+      rise(items, mr, {stagger:.1, start:"top 86%"});
+      var mrNums = mr.querySelectorAll(".num");
+      gsap.set(mrNums, {scale:.5, transformOrigin:"center"});
+      gsap.to(mrNums, {scale:1, duration:.7, ease:"power2.out", stagger:.1, scrollTrigger:ST(mr, "top 86%")});
+    }
+
+    /* 10 — newsletter: gentle staggered rise */
+    var nl = document.querySelector(".newsletter");
+    if(nl){
+      var nlKids = nl.querySelectorAll(".kicker, h3, p, form, .fine");
+      hide(nlKids, 24);
+      rise(nlKids, nl, {stagger:.1, start:"top 84%"});
+    }
+
+    /* 11 — footer: columns stagger + credits fade */
+    var foot = document.querySelector("footer");
+    if(foot){
+      var fCols = foot.querySelectorAll(".top > div");
+      hide(fCols, 22);
+      rise(fCols, foot, {stagger:.1, start:"top 92%"});
+      var cred = foot.querySelectorAll(".credits");
+      hide(cred, 14);
+      rise(cred, foot, {start:"top 92%", delay:.25});
+    }
+
+    /* 12 — everything else carrying .rv (marquee, globe stage, interview) */
     gsap.utils.toArray(".rv").forEach(function(el){
-      gsap.to(el,{
-        opacity:1, y:0, duration:.9, ease:"power3.out",
-        scrollTrigger:{trigger:el, start:"top 88%", once:true}
-      });
+      if(handled.indexOf(el) > -1) return;
+      gsap.to(el, {opacity:1, y:0, duration:.9, ease:"power3.out", scrollTrigger:ST(el)});
     });
   }
 })();
