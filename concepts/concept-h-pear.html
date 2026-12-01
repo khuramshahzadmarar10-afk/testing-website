@@ -48,12 +48,12 @@ section{position:relative}
 .kick.dark{color:var(--indigo)}
 .sub{font-size:clamp(.95rem,1.4vw,1.08rem);font-weight:500;max-width:34ch}
 .sub.light{color:rgba(244,237,222,.82)}
-.sub.dark-sub{color:rgba(38,52,138,.78)}
+.sub.dark-sub{color:rgba(38,52,138,.92)}
 .pill{display:inline-block;background:#05070F;color:var(--cream);border-radius:999px;
   font:800 .74rem var(--sans);letter-spacing:.24em;padding:1.05rem 2rem;transition:transform .35s ease,background .35s ease}
 .pill:hover{transform:translateY(-2px);background:#000}
 .pill .arr{color:var(--gold)}
-.rl{display:block;overflow:hidden;position:relative}
+.rl{display:block;overflow:hidden;position:relative;padding:.09em 0 .13em;margin:-.09em 0 -.13em}
 .rl-in{display:block;will-change:transform}
 .rl-ghost{display:block;position:absolute;left:0;top:0;width:100%;opacity:0;will-change:transform;pointer-events:none}
 .grade-img{filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97) blur(var(--vblur))}
@@ -101,6 +101,11 @@ section{position:relative}
 
 /* ---------- 2 · TREE — scrubbed camera, living canopy ---------- */
 .tree{min-height:100vh;overflow:hidden}
+.tree-fg{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:0;will-change:opacity}
+.tree-fg img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;will-change:transform;
+  filter:brightness(.36) saturate(.8) contrast(1.05) blur(5px);
+  -webkit-mask-image:radial-gradient(ellipse 92% 82% at 50% 46%,transparent 50%,#000 88%);
+  mask-image:radial-gradient(ellipse 92% 82% at 50% 46%,transparent 50%,#000 88%)}
 .tree-shimmer{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(115deg,transparent 30%,rgba(255,244,200,.10) 48%,transparent 62%);
   background-size:250% 100%;animation:shimmerMove 11s ease-in-out infinite alternate}
@@ -114,7 +119,7 @@ section{position:relative}
 
 /* ---------- 3 · SPLIT + 4 · WIPE (born inside the split) ---------- */
 .split{min-height:100vh;background:var(--cream);color:var(--indigo);display:flex;align-items:center;justify-content:center;overflow:hidden;
-  --inT:47%;--inR:43%;--inB:39%;--inL:43%;--dbw:5.5%}
+  --inT:50%;--inR:50%;--inB:50%;--inL:50%;--dbw:5.5%}
 .ghost{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;overflow:hidden;will-change:transform,opacity}
 .ghost img{width:100%;height:100%;object-fit:cover;filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97)}
 .split-in{position:relative;z-index:2;width:100%;max-width:1060px;padding:6.5rem clamp(1.2rem,5vw,3rem) 5rem;text-align:center;will-change:transform,opacity}
@@ -148,14 +153,19 @@ section{position:relative}
 /* ---------- 5 · CLOUD — blue field, ruler, halftone world ---------- */
 .cloud-sec{min-height:100vh;background:linear-gradient(180deg,var(--indigo),var(--indigo-deep));overflow:hidden}
 .cloud-zoom{position:absolute;inset:0;will-change:transform}
-.cloud{position:absolute;pointer-events:none;
+.cloud{position:absolute;pointer-events:none;will-change:transform}
+.cloud-in{position:absolute;inset:-16%;pointer-events:none;
   background-image:radial-gradient(circle,rgba(244,237,222,.95) 1.7px,transparent 2px);background-size:15px 15px;
   -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 74%);mask-image:radial-gradient(closest-side,#000 30%,transparent 74%);
-  animation:cloudDrift 26s linear infinite alternate;will-change:transform}
+  animation:cloudWander 17s ease-in-out infinite alternate,cloudDrift 26s linear infinite alternate;will-change:transform,background-position}
 @keyframes cloudDrift{from{background-position:0 0}to{background-position:120px 30px}}
+@keyframes cloudWander{from{transform:translate(-16px,-7px)}to{transform:translate(18px,11px)}}
 .cloud.c1{right:-4vw;top:6vh;width:min(42vw,470px);aspect-ratio:1.45;border-radius:52% 48% 46% 54%/64% 62% 38% 36%}
-.cloud.c2{left:-6vw;top:38vh;width:min(30vw,340px);aspect-ratio:1.5;opacity:.55;animation-duration:34s}
-.cloud.c3{right:16vw;bottom:-4vh;width:min(24vw,270px);aspect-ratio:1.4;opacity:.4;animation-duration:21s}
+.cloud.c1 .cloud-in{animation-duration:17s,26s}
+.cloud.c2{left:-6vw;top:38vh;width:min(30vw,340px);aspect-ratio:1.5;opacity:.55}
+.cloud.c2 .cloud-in{animation-duration:23s,34s;animation-delay:-6s,-11s}
+.cloud.c3{right:16vw;bottom:-4vh;width:min(24vw,270px);aspect-ratio:1.4;opacity:.4}
+.cloud.c3 .cloud-in{animation-duration:13s,21s;animation-delay:-3s,-8s}
 .cloud-grid{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:7rem clamp(1.2rem,6vw,4rem);
   display:grid;grid-template-columns:1.2fr .18fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;min-height:100vh}
 .cloud-sec h2{font-size:clamp(2.6rem,6vw,5rem);color:#FFFDF4;margin:1.2rem 0 1.3rem}
@@ -171,10 +181,14 @@ section{position:relative}
 .cloud-note{align-self:end;padding-bottom:2vh}
 .cloud-note p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.15rem,2vw,1.5rem);
   line-height:1.35;color:rgba(244,237,222,.9);max-width:22ch}
-.ht-stage{position:absolute;left:clamp(1rem,4vw,4.5rem);bottom:3.5vh;width:min(30vw,380px);z-index:1;will-change:transform,opacity}
+.ht-stage{position:absolute;left:clamp(1rem,4vw,4.5rem);bottom:3.5vh;width:min(30vw,380px);z-index:1;will-change:transform,opacity;--fill:88%}
 .ht-stage .ht-base{width:100%;height:auto}
-.ht-gold{position:absolute;inset:0;width:100%;height:auto;clip-path:inset(14% 0 0 0);will-change:clip-path}
-.ht-hand{position:absolute;left:74%;top:10%;width:56px;height:56px;margin-left:-8px;pointer-events:none;
+.ht-gold{position:absolute;inset:0;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) calc(var(--fill) - 1.5%),#000 calc(var(--fill) + 1.5%));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0) calc(var(--fill) - 1.5%),#000 calc(var(--fill) + 1.5%))}
+.ht-glow{position:absolute;left:-4%;right:-4%;height:30px;top:calc(var(--fill) - 15px);pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(255,240,200,.38),transparent);filter:blur(2px)}
+.ht-hand{display:none;position:absolute;left:74%;top:10%;width:56px;height:56px;margin-left:-8px;pointer-events:none;
   filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));transform-origin:20% 85%;animation:handWiggle 1.7s ease-in-out infinite alternate}
 @keyframes handWiggle{from{transform:rotate(-5deg)}to{transform:rotate(6deg) translateY(-3px)}}
 .ht-cap{margin-top:.9rem;font:800 .58rem var(--sans);letter-spacing:.3em;color:rgba(244,237,222,.75);text-transform:uppercase}
@@ -229,7 +243,7 @@ section{position:relative}
   100%{transform:translate3d(-7vw,98vh,0) rotate(340deg);opacity:0}}
 .closing-layer{background:linear-gradient(180deg,var(--indigo-deep),var(--indigo) 60%);text-align:center;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 1.2rem 0;min-height:100vh}
-.finale.live .closing-layer{overflow:hidden;will-change:clip-path}
+.finale.live .closing-layer{overflow:hidden;will-change:clip-path;z-index:5}
 .close-h{font-size:clamp(3rem,9vw,7.6rem);color:#FFFDF4}
 .close-h em{font-style:italic;font-weight:500;color:var(--gold)}
 .closing-layer .sub{margin:1.8rem auto 0;text-align:center}
@@ -311,6 +325,7 @@ section{position:relative}
 <!-- 2 · TREE — the orchard, and the pick -->
 <section class="tree" id="tree">
   <div class="full-img"><img class="grade-img" src="https://images.pexels.com/photos/29430323/pexels-photo-29430323.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Orchard rows and vineyards on rolling hills at dusk, a hilltop village above"></div>
+  <div class="tree-fg" aria-hidden="true"><img src="https://images.pexels.com/photos/29430323/pexels-photo-29430323.jpeg?auto=compress&cs=tinysrgb&w=1600" alt=""></div>
   <div class="shade"></div>
   <div class="tree-shimmer" aria-hidden="true"></div>
   <figure class="pick-card">
@@ -354,9 +369,9 @@ section{position:relative}
 <!-- 5 · CLOUD — one sky, one ruler, and a pear that completes itself -->
 <section class="cloud-sec" id="cloud">
   <div class="cloud-zoom">
-    <div class="cloud c1" data-rate="0.6" aria-hidden="true"></div>
-    <div class="cloud c2" data-rate="1" aria-hidden="true"></div>
-    <div class="cloud c3" data-rate="0.85" aria-hidden="true"></div>
+    <div class="cloud c1" data-rate="0.6" aria-hidden="true"><div class="cloud-in"></div></div>
+    <div class="cloud c2" data-rate="1" aria-hidden="true"><div class="cloud-in"></div></div>
+    <div class="cloud c3" data-rate="0.85" aria-hidden="true"><div class="cloud-in"></div></div>
     <div class="cloud-grid">
       <div class="cloud-copy">
         <p class="kick light">III — The House</p>
@@ -380,6 +395,7 @@ section{position:relative}
     <div class="ht-stage" aria-hidden="true">
       <img class="ht-base" alt="">
       <img class="ht-gold" alt="">
+      <div class="ht-glow" aria-hidden="true"></div>
       <svg class="ht-hand" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M14 50 L34 30 L44 40 L24 60 Z" fill="#F4EDDE" stroke="#0D1330" stroke-width="2.5"/>
         <path d="M36 28 L52 12" stroke="#0D1330" stroke-width="6" stroke-linecap="round"/>
@@ -503,28 +519,31 @@ section{position:relative}
   /* ================= halftone pear — drawn in dots, completed in gold (canvas) ================= */
   function pearSilhouette(ctx, W, H){
     var cx = W / 2;
+    /* true pear profile: gentle concave neck, then a wide round base
+       (the broad body spans the lower ~62% of the height) */
     ctx.beginPath();
-    ctx.moveTo(cx + 10, H * 0.05);
-    ctx.bezierCurveTo(cx + 32, H * 0.16, cx + 27, H * 0.24, cx + 50, H * 0.325);
-    ctx.bezierCurveTo(cx + 112, H * 0.44, cx + 122, H * 0.575, cx + 112, H * 0.71);
-    ctx.bezierCurveTo(cx + 98, H * 0.865, cx + 50, H * 0.945, cx, H * 0.945);
-    ctx.bezierCurveTo(cx - 50, H * 0.945, cx - 98, H * 0.865, cx - 112, H * 0.71);
-    ctx.bezierCurveTo(cx - 122, H * 0.575, cx - 112, H * 0.44, cx - 50, H * 0.325);
-    ctx.bezierCurveTo(cx - 27, H * 0.24, cx - 24, H * 0.155, cx - 12, H * 0.06);
+    ctx.moveTo(cx + 14, H * 0.085);
+    ctx.bezierCurveTo(cx + 30, H * 0.16, cx + 26, H * 0.24, cx + 44, H * 0.33);
+    ctx.bezierCurveTo(cx + 96, H * 0.42, cx + 128, H * 0.55, cx + 126, H * 0.70);
+    ctx.bezierCurveTo(cx + 124, H * 0.86, cx + 78, H * 0.97, cx, H * 0.97);
+    ctx.bezierCurveTo(cx - 78, H * 0.97, cx - 124, H * 0.86, cx - 126, H * 0.70);
+    ctx.bezierCurveTo(cx - 128, H * 0.55, cx - 96, H * 0.42, cx - 44, H * 0.33);
+    ctx.bezierCurveTo(cx - 26, H * 0.24, cx - 28, H * 0.15, cx - 13, H * 0.085);
+    ctx.quadraticCurveTo(cx, H * 0.058, cx + 14, H * 0.085);
     ctx.closePath();
-    ctx.moveTo(cx - 1, H * 0.07);
-    ctx.quadraticCurveTo(cx + 8, H * 0.028, cx + 26, H * 0.004);
-    ctx.lineTo(cx + 33, H * 0.02);
-    ctx.quadraticCurveTo(cx + 16, H * 0.045, cx + 9, H * 0.075);
+    ctx.moveTo(cx - 2, H * 0.09);
+    ctx.quadraticCurveTo(cx + 6, H * 0.03, cx + 24, H * 0.005);
+    ctx.lineTo(cx + 31, H * 0.022);
+    ctx.quadraticCurveTo(cx + 14, H * 0.05, cx + 8, H * 0.095);
     ctx.closePath();
   }
   function stemOnly(ctx, W, H){
     var cx = W / 2;
     ctx.beginPath();
-    ctx.moveTo(cx - 1, H * 0.07);
-    ctx.quadraticCurveTo(cx + 8, H * 0.028, cx + 26, H * 0.004);
-    ctx.lineTo(cx + 33, H * 0.02);
-    ctx.quadraticCurveTo(cx + 16, H * 0.045, cx + 9, H * 0.075);
+    ctx.moveTo(cx - 2, H * 0.09);
+    ctx.quadraticCurveTo(cx + 6, H * 0.03, cx + 24, H * 0.005);
+    ctx.lineTo(cx + 31, H * 0.022);
+    ctx.quadraticCurveTo(cx + 14, H * 0.05, cx + 8, H * 0.095);
     ctx.closePath();
   }
   function makeHalftone(){
@@ -769,7 +788,7 @@ section{position:relative}
   }
   var heroTl = gsap.timeline({
     scrollTrigger: {
-      trigger: ".hero", start: "top top", end: "+=300%", scrub: 1, pin: true, anticipatePin: 1,
+      trigger: ".hero", start: "top top", end: "+=260%", scrub: 0.6, pin: true, anticipatePin: 1,
       onEnter: function(){ heroFig.style.filter = "url(#ditherDisp)"; },
       onEnterBack: function(){ heroFig.style.filter = "url(#ditherDisp)"; },
       onLeave: function(){ heroFig.style.filter = ""; },
@@ -777,51 +796,60 @@ section{position:relative}
     }
   });
   heroTl
-    .to({}, { duration: 0.5 })                                            /* composed hold — the film is not afraid of stillness */
-    .to(".hero-hint", { opacity: 0, duration: 0.4 }, 0.3);
-  smear(heroTl, ".hero-kick", 0.35);
-  smear(heroTl, ".hero-h", 0.45);
-  smear(heroTl, ".hero-sub", 0.55);
-  smear(heroTl, ".hero-cta", 0.65);
+    .to({}, { duration: 0.35 })                                           /* brief composed hold, then everything moves */
+    .to(".hero-hint", { opacity: 0, duration: 0.4 }, 0.2);
+  smear(heroTl, ".hero-kick", 0.25);
+  smear(heroTl, ".hero-h", 0.35);
+  smear(heroTl, ".hero-sub", 0.45);
+  smear(heroTl, ".hero-cta", 0.55);
   heroTl
     /* particle-noise on the image layer only, while the transition loads */
-    .to(dispMap, { attr: { scale: 15 }, duration: 1.6, ease: "power1.in" }, 0.9)
-    .to(dispMap, { attr: { scale: 0 }, duration: 1.4, ease: "power1.out" }, 4.6)
+    .to(dispMap, { attr: { scale: 15 }, duration: 1.4, ease: "power1.in" }, 0.8)
+    .to(dispMap, { attr: { scale: 0 }, duration: 1.2, ease: "power1.out" }, 3.9)
     /* the drag: cloth ease-IN, figure pulled with the leading edge */
-    .to(".curtain-panel", { scaleX: 1, ease: clothIn, duration: 3.4 }, 1.7)
-    .to(".hero-fig", { x: "-56vw", ease: clothIn, duration: 3.4 }, 1.7)
-    .to(".hero-fig", { opacity: 0, duration: 0.8, ease: "power1.in" }, 4.5)
-    .to(".hero-ledge", { opacity: 0, duration: 0.6 }, 3.8)
-    /* zoom THROUGH the fold into the next scene's macro */
-    .to(".hero-zoom", { scale: 5.4, transformOrigin: "68% 42%", ease: "expo.inOut", duration: 3.6 }, 5.6)
-    .to(".hero-zoom", { opacity: 0, duration: 1.0, ease: "power1.in" }, 8.4)
-    .fromTo(".fold-band", { x: "-40vw", opacity: 0 }, { x: "55vw", opacity: 0.85, duration: 1.1, ease: "power2.in" }, 6.0)
-    .to(".fold-band", { x: "130vw", opacity: 0, duration: 1.0, ease: "power2.out" }, 7.1)
+    .to(".curtain-panel", { scaleX: 1, ease: clothIn, duration: 3.0 }, 1.5)
+    .to(".hero-fig", { x: "-56vw", ease: clothIn, duration: 3.0 }, 1.5)
+    .to(".hero-fig", { opacity: 0, duration: 0.7, ease: "power1.in" }, 3.9)
+    .to(".hero-ledge", { opacity: 0, duration: 0.5 }, 3.3)
+    /* zoom THROUGH the fold — begins while the curtain is still finishing its
+       last travel, so there is no fully-shut dead hold */
+    .to(".hero-zoom", { scale: 5.4, transformOrigin: "68% 42%", ease: "expo.inOut", duration: 3.0 }, 4.3)
+    .to(".hero-zoom", { opacity: 0, duration: 0.9, ease: "power1.in" }, 6.6)
+    .fromTo(".fold-band", { x: "-40vw", opacity: 0 }, { x: "55vw", opacity: 0.85, duration: 1.0, ease: "power2.in" }, 4.8)
+    .to(".fold-band", { x: "130vw", opacity: 0, duration: 0.9, ease: "power2.out" }, 5.7)
     .fromTo(".tree-clone", { opacity: 0, scale: 3.4, transformOrigin: "66% 38%" },
-      { opacity: 1, duration: 0.9, ease: "power1.out" }, 6.6)
-    .to(".tree-clone", { scale: 1.06, ease: "expo.inOut", duration: 2.6 }, 6.6)
-    .to(".clone-tint", { opacity: 0, duration: 1.8, ease: "power1.inOut" }, 7.4)
-    .to({}, { duration: 0.6 });
+      { opacity: 1, duration: 0.8, ease: "power1.out" }, 5.4)
+    .to(".tree-clone", { scale: 1.06, ease: "expo.inOut", duration: 2.2 }, 5.4)
+    .to(".clone-tint", { opacity: 0, duration: 1.2, ease: "power1.inOut" }, 5.9)
+    .to({}, { duration: 0.3 });
 
   /* ================= 2 · TREE — camera settles; the pick rises on a faster track ================= */
   var treeTl = gsap.timeline({
-    scrollTrigger: { trigger: ".tree", start: "top top", end: "+=140%", scrub: 1, pin: true, anticipatePin: 1 }
+    scrollTrigger: { trigger: ".tree", start: "top top", end: "+=120%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   treeTl
-    .fromTo(".tree .full-img img", { scale: 1.16, yPercent: -3 },
-      { scale: 1.03, yPercent: 3, ease: "none", duration: 6 }, 0)
+    /* the camera NEVER rests: main photo settles across the whole pin, and the
+       dark foreground foliage races past faster — a move through space */
+    .fromTo(".tree .full-img img", { scale: 1.22, yPercent: -5 },
+      { scale: 1.02, yPercent: 5, ease: "none", duration: 6.4 }, 0)
+    .fromTo(".tree-fg img", { scale: 1.9, yPercent: 2 },
+      { scale: 2.7, yPercent: -3, ease: "none", duration: 6.4 }, 0)
+    .fromTo(".tree-fg", { opacity: 0.95 }, { opacity: 0.45, ease: "none", duration: 6.4 }, 0)
+    /* copy and card arrive DURING the drift, not after it */
     .fromTo(".pick-card", { y: "42vh", opacity: 0, rotate: 2 },
-      { y: 0, opacity: 1, rotate: -2, ease: "power1.out", duration: 2.6 }, 0.8)
-    .fromTo(".tree-copy .rl-in", { yPercent: 115 },
-      { yPercent: 0, stagger: 0.12, ease: "power3.out", duration: 1.4 }, 1.6)
+      { y: 0, opacity: 1, rotate: -2, ease: "power1.out", duration: 2.4 }, 0.5)
+    .fromTo(".tree-copy .rl-in", { yPercent: 110 },
+      { yPercent: 0, stagger: 0.12, ease: "expo.out", duration: 1.3 }, 1.2)
     .fromTo(".tree-copy .kick, .tree-copy .sub", { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, stagger: 0.15, duration: 1.2 }, 2.2)
-    .to({}, { duration: 0.4 });
+      { opacity: 1, y: 0, stagger: 0.15, duration: 1.1 }, 1.9)
+    /* late parallax drift — the composed frame keeps breathing to the last frame */
+    .to(".pick-card", { y: -16, ease: "none", duration: 2.8 }, 3.6)
+    .to(".tree-copy", { yPercent: -4, ease: "none", duration: 2.8 }, 3.6);
 
   /* ================= 3+4 · SPLIT → WIPE — ghost in, parting, the panel is born ================= */
   var splitSec = document.querySelector(".split");
   var wipePanel = document.querySelector(".wipe-panel");
-  var wipeProxy = { t: 47, r: 43, b: 39, l: 43 };
+  var wipeProxy = { t: 50, r: 50, b: 50, l: 50 };
   function applyWipe(){
     var p = wipeProxy;
     wipePanel.style.clipPath = "inset(" + p.t + "% " + p.r + "% " + p.b + "% " + p.l + "%)";
@@ -833,84 +861,100 @@ section{position:relative}
   gsap.set(wipePanel, { visibility: "visible" });
   applyWipe();
   var splitTl = gsap.timeline({
-    scrollTrigger: { trigger: ".split", start: "top top", end: "+=260%", scrub: 1, pin: true, anticipatePin: 1 }
+    scrollTrigger: { trigger: ".split", start: "top top", end: "+=230%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   splitTl
-    /* cross-dissolve WITH GHOSTING — scale mismatch makes the double contour */
-    .fromTo(".ghost", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.99, duration: 1.3, ease: "power1.inOut" }, 0)
-    .fromTo(".split-in", { opacity: 0.3, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.3, ease: "power1.inOut" }, 0)
-    .to({}, { duration: 0.7 })
+    /* cross-dissolve WITH GHOSTING — scale mismatch makes the double contour.
+       The photo sits CLEAN through this: no panel anywhere on it yet. */
+    .fromTo(".ghost", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.99, duration: 1.1, ease: "power1.inOut" }, 0)
+    .fromTo(".split-in", { opacity: 0.3, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power1.inOut" }, 0)
+    /* the golden seam wakes as the parting begins */
+    .fromTo(".under-core", { scale: 1.35, opacity: 0.3 }, { scale: 1.18, opacity: 0.8, duration: 1.6, ease: "power1.inOut" }, 0.9)
     /* the parting — right half travels, left stays anchored, soft stop, sparkles */
-    .to(".half-r", { xPercent: 27, ease: "power2.out", duration: 1.3 }, 2.0)
-    .to(".half-l", { xPercent: -6, ease: "power2.out", duration: 1.3 }, 2.0)
-    .fromTo(".under-core", { scale: 1.3, opacity: 0.6 }, { scale: 1.12, opacity: 1, duration: 1.3 }, 2.0)
+    .to(".half-r", { xPercent: 27, ease: "power2.out", duration: 1.5 }, 1.0)
+    .to(".half-l", { xPercent: -6, ease: "power2.out", duration: 1.5 }, 1.0)
     .fromTo(".spark", { scale: 0, rotate: 0, opacity: 0 },
-      { scale: 1, rotate: 45, opacity: 1, duration: 0.35, ease: "power2.out", stagger: 0.1 }, 2.9)
-    .to(".spark", { scale: 0, opacity: 0, duration: 0.3 }, 3.4)
-    .to({}, { duration: 0.5 })
-    /* the wipe is BORN inside the split: germination, then an expo bloom */
-    .to(wipeProxy, { t: 44.5, r: 38, b: 34.5, l: 38, duration: 0.7, ease: "power1.in", onUpdate: applyWipe }, 4.2)
-    .to(wipeProxy, { t: 0, r: 0, b: 0, l: 0, duration: 1.9, ease: "expo.out", onUpdate: applyWipe }, 4.9)
-    .to(".dband", { opacity: 1, duration: 0.3 }, 4.3)
-    .to(".dband", { opacity: 0, duration: 0.5 }, 6.4)
-    /* the halves are SHOVED off — horizontal streak blur, accelerating */
+      { scale: 1, rotate: 45, opacity: 1, duration: 0.35, ease: "power2.out", stagger: 0.1 }, 2.2)
+    .to(".spark", { scale: 0, opacity: 0, duration: 0.3 }, 2.75)
+    /* NO PLATEAU: the halves keep creeping apart, and the core keeps
+       brightening, for the whole germination window */
+    .to(".half-r", { xPercent: 36, ease: "none", duration: 3.0 }, 2.5)
+    .to(".half-l", { xPercent: -10, ease: "none", duration: 3.0 }, 2.5)
+    .to(".under-core", { scale: 1.08, opacity: 1, duration: 3.0, ease: "none" }, 2.5)
+    /* ONLY NOW — gap open — the wipe is BORN inside the split: it seeds from a
+       zero-area point at the gap's centre, dithered from its first pixel */
+    .to(wipeProxy, { t: 44.5, r: 38, b: 34.5, l: 38, duration: 0.8, ease: "power1.in", onUpdate: applyWipe }, 2.9)
+    .to(".dband", { opacity: 1, duration: 0.3 }, 3.0)
+    /* the bloom — and the halves are SHOVED off-screen with streak blur */
+    .to(wipeProxy, { t: 0, r: 0, b: 0, l: 0, duration: 1.8, ease: "expo.out", onUpdate: applyWipe }, 3.7)
     .fromTo(".half-l", { filter: "blur(0px)" },
-      { xPercent: -165, filter: "blur(8px)", scaleX: 1.07, ease: "power2.in", duration: 1.7 }, 4.5)
+      { xPercent: -175, filter: "blur(8px)", scaleX: 1.07, ease: "power2.in", duration: 1.6 }, 3.8)
     .fromTo(".half-r", { filter: "blur(0px)" },
-      { xPercent: 165, filter: "blur(8px)", scaleX: 1.07, ease: "power2.in", duration: 1.7 }, 4.5)
-    .to(".split-head", { y: -34, opacity: 0, duration: 0.8, ease: "power2.in" }, 4.4)
-    .fromTo(".wipe-panel p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 6.3)
-    .to({}, { duration: 1.2 });
+      { xPercent: 175, filter: "blur(8px)", scaleX: 1.07, ease: "power2.in", duration: 1.6 }, 3.8)
+    .to(".split-head", { y: -34, opacity: 0, duration: 0.8, ease: "power2.in" }, 3.6)
+    .fromTo(".wipe-panel p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.4)
+    .to(".dband", { opacity: 0, duration: 0.5 }, 5.6)
+    /* short tail only — the cloud section starts entering right behind this */
+    .to({}, { duration: 0.5 });
 
   /* ================= 5 · CLOUD — ruler, counter, clouds at three rates, the gilding ================= */
   var tCount = document.querySelector(".t-count");
+  var htStage = document.querySelector(".ht-stage");
   var fillProxy = { x: 88 };
   function applyFill(){
-    htGold.style.clipPath = "inset(" + fillProxy.x + "% 0 0 0)";
-    htHand.style.top = "calc(" + fillProxy.x + "% - 30px)";
+    /* feathered mask boundary (a ~3%-of-height soft band), not a hard clip edge;
+       the .ht-glow streak rides the same boundary via the --fill variable */
+    if (htStage) htStage.style.setProperty("--fill", fillProxy.x + "%");
   }
   applyFill();
   var cloudTl = gsap.timeline({
-    scrollTrigger: { trigger: ".cloud-sec", start: "top top", end: "+=280%", scrub: 1, pin: true, anticipatePin: 1 }
+    scrollTrigger: { trigger: ".cloud-sec", start: "top top", end: "+=260%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   cloudTl
-    .fromTo(".cloud.c1", { yPercent: -8 }, { yPercent: 10, ease: "none", duration: 11 }, 0)
-    .fromTo(".cloud.c2", { yPercent: -4 }, { yPercent: 14, ease: "none", duration: 11 }, 0)
-    .fromTo(".cloud.c3", { yPercent: -10 }, { yPercent: 6, ease: "none", duration: 11 }, 0)
-    .fromTo(".cloud-copy .rl-in", { yPercent: 115 },
-      { yPercent: 0, stagger: 0.1, ease: "power3.out", duration: 1.3 }, 0.3)
-    .fromTo(".cloud-copy .sub", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1 }, 1.2)
+    /* clouds: scrubbed drift + slow growth here; the autoplay wander lives
+       on .cloud-in (CSS), so they move even when the scroll pauses */
+    .fromTo(".cloud.c1", { yPercent: -8, scale: 0.92 }, { yPercent: 10, scale: 1.08, ease: "none", duration: 10.5 }, 0)
+    .fromTo(".cloud.c2", { yPercent: -4, scale: 0.95 }, { yPercent: 14, scale: 1.12, ease: "none", duration: 10.5 }, 0)
+    .fromTo(".cloud.c3", { yPercent: -10, scale: 0.9 }, { yPercent: 6, scale: 1.05, ease: "none", duration: 10.5 }, 0)
+    /* heading enters at once — no long empty indigo first */
+    .fromTo(".cloud-copy .rl-in", { yPercent: 110 },
+      { yPercent: 0, stagger: 0.1, ease: "expo.out", duration: 1.2 }, 0.1)
+    .fromTo(".cloud-copy .sub", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1 }, 0.9)
     .fromTo(".t-line", { scaleY: 0 }, { scaleY: 1, ease: "none", duration: 5.2,
       onUpdate: function(){
         if (tCount) tCount.textContent = "PROGRESS — " + ("00" + Math.round(this.progress() * 100)).slice(-3);
-      } }, 0.8)
+      } }, 0.6)
     .fromTo(".t-node", { opacity: 0, scale: 0.6 },
-      { opacity: 1, scale: 1, stagger: 0.9, duration: 0.6, ease: "power2.out" }, 1.2)
-    .fromTo(".cloud-note p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1 }, 3.4)
+      { opacity: 1, scale: 1, stagger: 0.9, duration: 0.6, ease: "power2.out" }, 1.0)
+    .fromTo(".cloud-note p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1 }, 3.2)
     /* the halftone pear rises; a gold fill sweeps UP it, the hand riding the boundary */
     .fromTo(".ht-stage", { yPercent: 58, opacity: 0 },
       { yPercent: 0, opacity: 1, ease: "power2.out", duration: 1.6 }, 5.4)
     .to(fillProxy, { x: 6, duration: 2.4, ease: "power1.inOut", onUpdate: applyFill }, 6.6)
-    .fromTo(".ht-cap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 8.8)
+    .fromTo(".ht-cap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 8.4)
     /* pass-through toward the parchment room (simplified zoom + cream resolve) */
-    .to(".cloud-zoom", { scale: 1.14, transformOrigin: "30% 78%", ease: "expo.in", duration: 1.0 }, 9.6)
-    .to(".cream-flash", { opacity: 1, duration: 0.9, ease: "power1.in" }, 9.8)
-    .to({}, { duration: 0.3 });
+    .to(".cloud-zoom", { scale: 1.14, transformOrigin: "30% 78%", ease: "expo.in", duration: 1.0 }, 9.2)
+    .to(".cream-flash", { opacity: 1, duration: 0.9, ease: "power1.in" }, 9.4)
+    .to({}, { duration: 0.2 });
 
   /* ================= 6 · PEAR — the orbit: ~90° of scroll, highlight sweeps for free ================= */
   var pearTl = gsap.timeline({
-    scrollTrigger: { trigger: ".pear-sec", start: "top top", end: "+=180%", scrub: 1, pin: true, anticipatePin: 1 }
+    scrollTrigger: { trigger: ".pear-sec", start: "top top", end: "+=160%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   pearTl
+    /* the pear is already ENTERING as the section arrives — rising into the
+       blueprint grid, never an empty cream wait */
+    .fromTo(".pear-sec .stage", { y: 70, opacity: 0 },
+      { y: 0, opacity: 1, ease: "power2.out", duration: 1.6 }, 0)
     .fromTo(spin, { rot: -0.55 }, { rot: 1.05, ease: "expo.inOut", duration: 6.4 }, 0)
     .fromTo(cam, { z: 6.2, y: 1.7, ly: 0.35 }, { z: 8.8, y: 2.9, ly: 0.05, ease: "expo.inOut", duration: 6.4 }, 0)
     .fromTo(".pear-sec .stage", { scale: 1.05 }, { scale: 1, ease: "expo.inOut", duration: 6.4 }, 0)
     /* headline enters DURING the camera move, at ~70% of it — masked line-slide */
-    .fromTo(".pear-copy .rl-in", { yPercent: 115 },
-      { yPercent: 0, stagger: 0.1, ease: "power3.out", duration: 1.3 }, 4.6)
+    .fromTo(".pear-copy .rl-in", { yPercent: 110 },
+      { yPercent: 0, stagger: 0.1, ease: "expo.out", duration: 1.2 }, 4.6)
     .fromTo(".pear-copy .kick, .pear-copy .price, .pear-copy .sub", { opacity: 0, y: 24 },
       { opacity: 1, y: 0, stagger: 0.12, duration: 1 }, 5.4)
-    .to({}, { duration: 1.2 });
+    .to({}, { duration: 0.8 });
 
   /* ================= 7+8 · FINALE — pruning holds; the closing RISES on a dithered edge ================= */
   var riseProxy = { t: 100 };
@@ -919,33 +963,36 @@ section{position:relative}
     riseBand.style.top = "calc(" + riseProxy.t + "% - 2.75vh)";
   }
   var finaleTl = gsap.timeline({
-    scrollTrigger: { trigger: ".finale", start: "top top", end: "+=180%", scrub: 1, pin: true, anticipatePin: 1 }
+    scrollTrigger: { trigger: ".finale", start: "top top", end: "+=140%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   finaleTl
     .fromTo(".pruning-img img", { scale: 1.18, yPercent: -4 },
-      { scale: 1.05, yPercent: 4, ease: "none", duration: 10.5 }, 0)
-    .fromTo(".pruning-copy .rl-in", { yPercent: 115 },
-      { yPercent: 0, stagger: 0.1, ease: "power3.out", duration: 1.3 }, 0.3)
+      { scale: 1.05, yPercent: 4, ease: "none", duration: 8.2 }, 0)
+    /* section V copy lands with its photo — inside the first scroll step */
+    .fromTo(".pruning-copy .rl-in", { yPercent: 110 },
+      { yPercent: 0, stagger: 0.1, ease: "expo.out", duration: 1.0 }, 0.1)
     .fromTo(".pruning-copy .kick, .pruning-copy .sub", { opacity: 0, y: 22 },
-      { opacity: 1, y: 0, stagger: 0.12, duration: 1 }, 1.1)
-    .to({}, { duration: 1.2 })
-    /* the rise — dithered top edge, ghosting through it */
-    .to(riseProxy, { t: 0, duration: 3.6, ease: "expo.inOut", onUpdate: applyRise }, 3.2)
-    .fromTo(riseBand, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.3)
-    .to(riseBand, { opacity: 0, duration: 0.6 }, 6.3)
+      { opacity: 1, y: 0, stagger: 0.12, duration: 0.9 }, 0.7)
+    /* the rise — dithered top edge, ghosting through it; completes well
+       before the pin ends so the closing FULLY covers the pruning stage */
+    .to(riseProxy, { t: 0, duration: 3.0, ease: "expo.inOut", onUpdate: applyRise }, 2.4)
+    .fromTo(riseBand, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.5)
+    .to(riseBand, { opacity: 0, duration: 0.5 }, 5.0)
     /* headline roll WITH ECHO — a fading duplicate trails half a line behind */
-    .fromTo(".closing-layer .rl-ghost", { yPercent: 130, opacity: 0 },
-      { yPercent: 0, opacity: 0.35, duration: 1.4, ease: "power3.out", stagger: 0.12 }, 4.9)
-    .to(".closing-layer .rl-ghost", { opacity: 0, duration: 0.9, ease: "power1.out" }, 6.3)
-    .fromTo(".closing-layer .rl-in", { yPercent: 120 },
-      { yPercent: 0, duration: 1.5, ease: "power3.out", stagger: 0.12 }, 5.05)
+    .fromTo(".closing-layer .rl-ghost", { yPercent: 110, opacity: 0 },
+      { yPercent: 0, opacity: 0.35, duration: 1.3, ease: "expo.out", stagger: 0.12 }, 4.0)
+    .to(".closing-layer .rl-ghost", { opacity: 0, duration: 0.8, ease: "power1.out" }, 5.4)
+    .fromTo(".closing-layer .rl-in", { yPercent: 110 },
+      { yPercent: 0, duration: 1.4, ease: "expo.out", stagger: 0.12 }, 4.15)
     .fromTo(".closing-layer .kick, .closing-layer .sub, .closing-layer .pill", { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, stagger: 0.15, duration: 1 }, 6.6)
+      { opacity: 1, y: 0, stagger: 0.12, duration: 0.9 }, 5.7)
     /* the last line resolves word by word — blur → sharp, left to right */
     .fromTo(".final-line .w", { opacity: 0, filter: "blur(6px)", x: -10 },
-      { opacity: 1, filter: "blur(0px)", x: 0, stagger: 0.07, duration: 0.9, ease: "power2.out" }, 7.6)
-    .fromTo(".closing-layer footer", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 8.8)
-    .to({}, { duration: 0.8 });
+      { opacity: 1, filter: "blur(0px)", x: 0, stagger: 0.07, duration: 0.9, ease: "power2.out" }, 6.6)
+    .fromTo(".closing-layer footer", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 7.5)
+    /* safety: the rise is forced fully home before the pin releases */
+    .to(riseProxy, { t: 0, duration: 0.01, onUpdate: applyRise }, 8.0)
+    .to({}, { duration: 0.2 });
 
   if (htBase) htBase.addEventListener("load", function(){ ScrollTrigger.refresh(); });
   window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
