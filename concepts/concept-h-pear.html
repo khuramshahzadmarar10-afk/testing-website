@@ -60,7 +60,6 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 .pill .arr{color:var(--gold)}
 .rl{display:block;overflow:hidden;position:relative;padding:.09em 0 .13em;margin:-.09em 0 -.13em}
 .rl-in{display:block;will-change:transform}
-.rl-ghost{display:block;position:absolute;left:0;top:0;width:100%;opacity:0;will-change:transform;pointer-events:none}
 .grade-img{filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97) blur(var(--vblur))}
 .full-img{position:absolute;inset:0;overflow:hidden}
 /* the orchard's camera plate is oversized, so the scrubbed pull-back
@@ -109,7 +108,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
   background:linear-gradient(115deg,transparent 30%,rgba(255,244,200,.10) 48%,transparent 62%);
   background-size:250% 100%;animation:shimmerMove 11s ease-in-out infinite alternate}
 @keyframes shimmerMove{from{background-position:0% 0}to{background-position:100% 0}}
-.tree-copy{position:absolute;z-index:3;left:clamp(1.2rem,7vw,7rem);bottom:12vh;max-width:640px}
+.tree-copy{position:absolute;z-index:3;left:clamp(1.2rem,7vw,7rem);top:12vh;max-width:640px}
 .tree-copy h2{font-size:clamp(2.7rem,6.8vw,5.6rem);color:#FFFDF4;margin:1.1rem 0 1.2rem}
 .pick-card{position:absolute;z-index:3;right:clamp(1rem,5vw,5.5rem);bottom:9vh;width:min(26vw,300px);
   background:var(--cream);padding:10px 10px 0;transform:rotate(-2deg);box-shadow:0 34px 60px -22px rgba(0,0,0,.55);will-change:transform}
@@ -118,9 +117,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 
 /* ---------- 3 · SPLIT + 4 · WIPE (born inside the split) ---------- */
 .split{min-height:100vh;background:var(--cream);color:var(--indigo);display:flex;align-items:center;justify-content:center;overflow:hidden;
-  --inT:50%;--inR:50%;--inB:50%;--inL:50%;--dbw:5.5%}
-.ghost{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;overflow:hidden;will-change:transform,opacity}
-.ghost img{width:100%;height:100%;object-fit:cover;filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97)}
+  --inT:0%;--inR:49%;--inB:0%;--inL:49%;--dbw:5.5%}
 .split-in{position:relative;z-index:2;width:100%;max-width:1060px;padding:6.5rem clamp(1.2rem,5vw,3rem) 5rem;text-align:center;will-change:transform,opacity}
 .split h2{font-size:clamp(2.7rem,6.5vw,5.2rem);margin:1rem 0 .9rem}
 .pear-card{position:relative;width:min(880px,92vw);aspect-ratio:16/9.4;margin:3rem auto 0}
@@ -164,8 +161,8 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 .cloud.c2 .cloud-in{animation-duration:11s;animation-delay:-5s}
 .cloud.c3{right:16vw;bottom:-4vh;width:min(24vw,270px);aspect-ratio:1.4;opacity:.4}
 .cloud.c3 .cloud-in{animation-duration:6.5s;animation-delay:-2.5s}
-.cloud-grid{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:7rem clamp(1.2rem,6vw,4rem);
-  display:grid;grid-template-columns:1.2fr .18fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;min-height:100vh}
+.cloud-grid{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:4rem clamp(1.2rem,6vw,4rem) 7rem;
+  display:grid;grid-template-columns:1.2fr .18fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:start;min-height:100vh}
 .cloud-sec h2{font-size:clamp(2.6rem,6vw,5rem);color:#FFFDF4;margin:1.2rem 0 1.3rem}
 .timeline{position:relative;height:56vh;min-height:340px;justify-self:center;width:20px}
 .t-line{position:absolute;left:9px;top:0;bottom:0;width:1px;background:rgba(244,237,222,.4);transform-origin:top}
@@ -219,8 +216,8 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 .fin-layer{position:relative}
 .finale.live .fin-layer{position:absolute;inset:0}
 .pruning-grid{display:grid;grid-template-columns:.9fr 1.1fr;min-height:100vh;height:100%;overflow:hidden;background:var(--indigo-deep)}
-.pruning-copy{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;
-  padding:6rem clamp(1.2rem,6vw,5rem)}
+.pruning-copy{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-start;
+  padding:14vh clamp(1.2rem,6vw,5rem) 6rem}
 .pruning-copy h2{font-size:clamp(2.7rem,6.4vw,5.4rem);color:#FFFDF4;margin:1.1rem 0 1.2rem}
 .pruning-img{position:relative;overflow:hidden;min-height:60vh}
 .pruning-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);will-change:transform;
@@ -263,8 +260,8 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
   .hero-fig{height:64vh;opacity:.55;right:-14vw}
   .hero-inner{padding-top:12vh}
   .pick-card{width:52vw;bottom:auto;top:9vh;right:4vw}
-  .tree-copy{bottom:7vh}
-  .cloud-grid{grid-template-columns:1fr;min-height:0;padding-top:6rem}
+  .tree-copy{top:9vh}
+  .cloud-grid{grid-template-columns:1fr;min-height:0;padding-top:4rem}
   .timeline{height:300px;min-height:0;justify-self:start}
   .cloud{opacity:.6}
   .ht-stage{width:56vw;opacity:.92}
@@ -339,7 +336,6 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 
 <!-- 3 · SPLIT + 4 · WIPE — the panel is born inside the parting fruit -->
 <section class="split" id="split">
-  <div class="ghost" aria-hidden="true"><img src="https://images.pexels.com/photos/29430323/pexels-photo-29430323.jpeg?auto=compress&cs=tinysrgb&w=1600" alt=""></div>
   <div class="split-in">
     <div class="split-head">
       <p class="kick dark">II — The Fruit</p>
@@ -441,8 +437,8 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
   <div class="fin-layer closing-layer">
     <p class="kick light">VI — The Harvest</p>
     <h2 class="h-serif close-h" style="margin-top:1.1rem">
-      <span class="rl"><span class="rl-ghost" aria-hidden="true">We say no</span><span class="rl-in">We say no</span></span>
-      <span class="rl"><span class="rl-ghost" aria-hidden="true">to <em>almost-ripe.</em></span><span class="rl-in">to <em>almost-ripe.</em></span></span>
+      <span class="rl"><span class="rl-in">We say no</span></span>
+      <span class="rl"><span class="rl-in">to <em>almost-ripe.</em></span></span>
     </h2>
     <p class="sub light">Our clients sell real things — harvests, rooms, tools, tickets — and compete where it counts. If it is not ready, it does not ship.</p>
     <p class="final-line" id="finalLine">Nothing leaves the orchard before its time.</p>
@@ -824,6 +820,11 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
        OWN photo performs the entire orchard move inside treeTl, opening
        on a foliage macro and pulling back */
     .to(".fold-band", { x: "-30vw", width: "160vw", opacity: 1, duration: 1.2, ease: "expo.inOut" }, 3.9)
+    /* the widened fold band is CREAM and covers the whole screen from 3.9
+       on — the header turns indigo as it widens, and the plain header is
+       restored when the hero is scrubbed back to its start */
+    .set("header.chrome", { className: "chrome" }, 0)
+    .set("header.chrome", { className: "chrome on-cream" }, 3.9)
     .to(".hero-zoom", { opacity: 0, duration: 0.6, ease: "power1.in" }, 4.8)
     .to({}, { duration: 0.2 });
 
@@ -866,10 +867,10 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     .fromTo(".tree-copy .kick, .tree-copy .sub", { opacity: 0, y: 24 },
       { opacity: 1, y: 0, stagger: 0.15, duration: 0.7, immediateRender: false }, 0.2);
 
-  /* ================= 3+4 · SPLIT → WIPE — ghost in, parting, the panel is born ================= */
+  /* ================= 3+4 · SPLIT → WIPE — parting, the panel is born ================= */
   var splitSec = document.querySelector(".split");
   var wipePanel = document.querySelector(".wipe-panel");
-  var wipeProxy = { t: 50, r: 50, b: 50, l: 50 };
+  var wipeProxy = { t: 0, r: 49, b: 0, l: 49 };
   function applyWipe(){
     var p = wipeProxy;
     wipePanel.style.clipPath = "inset(" + p.t + "% " + p.r + "% " + p.b + "% " + p.l + "%)";
@@ -884,11 +885,9 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     scrollTrigger: { trigger: ".split", start: "top top", end: "+=230%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   splitTl
-    /* a BLINK of ghosting on entry — a 0.3-unit cross-dissolve peaking at
-       .35 opacity, gone before it can read as a lingering overlay.
-       The photo sits CLEAN through this: no panel anywhere on it yet. */
-    .fromTo(".ghost", { opacity: 0.35, scale: 1 }, { opacity: 0, scale: 0.99, duration: 0.3, ease: "power1.inOut" }, 0)
-    .fromTo(".split-in", { opacity: 0.3, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power1.inOut" }, 0)
+    /* the section arrives composed — photo clean, no overlay on entry, no
+       panel anywhere on it yet; the first motion inside the pin is the
+       seam waking at 0.9 */
     /* the golden seam wakes as the parting begins */
     .fromTo(".under-core", { scale: 1.35, opacity: 0.3 }, { scale: 1.18, opacity: 0.8, duration: 1.6, ease: "power1.inOut" }, 0.9)
     /* the parting — right half travels, left stays anchored, soft stop, sparkles */
@@ -902,9 +901,11 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     .to(".half-r", { xPercent: 36, ease: "none", duration: 3.0 }, 2.5)
     .to(".half-l", { xPercent: -10, ease: "none", duration: 3.0 }, 2.5)
     .to(".under-core", { scale: 1.08, opacity: 1, duration: 3.0, ease: "none" }, 2.5)
-    /* ONLY NOW — gap open — the wipe is BORN inside the split: it seeds from a
-       zero-area point at the gap's centre, dithered from its first pixel */
-    .to(wipeProxy, { t: 44.5, r: 38, b: 34.5, l: 38, duration: 0.8, ease: "power1.in", onUpdate: applyWipe }, 2.9)
+    /* ONLY NOW — gap open — the wipe is BORN inside the split: it germinates
+       as a narrow vertical SLIT exactly where the parted gap is (top/bottom
+       insets already 0, left/right at 49%), dithered from its first pixel —
+       the panel reads as the split itself widening, not a rectangle blooming */
+    .to(wipeProxy, { t: 0, r: 38, b: 0, l: 38, duration: 0.8, ease: "power1.in", onUpdate: applyWipe }, 2.9)
     .to(".dband", { opacity: 1, duration: 0.3 }, 3.0)
     /* the bloom — power2.inOut, so the expansion stays VISIBLE across its
        whole duration (expo.out spent its area in the first instants and
@@ -927,6 +928,15 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     .to(".dband", { opacity: 0, duration: 0.5 }, 5.7)
     /* no dead tail — the cloud section starts entering right behind this */
     .to({}, { duration: 0.15 });
+
+  /* the split section's background is CREAM — the fixed header turns indigo
+     while it is in view (cloudTl's own sets take over again at the flash,
+     and its position-0 set restores the plain header inside the cloud pin,
+     so the two mechanisms hand off rather than fight) */
+  ScrollTrigger.create({
+    trigger: ".split", start: "top 60%", end: "bottom 40%",
+    toggleClass: { targets: "header.chrome", className: "on-cream" }
+  });
 
   /* ================= 5 · CLOUD — ruler, counter, clouds at three rates, the gilding ================= */
   var tCount = document.querySelector(".t-count");
@@ -973,7 +983,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     .to(".cloud-zoom", { scale: 1.14, transformOrigin: "30% 78%", ease: "expo.in", duration: 1.0 }, 9.2)
     /* the flash IS blueprint paper (cream + the pear section's own 36px
        grid, see .cream-flash CSS). It is SHORT now (0.45) so the
-       ghost-through phase is a brief resolve, and it still completes
+       bleed-through phase is a brief resolve, and it still completes
        EXACTLY at the pin's end (10.05 + 0.45 = 10.5, the timeline's full
        length) — there is no tail time after it. The header turns indigo
        the moment the flash starts, not when the pear section's own
@@ -1010,7 +1020,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
   /* the fixed header turns indigo while the cream section is in view —
      backup to cloudTl's own set at the flash; fires as the section arrives */
   ScrollTrigger.create({
-    trigger: ".pear-sec", start: "top 95%", end: "bottom 40%",
+    trigger: ".pear-sec", start: "top 95%", end: "bottom top",
     toggleClass: { targets: "header.chrome", className: "on-cream" }
   });
   /* the pin: the stage grows/settles from its small, low first-frame state
@@ -1039,15 +1049,12 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
       { scale: 1.05, yPercent: 4, ease: "none", duration: 8.2 }, 0)
     /* (the pruning copy is NOT in this pinned timeline — it enters on
        approach, below, so it is never hidden during the approach) */
-    /* the rise — dithered top edge, ghosting through it; completes well
+    /* the rise — dithered top edge; completes well
        before the pin ends so the closing FULLY covers the pruning stage */
     .to(riseProxy, { t: 0, duration: 3.0, ease: "expo.inOut", onUpdate: applyRise }, 2.4)
     .fromTo(riseBand, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.5)
     .to(riseBand, { opacity: 0, duration: 0.5 }, 5.0)
-    /* headline roll WITH ECHO — a fading duplicate trails half a line behind */
-    .fromTo(".closing-layer .rl-ghost", { yPercent: 110, opacity: 0 },
-      { yPercent: 0, opacity: 0.35, duration: 1.3, ease: "expo.out", stagger: 0.12 }, 4.0)
-    .to(".closing-layer .rl-ghost", { opacity: 0, duration: 0.8, ease: "power1.out" }, 5.4)
+    /* headline roll — clean masked rise, no echo */
     .fromTo(".closing-layer .rl-in", { yPercent: 110 },
       { yPercent: 0, duration: 1.4, ease: "expo.out", stagger: 0.12 }, 4.15)
     .fromTo(".closing-layer .kick, .closing-layer .sub, .closing-layer .pill", { opacity: 0, y: 24 },
