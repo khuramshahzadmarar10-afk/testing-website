@@ -136,7 +136,9 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 .spark{position:absolute;z-index:3;width:22px;height:22px;transform:scale(0);pointer-events:none;will-change:transform,opacity}
 .spark.s1{left:49%;top:36%}
 .spark.s2{left:55.5%;top:57%;width:14px;height:14px}
-.wipe-panel{position:absolute;left:0;right:0;top:34%;bottom:9%;z-index:7;visibility:hidden;
+.wipe-clip{position:absolute;left:0;right:0;top:34%;bottom:9%;z-index:7;overflow:hidden;
+  --inT:0%;--inR:49%;--inB:0%;--inL:49%}
+.wipe-panel{position:absolute;inset:0;z-index:7;visibility:hidden;
   background:linear-gradient(160deg,var(--indigo),var(--indigo-deep));
   display:flex;align-items:center;justify-content:center;will-change:clip-path}
 .wipe-panel p{position:relative;z-index:2;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,4.4vw,3.2rem);
@@ -351,11 +353,13 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
       <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#FFF3C4"/></svg>
     </div>
   </div>
-  <div class="wipe-panel" data-theme="dark"><p>Nothing sprayed on.<br>Nothing faked ripe.</p></div>
-  <div class="dband dband-l" aria-hidden="true"></div>
-  <div class="dband dband-r" aria-hidden="true"></div>
-  <div class="dband dband-t" aria-hidden="true"></div>
-  <div class="dband dband-b" aria-hidden="true"></div>
+  <div class="wipe-clip" data-theme="dark">
+    <div class="wipe-panel" data-theme="dark"><p>Nothing sprayed on.<br>Nothing faked ripe.</p></div>
+    <div class="dband dband-l" aria-hidden="true"></div>
+    <div class="dband dband-r" aria-hidden="true"></div>
+    <div class="dband dband-t" aria-hidden="true"></div>
+    <div class="dband dband-b" aria-hidden="true"></div>
+  </div>
 </section>
 
 <!-- 5 · CLOUD — one sky, one ruler, and a pear that completes itself -->
@@ -915,20 +919,25 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 
   /* ================= 3+4 · SPLIT → WIPE — parting, the panel is born ================= */
   var splitSec = document.querySelector(".split");
+  var wipeClip = document.querySelector(".wipe-clip");
   var wipePanel = document.querySelector(".wipe-panel");
   var pearCard = document.getElementById("pearCard");
-  /* the wipe lives in TWO nested boxes. boxProxy is the panel's home box
-     within the section, and it matches the PHOTO's frame: .pear-card sits
-     inside .split-in below its 6.5rem top padding and the whole
+  /* the wipe lives inside a CLIP WRAPPER (.wipe-clip) that holds the
+     panel AND its four dither bands. boxProxy is the WRAPPER's box
+     within the section, and it matches the PHOTO's frame: .pear-card
+     sits inside .split-in below its 6.5rem top padding and the whole
      .split-head block (kick + heading + subcopy) plus the card's own
      3rem top margin, and above .split-in's 5rem bottom padding. The
-     defaults here are that CSS geometry; measureWipeBox() then reads the
-     exact frame from the live layout. Because the panel's box IS the
-     photo's frame, the germinating slit and the bloom play across the
-     photo ONLY — the heading, label and subcopy sit outside the frame
-     and can never be crossed or eaten. wipeProxy holds the clip insets
-     WITHIN the panel box; splitTl's phase 2 animates boxProxy itself to
-     0/0, expanding the panel vertically to the full section. */
+     defaults here are that CSS geometry; measureWipeBox() then reads
+     the exact frame from the live layout. Inside the wrapper the panel
+     is inset:0 and wipeProxy holds its clip insets; the bands position
+     against the panel's painted edges in that same panel space,
+     straddling them as designed — and the wrapper's overflow:hidden
+     clips any fringe that would cross the photo frame (QC #8: in
+     section space the top band's outer half escaped ~55px above the
+     frame and struck the subcopy, and a band hung below the frame).
+     splitTl's phase 2 animates boxProxy itself to 0/0, growing the
+     WRAPPER vertically to the full section, bands and all. */
   var boxProxy = { t: 34, b: 9 };
   function measureWipeBox(){
     if (!pearCard || !splitSec) return;
@@ -942,19 +951,19 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
   var wipeProxy = { t: 0, r: 49, b: 0, l: 49 };
   function applyWipe(){
     var p = wipeProxy, bx = boxProxy;
-    wipePanel.style.top = bx.t + "%";
-    wipePanel.style.bottom = bx.b + "%";
+    /* boxProxy moves the WRAPPER (the photo frame); the panel fills it */
+    wipeClip.style.top = bx.t + "%";
+    wipeClip.style.bottom = bx.b + "%";
     wipePanel.style.clipPath = "inset(" + p.t + "% " + p.r + "% " + p.b + "% " + p.l + "%)";
-    /* the dither bands are positioned in SECTION space, so the vertical
-       insets are converted through the panel box — the bands ride the
-       panel's true painted edges in BOTH phases (in-box bloom and
-       vertical expansion). Left/right need no conversion: the panel
-       always spans the section's full width */
-    var hFrac = (100 - bx.t - bx.b) / 100;
-    splitSec.style.setProperty("--inT", (bx.t + p.t * hFrac) + "%");
-    splitSec.style.setProperty("--inR", p.r + "%");
-    splitSec.style.setProperty("--inB", (bx.b + p.b * hFrac) + "%");
-    splitSec.style.setProperty("--inL", p.l + "%");
+    /* the dither bands live inside the wrapper alongside the panel, so
+       they take the panel-space insets directly — no section-space
+       conversion. They straddle the panel's painted edges exactly as
+       designed, and the wrapper clips whatever fringe crosses the
+       frame, in BOTH phases (in-frame bloom and vertical growth) */
+    wipeClip.style.setProperty("--inT", p.t + "%");
+    wipeClip.style.setProperty("--inR", p.r + "%");
+    wipeClip.style.setProperty("--inB", p.b + "%");
+    wipeClip.style.setProperty("--inL", p.l + "%");
   }
   measureWipeBox();
   /* fonts settle after first paint and can shift the head block's height —
@@ -993,20 +1002,24 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
        left a flat-blue pause behind it) — and the halves are SHOVED
        off-screen with streak blur */
     .to(wipeProxy, { t: 0, r: 0, b: 0, l: 0, duration: 1.8, ease: "power2.inOut", onUpdate: applyWipe }, 3.7)
-    /* PHASE 2 — the bloom has filled the photo's frame; now the panel
-       itself takes the rest of the screen, its home box expanding
+    /* PHASE 2 — the bloom has filled the photo's frame; now the CLIP
+       WRAPPER itself takes the rest of the screen, its box expanding
        vertically to the full section (0.7 units). applyWipe moves the
-       panel's top/bottom and converts the dither bands through the
-       growing box, so the bands track the panel's edges in this phase
-       exactly as they did inside the photo frame */
+       wrapper's top/bottom; the panel (inset:0) and the bands (panel
+       space) ride inside it, so the bands track the panel's edges in
+       this phase exactly as they did inside the photo frame */
     .to(boxProxy, { t: 0, b: 0, duration: 0.7, ease: "power2.inOut", onUpdate: applyWipe }, 5.5)
     .fromTo(".half-l", { filter: "blur(0px)" },
       { xPercent: -175, filter: "blur(8px)", scaleX: 1.07, ease: "power2.in", duration: 1.6 }, 3.8)
     .fromTo(".half-r", { filter: "blur(0px)" },
       { xPercent: 175, filter: "blur(8px)", scaleX: 1.07, ease: "power2.in", duration: 1.6 }, 3.8)
-    /* the heading LEAVES as the bloom starts — faded and drifted away before
-       the panel's streaky top edge can reach and slice across it */
-    .to(".split-head", { y: -34, opacity: 0, duration: 0.6, ease: "power2.in" }, 3.35)
+    /* the WHOLE head block LEAVES at the germination moment — kick,
+       heading and subcopy are all children of .split-head, so this one
+       tween fades and drifts the entire block out, fully gone (by 3.4)
+       before the bloom expands the panel at 3.7. Belt-and-braces with
+       the clip wrapper: even if a stray band pixel could reach the
+       subcopy zone, there is nothing left there to strike */
+    .to(".split-head", { y: -34, opacity: 0, duration: 0.5, ease: "power2.in" }, 2.9)
     /* the outro starts rising DURING phase 2 (5.5 + 0.15), while the
        panel is still expanding vertically and taking the screen — full
        cream from its first frame (CSS color) and stacked above the
