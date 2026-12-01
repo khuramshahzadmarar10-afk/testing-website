@@ -741,9 +741,10 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
      class triggers, .set calls inside pinned timelines) and flipped the
      logo to white too early twice: pin-spacers move trigger points away
      from the background they describe. So triggers no longer decide this
-     at all. Every few frames the sampler asks the compositor what is
-     really painted at the header's sample point (centre-x, just below
-     the header) and walks up from that element to the nearest data-theme
+     at all. On every frame the sampler asks the compositor what is
+     really painted at the wordmark's own centre — the logo sits
+     top-left, and at section boundaries the strip under it is not the
+     strip at screen centre — and walks up from that element to the nearest data-theme
      ancestor — sections and screen-covering layers declare their own
      theme, so the fold band, the blooming wipe panel and the closing
      layer are all read as their true painted selves, pins or no pins.
@@ -751,6 +752,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
      pointer-events:none and therefore invisible to hit-testing; their
      painted state is sampled directly (rect coverage + opacity). */
   var headerEl = document.querySelector("header.chrome");
+  var brandEl = headerEl ? headerEl.querySelector(".brand") : null;
   var foldBandEl = document.querySelector(".fold-band");
   var flashEl = document.querySelector(".cream-flash");
   function layerCovers(el, x, y, minOp){
@@ -760,15 +762,18 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
   }
   function sampleHeaderTheme(){
-    if (!headerEl) return;
-    var x = window.innerWidth / 2;
-    var y = headerEl.offsetHeight + 6;
+    if (!headerEl || !brandEl) return;
+    var br = brandEl.getBoundingClientRect();
+    var x = br.left + br.width / 2;
+    var y = br.top + br.height / 2;
     var theme = null;
     if (layerCovers(foldBandEl, x, y, 0.5)) theme = "light";
     else if (layerCovers(flashEl, x, y, 0.4)) theme = "light";
     else {
+      /* the header itself must not intercept the hit test at its own centre */
+      headerEl.style.pointerEvents = "none";
       var el = document.elementFromPoint(x, y);
-      if (el && headerEl.contains(el)) el = document.elementFromPoint(x, y + 34);
+      headerEl.style.pointerEvents = "";
       while (el && el !== document.body && el !== document.documentElement){
         if (el.hasAttribute && el.hasAttribute("data-theme")){ theme = el.getAttribute("data-theme"); break; }
         el = el.parentElement;
@@ -778,12 +783,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     else if (theme === "dark") headerEl.classList.remove("on-cream");
     /* nothing resolved — leave the current state untouched */
   }
-  var themeTick = 0;
-  gsap.ticker.add(function(){
-    themeTick++;
-    if (themeTick % 6) return;
-    sampleHeaderTheme();
-  });
+  gsap.ticker.add(sampleHeaderTheme);
 
   /* ================= dither tiles — the noise-dissolve material (canvas speckle) ================= */
   function ditherTile(w, h, axis, flip, rgb){
