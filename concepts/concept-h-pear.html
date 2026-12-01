@@ -40,6 +40,11 @@ section{position:relative}
   border-radius:62% 38% 55% 45%/52% 52% 48% 48%;transform:rotate(14deg)}
 .menu-pill{pointer-events:auto;background:#05070F;color:var(--cream);border:0;border-radius:999px;cursor:pointer;
   font:800 .68rem var(--sans);letter-spacing:.3em;padding:.72rem 1.25rem .72rem 1.5rem}
+/* header turns indigo while the cream pear section is in view — the
+   nash. logo must never sit cream-on-cream */
+header.on-cream .brand{color:var(--indigo)}
+header.on-cream .drop{background:var(--indigo)}
+header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 
 /* ---------- shared ---------- */
 .h-serif{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.02}
@@ -106,15 +111,6 @@ section{position:relative}
 
 /* ---------- 2 · TREE — scrubbed camera, living canopy ---------- */
 .tree{min-height:100vh;overflow:hidden}
-.tree-sil{position:absolute;inset:-22%;z-index:1;pointer-events:none;opacity:.8;will-change:transform;
-  filter:blur(26px);
-  background:
-    radial-gradient(38% 30% at 6% 0%,rgba(4,20,12,.95) 30%,transparent 70%),
-    radial-gradient(30% 42% at 0% 34%,rgba(4,20,12,.9) 25%,transparent 70%),
-    radial-gradient(36% 30% at 96% 4%,rgba(4,20,12,.95) 30%,transparent 70%),
-    radial-gradient(30% 44% at 102% 40%,rgba(4,20,12,.85) 25%,transparent 70%),
-    radial-gradient(44% 26% at 12% 104%,rgba(4,20,12,.95) 30%,transparent 70%),
-    radial-gradient(44% 26% at 88% 106%,rgba(4,20,12,.95) 30%,transparent 70%)}
 .tree-shimmer{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(115deg,transparent 30%,rgba(255,244,200,.10) 48%,transparent 62%);
   background-size:250% 100%;animation:shimmerMove 11s ease-in-out infinite alternate}
@@ -200,14 +196,16 @@ section{position:relative}
   filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));transform-origin:20% 85%;animation:handWiggle 1.7s ease-in-out infinite alternate}
 @keyframes handWiggle{from{transform:rotate(-5deg)}to{transform:rotate(6deg) translateY(-3px)}}
 .ht-cap{margin-top:.9rem;font:800 .58rem var(--sans);letter-spacing:.3em;color:rgba(244,237,222,.75);text-transform:uppercase}
-.cream-flash{position:absolute;inset:0;background:var(--cream);opacity:0;pointer-events:none;z-index:5}
+.cream-flash{position:absolute;inset:0;background-color:var(--cream);opacity:0;pointer-events:none;z-index:5;
+  background-image:linear-gradient(rgba(122,90,40,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(122,90,40,.13) 1px,transparent 1px);
+  background-size:36px 36px}
 
 /* ---------- 6 · GOLDEN PEAR — real env light, scroll orbit ---------- */
 .pear-sec{min-height:100vh;background-color:var(--cream);color:var(--indigo);overflow:hidden;
   background-image:linear-gradient(rgba(122,90,40,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(122,90,40,.13) 1px,transparent 1px);
-  background-size:36px 36px;display:flex;align-items:center}
-.pear-layout{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;
-  padding:6.5rem clamp(1.2rem,6vw,4rem);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+  background-size:36px 36px;display:flex;align-items:flex-start}
+.pear-layout{position:relative;z-index:2;width:100%;max-width:1240px;margin:4rem auto 0;
+  padding:3rem clamp(1.2rem,6vw,4rem) 6.5rem;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
 .stage{position:relative;display:flex;justify-content:center;will-change:transform}
 .bp-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);border:1.5px dashed rgba(122,90,40,.42);border-radius:50%;pointer-events:none}
 .bp-circle.c1{width:min(30vw,380px);aspect-ratio:1;animation:bpSpin 46s linear infinite}
@@ -276,7 +274,7 @@ section{position:relative}
   .timeline{height:300px;min-height:0;justify-self:start}
   .cloud{opacity:.6}
   .ht-stage{width:56vw;opacity:.92}
-  .pear-layout{grid-template-columns:1fr;padding-top:5rem}
+  .pear-layout{grid-template-columns:1fr;padding-top:3rem}
   #pearCanvas{height:52vh}
   .pruning-grid{grid-template-columns:1fr}
   .pruning-img{min-height:52vh;order:-1}
@@ -333,7 +331,6 @@ section{position:relative}
 <!-- 2 · TREE — the orchard, and the pick -->
 <section class="tree" id="tree">
   <div class="full-img"><img class="grade-img" src="https://images.pexels.com/photos/29430323/pexels-photo-29430323.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Orchard rows and vineyards on rolling hills at dusk, a hilltop village above"></div>
-  <div class="tree-sil" aria-hidden="true"></div>
   <div class="shade"></div>
   <div class="tree-shimmer" aria-hidden="true"></div>
   <figure class="pick-card">
@@ -687,6 +684,7 @@ section{position:relative}
       resize(); window.addEventListener("resize", resize);
 
       var inView = true;
+      var idle = 0;
       if ("IntersectionObserver" in window){
         new IntersectionObserver(function(en){ inView = en[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
       }
@@ -694,7 +692,8 @@ section{position:relative}
         if (inView){
           camera.position.set(0, cam.y, cam.z);
           camera.lookAt(0, cam.ly, 0);
-          pear.rotation.y = spin.rot + (reduce ? 0 : Math.sin(t * 0.0006) * 0.05);
+          idle += 0.0008; /* gentle continuous idle spin (~0.05 rad/s at 60fps), added on top of the scroll-scrubbed orbit */
+          pear.rotation.y = spin.rot + idle + (reduce ? 0 : Math.sin(t * 0.0006) * 0.05);
           pear.rotation.z = reduce ? 0 : Math.sin(t * 0.00045) * 0.018;
           pear.position.y = -0.28 + (reduce ? 0 : Math.sin(t * 0.0008) * 0.035);
           renderer.render(scene, camera);
@@ -832,13 +831,15 @@ section{position:relative}
     .to(".fold-band", { x: "130vw", opacity: 0, duration: 0.8, ease: "power2.out" }, 3.75)
     .fromTo(".tree-clone", { opacity: 0, scale: 3.4, transformOrigin: "66% 38%" },
       { opacity: 1, duration: 0.7, ease: "power1.out" }, 3.45)
-    .to(".tree-clone", { scale: 1.06, ease: "expo.inOut", duration: 1.9 }, 3.45)
+    .to(".tree-clone", { scale: 1.22, yPercent: -6, xPercent: -1.5, ease: "expo.inOut", duration: 1.9 }, 3.45)
     .to(".clone-tint", { opacity: 0, duration: 1.1, ease: "power1.inOut" }, 3.95)
-    /* the handoff: the clone's bottom edge is feathered by a CSS mask, and
-       the clone itself crossfades out over the pin's last stretch — the
-       orchard dissolves instead of ending on a hard photo-to-photo edge
-       where the tree section's own plate begins */
-    .to(".tree-clone", { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 5.45)
+    /* MATCHED-FRAME HANDOFF: the clone ENDS at exactly scale 1.22 /
+       yPercent -6 / xPercent -1.5 — the values the tree section's own
+       photo STARTS from in treeTl (same transform origin) — so when the
+       tree pin takes over, the frames are pixel-aligned and there is no
+       hard edge to see. The clone does NOT fade here; it fades across
+       the first 0.6 units of the TREE pin, while the aligned frames
+       overlap (see treeTl). Its feathered bottom mask stays as backup. */
     .to({}, { duration: 0.2 });
 
   /* ================= 2 · TREE — camera settles; the pick rises on a faster track ================= */
@@ -846,21 +847,23 @@ section{position:relative}
     scrollTrigger: { trigger: ".tree", start: "top top", end: "+=120%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   treeTl
-    /* the camera NEVER rests — three full-pin layers move for the entire 7
-       units, so no scroll stretch can land on a frozen frame: the photo
-       settles and pans, the dark branch silhouettes at the frame edges rush
-       outward past the camera (a SEPARATE gradient layer, not a photo copy),
-       and the shade breathes */
-    .fromTo(".tree .full-img img", { scale: 1.28, yPercent: -8, xPercent: -2 },
+    /* MATCHED-FRAME HANDOFF + a camera that NEVER rests: the photo starts
+       at exactly the hero clone's end framing (scale 1.22 / yPercent -6 /
+       xPercent -1.5, same transform origin "66% 38%"), so the takeover is
+       a matched cut; the clone fades away across the first 0.6 units of
+       this pin while the two pixel-aligned frames overlap. Underneath,
+       the photo settles and pans and the shade breathes for the entire 7
+       units, so no scroll stretch can land on a frozen frame */
+    .to(".tree-clone", { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 0)
+    .fromTo(".tree .full-img img", { scale: 1.22, yPercent: -6, xPercent: -1.5, transformOrigin: "66% 38%" },
       { scale: 1.0, yPercent: 8, xPercent: 2, ease: "none", duration: 7 }, 0)
-    .fromTo(".tree-sil", { scale: 1.1, xPercent: -3, yPercent: 2 },
-      { scale: 2.3, xPercent: 3, yPercent: -2, ease: "none", duration: 7 }, 0)
     .fromTo(".tree .shade", { opacity: 0.8 }, { opacity: 1, ease: "none", duration: 7 }, 0)
-    /* copy and card arrive DURING the drift, not after it */
+    /* the heading starts entering WITH the photo's first settle — inside
+       the first 15% of the pin; copy and card arrive DURING the drift */
+    .fromTo(".tree-copy .rl-in", { yPercent: 110 },
+      { yPercent: 0, stagger: 0.12, ease: "expo.out", duration: 1.3 }, 0.3)
     .fromTo(".pick-card", { y: "42vh", opacity: 0, rotate: 2 },
       { y: 0, opacity: 1, rotate: -2, ease: "power1.out", duration: 2.6 }, 0.6)
-    .fromTo(".tree-copy .rl-in", { yPercent: 110 },
-      { yPercent: 0, stagger: 0.12, ease: "expo.out", duration: 1.3 }, 1.5)
     .fromTo(".tree-copy .kick, .tree-copy .sub", { opacity: 0, y: 24 },
       { opacity: 1, y: 0, stagger: 0.15, duration: 1.1 }, 2.3)
     /* late parallax drift — card and copy keep travelling on their own tracks
@@ -916,9 +919,9 @@ section{position:relative}
     /* the heading LEAVES as the bloom starts — faded and drifted away before
        the panel's streaky top edge can reach and slice across it */
     .to(".split-head", { y: -34, opacity: 0, duration: 0.6, ease: "power2.in" }, 3.35)
-    /* the outro starts rising at 80% of the bloom (3.7 + 0.80×1.8 ≈ 5.14) —
-       it is already arriving while the panel finishes, never after a hold */
-    .fromTo(".wipe-panel p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 5.14)
+    /* the outro starts rising at 65% of the bloom (3.7 + 0.65×1.8 ≈ 4.87) —
+       it is visibly rising while the panel is still expanding, never after a hold */
+    .fromTo(".wipe-panel p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.87)
     .to(".dband", { opacity: 0, duration: 0.5 }, 5.7)
     /* no dead tail — the cloud section starts entering right behind this */
     .to({}, { duration: 0.15 });
@@ -963,8 +966,11 @@ section{position:relative}
     .fromTo(".ht-cap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 8.4)
     /* pass-through toward the parchment room (simplified zoom + cream resolve) */
     .to(".cloud-zoom", { scale: 1.14, transformOrigin: "30% 78%", ease: "expo.in", duration: 1.0 }, 9.2)
-    .to(".cream-flash", { opacity: 1, duration: 0.9, ease: "power1.in" }, 9.4)
-    .to({}, { duration: 0.2 });
+    /* the flash IS blueprint paper (cream + the pear section's own 36px
+       grid, see .cream-flash CSS), and it completes EXACTLY at the pin's
+       end (9.6 + 0.9 = 10.5, the timeline's full length) — there is no
+       tail time after it */
+    .to(".cream-flash", { opacity: 1, duration: 0.9, ease: "power1.in" }, 9.6);
 
   /* clouds AUTOPLAY — WHICH ELEMENT PAINTS THE DOTS: .cloud-in. Its
      background-image IS the halftone dot grid (radial-gradient dots, 15px),
@@ -992,6 +998,11 @@ section{position:relative}
      hid this copy behind a separate entrance ScrollTrigger; it fired
      roughly two viewports late and left a cream void. That mechanism is
      deleted here, not retimed.) */
+  /* the fixed header turns indigo while the cream section is in view */
+  ScrollTrigger.create({
+    trigger: ".pear-sec", start: "top 60%", end: "bottom 40%",
+    toggleClass: { targets: "header.chrome", className: "on-cream" }
+  });
   /* the pin: the stage grows/settles from its small, low first-frame state
      while ~90° of scroll-scrubbed rotation runs with the camera dolly,
      compressed to +=120% */
