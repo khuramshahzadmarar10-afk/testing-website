@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NASH. — Grown Slow. Impossible to Ignore.</title>
+<meta name="description" content="Nash. A small studio with orchard manners: brands planted, tended by hand, and picked only when ripe. A design study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#26348A; --indigo-deep:#1A2566; --indigo-ink:#0D1330;
+  --cream:#F4EDDE; --cream2:#EFE5CE; --gold:#C9A227; --sepia:#7A5A28;
+  --serif:'Fraunces',Georgia,serif; --sans:'Archivo',Helvetica,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--indigo);color:var(--cream);font-family:var(--sans);overflow-x:hidden;line-height:1.55}
+::selection{background:var(--gold);color:var(--indigo-ink)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+section{position:relative}
+
+/* ---------- chrome (almost none) ---------- */
+.chrome{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:1.15rem clamp(1.1rem,3.5vw,2.6rem);pointer-events:none}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.01em;color:var(--cream);
+  mix-blend-mode:difference;pointer-events:auto;display:flex;align-items:center;gap:.45rem}
+.brand .drop{width:.52em;height:.72em;flex:none;background:var(--gold);
+  border-radius:62% 38% 55% 45%/52% 52% 48% 48%;transform:rotate(14deg)}
+.menu-pill{pointer-events:auto;background:#05070F;color:var(--cream);border:0;border-radius:999px;cursor:pointer;
+  font:800 .68rem var(--sans);letter-spacing:.3em;padding:.72rem 1.25rem .72rem 1.5rem}
+
+/* ---------- shared ---------- */
+.h-serif{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.02}
+.kick{font:800 .66rem var(--sans);letter-spacing:.36em;text-transform:uppercase;opacity:.85}
+.kick.light{color:var(--cream)}
+.kick.dark{color:var(--indigo)}
+.sub{font-size:clamp(.95rem,1.4vw,1.08rem);font-weight:500;max-width:34ch}
+.sub.light{color:rgba(244,237,222,.82)}
+.sub.dark-sub{color:rgba(38,52,138,.78)}
+.pill{display:inline-block;background:#05070F;color:var(--cream);border-radius:999px;
+  font:800 .74rem var(--sans);letter-spacing:.24em;padding:1.05rem 2rem;transition:transform .35s ease,background .35s ease}
+.pill:hover{transform:translateY(-2px);background:#000}
+.pill .arr{color:var(--gold)}
+.rl{display:block;overflow:hidden}
+.rl-in{display:block;will-change:transform}
+.grade-img{filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97)}
+.full-img{position:absolute;inset:0;overflow:hidden}
+.full-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,19,48,.30),rgba(13,19,48,0) 38%,rgba(13,19,48,.16) 62%,rgba(13,19,48,.64));pointer-events:none}
+
+/* ---------- 1 · HERO ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1100px 620px at 70% 28%,#31439E 0%,var(--indigo) 55%,var(--indigo-deep) 100%)}
+.hero-fig{position:absolute;right:clamp(-1rem,3vw,3.5rem);bottom:0;height:90vh;z-index:1;pointer-events:none}
+.hero-fig img{height:100%;width:auto;object-fit:cover;filter:sepia(.3) saturate(.82) contrast(1.05) brightness(.94);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.hero-fig::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;
+  background:linear-gradient(0deg,var(--indigo-deep),transparent)}
+.hero-ledge{position:absolute;right:0;bottom:0;width:min(44vw,560px);height:9vh;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(244,237,222,.16),rgba(13,19,48,0));border-top:1px solid rgba(244,237,222,.28)}
+.hero-inner{position:relative;z-index:2;padding:0 clamp(1.2rem,7vw,7rem);max-width:1200px}
+.hero-h{font-size:clamp(3.1rem,9.5vw,8.2rem);color:#FFFDF4;margin:1.4rem 0 1.6rem}
+.hero-h em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero-sub{color:rgba(244,237,222,.85);margin-bottom:2.4rem}
+.curtain{position:absolute;top:0;bottom:0;width:54%;z-index:6;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 26px,rgba(255,255,255,.06) 26px 42px,rgba(0,0,0,.13) 42px 76px),
+             linear-gradient(180deg,#2A2B31,#17181D 72%)}
+.curtain-l{left:0;transform:translateX(-104%)}
+.curtain-r{right:0;transform:translateX(104%)}
+.curtain-l::after,.curtain-r::after{content:"";position:absolute;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.55}
+.curtain-l::after{right:0}.curtain-r::after{left:0}
+.hero-hint{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:2;
+  font:800 .6rem var(--sans);letter-spacing:.4em;color:rgba(244,237,222,.55);white-space:nowrap}
+
+/* ---------- 2 · TREE ---------- */
+.tree{min-height:108vh;overflow:hidden}
+.tree-copy{position:absolute;z-index:3;left:clamp(1.2rem,7vw,7rem);bottom:12vh;max-width:640px}
+.tree-copy h2{font-size:clamp(2.7rem,6.8vw,5.6rem);color:#FFFDF4;margin:1.1rem 0 1.2rem}
+.pick-card{position:absolute;z-index:3;right:clamp(1rem,5vw,5.5rem);bottom:9vh;width:min(26vw,300px);
+  background:var(--cream);padding:10px 10px 0;transform:rotate(-2deg);box-shadow:0 34px 60px -22px rgba(0,0,0,.55);will-change:transform}
+.pick-card img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;filter:sepia(.2) saturate(.9) contrast(1.04)}
+.pick-card figcaption{font:800 .58rem var(--sans);letter-spacing:.3em;color:var(--indigo);padding:.7rem .2rem .8rem}
+
+/* ---------- 3 · SPLIT + 4 · WIPE ---------- */
+.split{min-height:100vh;background:var(--cream);color:var(--indigo);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.split-in{width:100%;max-width:1060px;padding:6.5rem clamp(1.2rem,5vw,3rem) 5rem;text-align:center}
+.split h2{font-size:clamp(2.7rem,6.5vw,5.2rem);margin:1rem 0 .9rem}
+.pear-card{position:relative;width:min(880px,92vw);aspect-ratio:16/9.4;margin:3rem auto 0}
+.under{position:absolute;inset:0;z-index:0;border-radius:6px;overflow:hidden;background:#191407}
+.under img{width:100%;height:100%;object-fit:cover;object-position:30% 80%;transform:scale(1.7);
+  filter:sepia(.45) saturate(.72) contrast(1.02) brightness(1.22)}
+.under::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(58% 62% at 32% 76%,rgba(244,220,160,.34),transparent 70%)}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:2;will-change:transform}
+.half-l{left:0;border-radius:6px 0 0 6px}
+.half-r{right:0;border-radius:0 6px 6px 0}
+.half img{position:absolute;top:0;width:200%;max-width:none;height:100%;object-fit:cover;filter:sepia(.18) saturate(.92) contrast(1.05)}
+.half-l img{left:0}.half-r img{right:0}
+.wipe{position:absolute;inset:0;z-index:3;background:var(--indigo);transform:scaleX(0);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;will-change:transform}
+.wipe p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,4.4vw,3.2rem);
+  line-height:1.15;color:var(--cream);opacity:0;padding:0 1rem;text-align:center}
+.wipe-px{position:absolute;left:0;right:0;bottom:-12px;height:12px;opacity:0;pointer-events:none;
+  background-image:linear-gradient(90deg,var(--indigo) 50%,transparent 50%),linear-gradient(var(--indigo) 50%,transparent 50%);
+  background-size:12px 12px;background-position:0 0,0 0}
+.wipe-px::before{content:"";position:absolute;left:6px;right:0;bottom:-9px;height:9px;
+  background-image:linear-gradient(90deg,var(--indigo) 50%,transparent 50%),linear-gradient(var(--indigo) 50%,transparent 50%);
+  background-size:9px 9px;opacity:.75}
+
+/* ---------- 5 · CLOUD ---------- */
+.cloud-sec{min-height:100vh;background:linear-gradient(180deg,var(--indigo),var(--indigo-deep));overflow:hidden;
+  display:flex;align-items:center}
+.cloud{position:absolute;right:-4vw;top:9vh;width:min(42vw,470px);aspect-ratio:1.45;pointer-events:none;
+  border-radius:52% 48% 46% 54%/64% 62% 38% 36%;
+  background-image:radial-gradient(circle,rgba(244,237,222,.95) 1.7px,transparent 2px);background-size:15px 15px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 74%);mask-image:radial-gradient(closest-side,#000 30%,transparent 74%)}
+.cloud-grid{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:7rem clamp(1.2rem,6vw,4rem);
+  display:grid;grid-template-columns:1.2fr .18fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.cloud-sec h2{font-size:clamp(2.6rem,6vw,5rem);color:#FFFDF4;margin:1.2rem 0 1.3rem}
+.timeline{position:relative;height:56vh;min-height:340px;justify-self:center;width:20px}
+.t-line{position:absolute;left:9px;top:0;bottom:0;width:1px;background:rgba(244,237,222,.4);transform-origin:top}
+.t-node{position:absolute;left:0;display:flex;align-items:center;gap:1rem}
+.t-node i{width:19px;height:19px;flex:none;border-radius:50%;border:1px solid rgba(244,237,222,.7);
+  background:radial-gradient(circle,var(--gold) 0 34%,transparent 40%)}
+.t-node label{font:800 .62rem var(--sans);letter-spacing:.32em;color:rgba(244,237,222,.85);white-space:nowrap}
+.t-node small{display:block;font:500 .72rem var(--sans);letter-spacing:.04em;color:rgba(244,237,222,.55);margin-top:.25rem;text-transform:none;white-space:nowrap}
+.cloud-note{align-self:end;padding-bottom:2vh}
+.cloud-note p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.15rem,2vw,1.5rem);
+  line-height:1.35;color:rgba(244,237,222,.9);max-width:22ch}
+
+/* ---------- 6 · GOLDEN PEAR ---------- */
+.pear-sec{min-height:100vh;background-color:var(--cream);color:var(--indigo);overflow:hidden;
+  background-image:linear-gradient(rgba(122,90,40,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(122,90,40,.13) 1px,transparent 1px);
+  background-size:36px 36px;display:flex;align-items:center}
+.pear-layout{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;
+  padding:6.5rem clamp(1.2rem,6vw,4rem);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.stage{position:relative;display:flex;justify-content:center}
+.bp-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);border:1.5px dashed rgba(122,90,40,.42);border-radius:50%;pointer-events:none}
+.bp-circle.c1{width:min(30vw,380px);aspect-ratio:1}
+.bp-circle.c2{width:min(21vw,264px);aspect-ratio:1;border-style:solid;border-color:rgba(122,90,40,.25)}
+#pearCanvas{width:min(74vw,520px);height:min(66vh,600px);display:block}
+.stage-shadow{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);width:46%;height:26px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(38,52,138,.32),transparent);filter:blur(4px)}
+.pear-copy h2{font-size:clamp(2.6rem,5.6vw,4.8rem);margin:1.1rem 0 1.4rem}
+.price{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);color:var(--indigo)}
+.price span{font-style:italic;font-weight:500;font-size:.52em;color:var(--sepia)}
+.pear-copy .sub{margin-top:1.1rem}
+
+/* ---------- 7 · PRUNING ---------- */
+.pruning{min-height:100vh;background:var(--indigo-deep);display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}
+.pruning-copy{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;
+  padding:6rem clamp(1.2rem,6vw,5rem)}
+.pruning-copy h2{font-size:clamp(2.7rem,6.4vw,5.4rem);color:#FFFDF4;margin:1.1rem 0 1.2rem}
+.pruning-img{position:relative;overflow:hidden;min-height:60vh}
+.pruning-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);will-change:transform}
+.leaves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.leaf{position:absolute;width:26px;height:14px;border-radius:2px 72% 2px 72%;opacity:.85;will-change:transform;
+  background:linear-gradient(120deg,#5d7d4e,#33513a);box-shadow:inset 0 0 0 1px rgba(244,237,222,.12)}
+.leaf.gold{background:linear-gradient(120deg,#d9b64a,#9a7a1e)}
+.fruitlet{position:absolute;border-radius:50%;will-change:transform;
+  background:radial-gradient(circle at 32% 28%,#e8c96a,#b98c1e 58%,#7A5A28 100%);
+  box-shadow:inset -3px -5px 8px rgba(0,0,0,.3),0 10px 18px rgba(0,0,0,.25)}
+
+/* ---------- 8 · CLOSING ---------- */
+.closing{min-height:100vh;background:linear-gradient(180deg,var(--indigo-deep),var(--indigo) 60%);text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 1.2rem 0}
+.close-h{font-size:clamp(3rem,9vw,7.6rem);color:#FFFDF4}
+.close-h em{font-style:italic;font-weight:500;color:var(--gold)}
+.closing .sub{margin:1.8rem auto 2.6rem;text-align:center}
+.closing footer{margin-top:auto;width:100%;max-width:1240px;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  border-top:1px solid rgba(244,237,222,.22);padding:1.4rem .2rem 1.6rem;
+  font:800 .6rem var(--sans);letter-spacing:.32em;color:rgba(244,237,222,.6)}
+.closing footer .fbrand{font-family:var(--serif);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--cream)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .hero-fig{height:64vh;opacity:.5;right:-14vw}
+  .pick-card{width:52vw;bottom:auto;top:9vh;right:4vw}
+  .tree-copy{bottom:7vh}
+  .cloud-grid{grid-template-columns:1fr}
+  .timeline{height:300px;min-height:0;justify-self:start}
+  .cloud{opacity:.6}
+  .pear-layout{grid-template-columns:1fr;padding-top:5rem}
+  #pearCanvas{height:52vh}
+  .pruning{grid-template-columns:1fr}
+  .pruning-img{min-height:52vh;order:-1}
+  .hero-hint{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="brand"><span class="drop" aria-hidden="true"></span>nash.</div>
+  <button class="menu-pill" type="button">MENU</button>
+</header>
+
+<!-- 1 · HERO — the curtain -->
+<section class="hero" id="hero">
+  <div class="hero-fig" aria-hidden="true">
+    <img src="https://images.pexels.com/photos/1001835/pexels-photo-1001835.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="">
+  </div>
+  <div class="hero-ledge" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kick light">Brand &amp; Web — Grown In-House</p>
+    <h1 class="h-serif hero-h">
+      <span class="rl"><span class="rl-in">Grown slow.</span></span>
+      <span class="rl"><span class="rl-in">Impossible <em>to ignore.</em></span></span>
+    </h1>
+    <p class="sub light hero-sub">Nash is a small studio with orchard manners: we plant brands, tend them by hand, and pick only what is ripe.</p>
+    <a class="pill" href="#pear">START A PROJECT <span class="arr">→</span></a>
+  </div>
+  <div class="curtain curtain-l" aria-hidden="true"></div>
+  <div class="curtain curtain-r" aria-hidden="true"></div>
+  <div class="hero-hint">SCROLL — THE CURTAIN LIFTS</div>
+</section>
+
+<!-- 2 · TREE — the orchard, and the pick -->
+<section class="tree" id="tree">
+  <div class="full-img"><img class="grade-img" data-parallax src="https://images.pexels.com/photos/29430323/pexels-photo-29430323.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Orchard rows and vineyards on rolling hills at dusk, a hilltop village above"></div>
+  <div class="shade"></div>
+  <figure class="pick-card">
+    <img src="https://images.pexels.com/photos/2067412/pexels-photo-2067412.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Two ripe pears with long stems resting on a ribbed ceramic plate">
+    <figcaption>Picked, never pulled.</figcaption>
+  </figure>
+  <div class="tree-copy">
+    <p class="kick light">I — The Orchard</p>
+    <h2 class="h-serif" data-rise>Everything starts<br>on the tree.</h2>
+    <p class="sub light" data-rise>No shortcuts, no cold storage. The work begins where the fruit does — in the open, in season.</p>
+  </div>
+</section>
+
+<!-- 3 · SPLIT + 4 · WIPE -->
+<section class="split" id="split">
+  <div class="split-in">
+    <p class="kick dark">II — The Fruit</p>
+    <h2 class="h-serif">Cut one open.</h2>
+    <p class="sub dark-sub" style="margin:0 auto">Pale, dense, unhurried. That is what a brand tastes like when nothing was forced.</p>
+    <div class="pear-card" id="pearCard">
+      <div class="under"><img src="https://images.pexels.com/photos/1844302/pexels-photo-1844302.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" aria-hidden="true"></div>
+      <div class="half half-l"><img src="https://images.pexels.com/photos/1844302/pexels-photo-1844302.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Four whole pears in a row on black, the front one golden and russeted"></div>
+      <div class="half half-r"><img src="https://images.pexels.com/photos/1844302/pexels-photo-1844302.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" aria-hidden="true"></div>
+      <div class="wipe"><p>Nothing sprayed on.<br>Nothing faked ripe.</p><span class="wipe-px" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CLOUD — one sky, one timeline -->
+<section class="cloud-sec" id="cloud">
+  <div class="cloud" aria-hidden="true"></div>
+  <div class="cloud-grid">
+    <div class="cloud-copy">
+      <p class="kick light">III — The House</p>
+      <h2 class="h-serif" data-rise>One orchard, every craft, under one sky.</h2>
+      <p class="sub light" data-rise>Search, story and software grow on the same branch at Nash. One team walks the rows — so nothing is lost between the planting and the picking.</p>
+    </div>
+    <div class="timeline" aria-hidden="true">
+      <span class="t-line"></span>
+      <div class="t-node" style="top:4%"><i></i><div><label>The Root</label><small>Research &amp; search</small></div></div>
+      <div class="t-node" style="top:44%"><i></i><div><label>The Branch</label><small>Brand &amp; design</small></div></div>
+      <div class="t-node" style="top:84%"><i></i><div><label>The Fruit</label><small>Build &amp; launch</small></div></div>
+    </div>
+    <div class="cloud-note">
+      <p data-rise>“Weather included. We work in it, not around it.”</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · GOLDEN PEAR -->
+<section class="pear-sec" id="pear">
+  <div class="pear-layout">
+    <div class="stage">
+      <div class="bp-circle c1"></div>
+      <div class="bp-circle c2"></div>
+      <canvas id="pearCanvas" aria-label="A rotating golden 3D nashpati pear"></canvas>
+      <div class="stage-shadow"></div>
+    </div>
+    <div class="pear-copy">
+      <p class="kick dark">IV — The Nashpati</p>
+      <h2 class="h-serif" data-rise>The golden one.</h2>
+      <p class="price" data-rise>One harvest <span>— per year</span></p>
+      <p class="sub dark-sub" data-rise>Our signature build: a single flagship site per season, grown from root to fruit by the same hands. When the season closes, it closes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · PRUNING -->
+<section class="pruning" id="pruning">
+  <div class="pruning-copy">
+    <p class="kick light">V — The Pruning</p>
+    <h2 class="h-serif" data-rise>We cut, so it can<br>carry more.</h2>
+    <p class="sub light" data-rise>Every season we remove what shades the fruit — pages, claims, clutter. What remains bears weight.</p>
+  </div>
+  <div class="pruning-img"><img class="grade-img" data-parallax src="https://images.pexels.com/photos/6232016/pexels-photo-6232016.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A woman tending a tree's branches with pruning shears, holding a small cluster of fruit"></div>
+  <div class="leaves" aria-hidden="true"></div>
+</section>
+
+<!-- 8 · CLOSING -->
+<section class="closing" id="closing">
+  <h2 class="h-serif close-h" data-rise>We say no<br>to <em>almost-ripe.</em></h2>
+  <p class="sub light" data-rise>Our clients sell real things — harvests, rooms, tools, tickets — and compete where it counts. If it is not ready, it does not ship.</p>
+  <a class="pill" href="#pear" data-rise>START A PROJECT <span class="arr">→</span></a>
+  <footer>
+    <span class="fbrand">nash. — a design study</span>
+    <span>Grown, not built</span>
+    <span>© 2026 Nash Studio</span>
+  </footer>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasGsap = (typeof gsap !== "undefined") && (typeof ScrollTrigger !== "undefined");
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- pruning scatter (DOM built by JS; page is complete without it) ---------- */
+  function scatter(container, cls, n, sizeFn){
+    if(!container) return [];
+    var out = [];
+    for (var i=0;i<n;i++){
+      var s = document.createElement("span");
+      s.className = cls;
+      var sz = sizeFn(i);
+      s.style.width = sz+"px"; s.style.height = (cls==="fruitlet"? sz : Math.round(sz*0.54))+"px";
+      s.style.left = (46 + Math.random()*48) + "%";
+      s.style.top = (6 + Math.random()*34) + "%";
+      container.appendChild(s); out.push(s);
+    }
+    return out;
+  }
+  var leavesBox = document.querySelector(".leaves");
+  var leaves = scatter(leavesBox, "leaf", 10, function(){ return 18 + Math.round(Math.random()*14); });
+  var fruitlets = scatter(leavesBox, "fruitlet", 5, function(){ return 10 + Math.round(Math.random()*9); });
+  leaves.forEach(function(l,i){ if(i%4===3) l.classList.add("gold"); l.style.transform = "rotate("+(Math.random()*70-35)+"deg)"; });
+
+  /* ---------- 3D GOLDEN PEAR (LatheGeometry) ---------- */
+  var spin = { rot: -0.55 };
+  (function initPear(){
+    var canvas = document.getElementById("pearCanvas");
+    if (!canvas || typeof THREE === "undefined") return;
+    try {
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0.35, 7.4);
+      camera.lookAt(0, 0.35, 0);
+
+      scene.add(new THREE.HemisphereLight(0xfff3d6, 0x26348A, 0.9));
+      var key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(3.5, 5, 4.5); scene.add(key);
+      var rim = new THREE.DirectionalLight(0xffd98a, 1.8); rim.position.set(-4, 1.5, -3); scene.add(rim);
+      var fill = new THREE.DirectionalLight(0xdde4ff, 0.7); fill.position.set(-3, 0, 5); scene.add(fill);
+      var warm = new THREE.PointLight(0xffbe5a, 12, 20); warm.position.set(0, -1.5, 3.5); scene.add(warm);
+
+      var pear = new THREE.Group();
+
+      /* pear profile: wide golden base, tapering neck */
+      var profile = [
+        [0.00,-1.30],[0.34,-1.28],[0.55,-1.18],[0.70,-0.98],[0.79,-0.70],
+        [0.82,-0.40],[0.79,-0.12],[0.70, 0.16],[0.57, 0.42],[0.43, 0.64],
+        [0.32, 0.82],[0.24, 0.98],[0.17, 1.10],[0.10, 1.18],[0.045,1.22]
+      ].map(function(p){ return new THREE.Vector2(p[0], p[1]); });
+      var gold = new THREE.MeshPhysicalMaterial({ color: 0xC9962A, metalness: 0.85, roughness: 0.27,
+        clearcoat: 1.0, clearcoatRoughness: 0.12 });
+      var body = new THREE.Mesh(new THREE.LatheGeometry(profile, 56), gold);
+      pear.add(body);
+
+      /* stem: a gently curved tube leaning as it rises */
+      var stemCurve = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(0, 1.16, 0),
+        new THREE.Vector3(0.05, 1.38, 0),
+        new THREE.Vector3(0.17, 1.56, 0)
+      );
+      var stem = new THREE.Mesh(
+        new THREE.TubeGeometry(stemCurve, 12, 0.038, 10),
+        new THREE.MeshStandardMaterial({ color: 0x5A4020, roughness: 0.9 })
+      );
+      pear.add(stem);
+
+      pear.position.y = -0.28;
+      scene.add(pear);
+
+      function resize(){
+        var w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w/h; camera.updateProjectionMatrix();
+      }
+      resize(); window.addEventListener("resize", resize);
+
+      var inView = true;
+      if ("IntersectionObserver" in window){
+        new IntersectionObserver(function(en){ inView = en[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
+      }
+      function frame(t){
+        if (inView){
+          pear.rotation.y = spin.rot + (reduce ? 0 : Math.sin(t*0.0006)*0.05);
+          pear.rotation.z = reduce ? 0 : Math.sin(t*0.00045)*0.018;
+          pear.position.y = -0.28 + (reduce ? 0 : Math.sin(t*0.0008)*0.035);
+          renderer.render(scene, camera);
+        }
+        if (!reduce) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    } catch(e) {
+      canvas.style.display = "none";
+    }
+  })();
+
+  if (!hasGsap || reduce) return; /* static, fully visible page */
+
+  /* ---------- 1 · HERO curtain (pinned scrub) ---------- */
+  gsap.set(".hero .rl-in", { yPercent: 112 });
+  gsap.set(".hero-sub, .hero .pill", { opacity: 0, y: 26 });
+  gsap.set(".hero-fig", { opacity: 0, y: 34 });
+  var heroTl = gsap.timeline({
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "+=115%", scrub: 0.6, pin: true, anticipatePin: 1 }
+  });
+  heroTl
+    .fromTo(".curtain-l", { x: "0%" }, { x: "-104%", ease: "power2.inOut", duration: 1 }, 0)
+    .fromTo(".curtain-r", { x: "0%" }, { x: "104%",  ease: "power2.inOut", duration: 1 }, 0)
+    .to(".hero-fig", { opacity: 1, y: 0, ease: "power2.out", duration: 0.5 }, 0.3)
+    .to(".hero .rl-in", { yPercent: 0, ease: "power3.out", duration: 0.55, stagger: 0.09 }, 0.18)
+    .to(".hero-sub", { opacity: 1, y: 0, ease: "power2.out", duration: 0.3 }, 0.62)
+    .to(".hero .pill", { opacity: 1, y: 0, ease: "power2.out", duration: 0.3 }, 0.72)
+    .to(".hero-hint", { opacity: 0, duration: 0.25 }, 0.1)
+    .to(".hero-inner", { scale: 0.965, ease: "none", duration: 1 }, 0);
+
+  /* ---------- generic rises ---------- */
+  gsap.utils.toArray("[data-rise]").forEach(function(el){
+    gsap.fromTo(el, { y: 46, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.05, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 86%" } });
+  });
+
+  /* ---------- parallax plates ---------- */
+  gsap.utils.toArray("[data-parallax]").forEach(function(img){
+    gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: "none",
+      scrollTrigger: { trigger: img.closest("section"), start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  /* ---------- 2 · TREE pick card rises from the bottom (scrub) ---------- */
+  gsap.fromTo(".pick-card", { y: 150, opacity: 0, rotate: 3 },
+    { y: 0, opacity: 1, rotate: -2, ease: "power2.out",
+      scrollTrigger: { trigger: ".tree", start: "top 65%", end: "top 5%", scrub: 0.7 } });
+
+  /* ---------- 3 · SPLIT, then 4 · WIPE (one pinned scrub) ---------- */
+  var splitTl = gsap.timeline({
+    scrollTrigger: { trigger: ".split", start: "top top", end: "+=160%", scrub: 0.6, pin: true, anticipatePin: 1 }
+  });
+  splitTl
+    .to({}, { duration: 0.25 })
+    /* the halves part — pale flesh revealed underneath */
+    .to(".half-l", { xPercent: -58, ease: "power2.inOut", duration: 0.55 }, "part")
+    .to(".half-r", { xPercent: 58,  ease: "power2.inOut", duration: 0.55 }, "part")
+    .fromTo(".under img", { scale: 1.85 }, { scale: 1.7, ease: "power2.inOut", duration: 0.55 }, "part")
+    .to({}, { duration: 0.2 })
+    /* the indigo panel takes the screen, halves blur off to the edges */
+    .to(".wipe", { scaleX: 1, ease: "power2.inOut", duration: 0.7 }, "wipe")
+    .to(".wipe-px", { opacity: 0.9, ease: "power1.out", duration: 0.3 }, "wipe+=0.3")
+    .to(".half-l", { xPercent: -118, filter: "blur(4px)", ease: "power2.inOut", duration: 0.7 }, "wipe")
+    .to(".half-r", { xPercent: 118,  filter: "blur(4px)", ease: "power2.inOut", duration: 0.7 }, "wipe")
+    .fromTo(".wipe p", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3 }, "wipe+=0.45")
+    .to({}, { duration: 0.25 });
+
+  /* ---------- 5 · CLOUD timeline grows, cloud breathes ---------- */
+  gsap.fromTo(".t-line", { scaleY: 0 }, { scaleY: 1, ease: "none",
+    scrollTrigger: { trigger: ".cloud-sec", start: "top 70%", end: "bottom 80%", scrub: 0.6 } });
+  gsap.fromTo(".cloud", { scale: 0.82, opacity: 0.35 }, { scale: 1, opacity: 0.95, ease: "none",
+    scrollTrigger: { trigger: ".cloud-sec", start: "top bottom", end: "bottom top", scrub: true } });
+
+  /* ---------- 6 · PEAR rotation tied to scroll ---------- */
+  gsap.to(spin, { rot: -0.55 + Math.PI*2, ease: "none",
+    scrollTrigger: { trigger: ".pear-sec", start: "top bottom", end: "bottom top", scrub: 0.5 } });
+
+  /* ---------- 7 · PRUNING scatter — leaves and fruitlets drift left ---------- */
+  var drifters = leaves.concat(fruitlets);
+  if (drifters.length){
+    gsap.set(drifters, { x: 0, y: 0, opacity: 0 });
+    gsap.to(drifters, {
+      x: function(i){ return -(140 + (i%5)*70); },
+      y: function(i){ return 90 + (i%4)*60; },
+      rotation: function(i){ return 140 + i*32; },
+      opacity: 0.9, ease: "none", stagger: 0.05,
+      scrollTrigger: { trigger: ".pruning", start: "top 80%", end: "bottom 35%", scrub: 0.8 }
+    });
+  }
+})();
+</script>
+</body>
+</html>
