@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLIVA — First Cold Press Olive Oil</title>
+<meta name="description" content="Oliva. Estate olive oil from one grove in Puglia. First cold press, stone-pressed, never blended.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0C3B2E; --green-deep:#082A20; --green-ink:#07130E;
+  --cream:#F3ECDC; --cream2:#EDE2C8; --gold:#C9A227; --sepia:#7A5A28;
+  --serif:'Fraunces',Georgia,serif; --sans:'Archivo',Helvetica,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--green);color:var(--cream);font-family:var(--sans);overflow-x:hidden;line-height:1.55}
+::selection{background:var(--gold);color:var(--green-ink)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+section{position:relative}
+
+/* ---------- chrome (almost none) ---------- */
+.chrome{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:1.15rem clamp(1.1rem,3.5vw,2.6rem);pointer-events:none}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.01em;color:var(--cream);
+  mix-blend-mode:difference;pointer-events:auto}
+.brand i{font-style:normal;color:var(--gold)}
+.menu-pill{pointer-events:auto;background:#050807;color:var(--cream);border:0;border-radius:999px;cursor:pointer;
+  font:800 .68rem var(--sans);letter-spacing:.3em;padding:.72rem 1.25rem .72rem 1.5rem}
+
+/* ---------- shared ---------- */
+.h-serif{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.02}
+.kick{font:800 .66rem var(--sans);letter-spacing:.36em;text-transform:uppercase;opacity:.85}
+.kick.light{color:var(--cream)}
+.kick.dark{color:var(--green)}
+.sub{font-size:clamp(.95rem,1.4vw,1.08rem);font-weight:500;max-width:34ch}
+.sub.light{color:rgba(243,236,220,.82)}
+.sub.dark-sub{color:rgba(12,59,46,.78)}
+.pill{display:inline-block;background:#050807;color:var(--cream);border-radius:999px;
+  font:800 .74rem var(--sans);letter-spacing:.24em;padding:1.05rem 2rem;transition:transform .35s ease,background .35s ease}
+.pill:hover{transform:translateY(-2px);background:#000}
+.pill .arr{color:var(--gold)}
+.rl{display:block;overflow:hidden}
+.rl-in{display:block;will-change:transform}
+.grade-img{filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97)}
+.full-img{position:absolute;inset:0;overflow:hidden}
+.full-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,14,.28),rgba(7,19,14,0) 38%,rgba(7,19,14,.14) 62%,rgba(7,19,14,.62));pointer-events:none}
+
+/* ---------- 1 · HERO ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1100px 620px at 72% 30%,#14503c 0%,var(--green) 55%,var(--green-deep) 100%)}
+.hero-inner{position:relative;z-index:2;padding:0 clamp(1.2rem,7vw,7rem);max-width:1200px}
+.hero-h{font-size:clamp(3.1rem,9.5vw,8.2rem);color:#FFFDF4;margin:1.4rem 0 1.6rem}
+.hero-h em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero-sub{color:rgba(243,236,220,.85);margin-bottom:2.4rem}
+.curtain{position:absolute;top:0;bottom:0;width:54%;z-index:6;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.36) 0 26px,rgba(255,255,255,.05) 26px 42px,rgba(0,0,0,.14) 42px 76px),
+             linear-gradient(180deg,#11170f,#070a07 72%)}
+.curtain-l{left:0;transform:translateX(-104%)}
+.curtain-r{right:0;transform:translateX(104%)}
+.curtain-l::after,.curtain-r::after{content:"";position:absolute;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.55}
+.curtain-l::after{right:0}.curtain-r::after{left:0}
+.hero-hint{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:2;
+  font:800 .6rem var(--sans);letter-spacing:.4em;color:rgba(243,236,220,.55);white-space:nowrap}
+
+/* ---------- 2 · GROVE ---------- */
+.grove{min-height:108vh;overflow:hidden}
+.grove-copy{position:absolute;z-index:3;left:clamp(1.2rem,7vw,7rem);bottom:12vh;max-width:640px}
+.grove-copy h2{font-size:clamp(2.7rem,6.8vw,5.6rem);color:#FFFDF4;margin:1.1rem 0 1.2rem}
+.branch-card{position:absolute;z-index:3;right:clamp(1rem,5vw,5.5rem);top:11vh;width:min(30vw,340px);
+  background:var(--cream);padding:10px 10px 0;transform:rotate(2.5deg);box-shadow:0 34px 60px -22px rgba(0,0,0,.55)}
+.branch-card img{width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover;filter:sepia(.2) saturate(.9) contrast(1.04)}
+.branch-card figcaption{font:800 .58rem var(--sans);letter-spacing:.3em;color:var(--green);padding:.7rem .2rem .8rem}
+.fall-olives{position:absolute;inset:0;z-index:2;pointer-events:none}
+.olive{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#8fa876,#3c5c40 58%,#1d3325 100%);
+  box-shadow:inset -3px -5px 8px rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.25)}
+
+/* ---------- 3 · SPLIT / WIPE ---------- */
+.split{min-height:100vh;background:var(--cream);color:var(--green);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.split-in{width:100%;max-width:1060px;padding:6.5rem clamp(1.2rem,5vw,3rem) 5rem;text-align:center}
+.split h2{font-size:clamp(2.7rem,6.5vw,5.2rem);margin:1rem 0 .9rem}
+.split .sub{margin:0 auto}
+.olive-card{position:relative;width:min(880px,92vw);aspect-ratio:16/9.4;margin:3rem auto 0}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:2;will-change:transform}
+.half-l{left:0;border-radius:6px 0 0 6px}
+.half-r{right:0;border-radius:0 6px 6px 0}
+.half img{position:absolute;top:0;width:200%;max-width:none;height:100%;object-fit:cover;filter:sepia(.18) saturate(.92) contrast(1.05)}
+.half-l img{left:0}.half-r img{right:0}
+.wipe{position:absolute;inset:0;z-index:1;background:var(--green);transform:scaleX(0);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;will-change:transform}
+.wipe p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,4.4vw,3.2rem);
+  line-height:1.15;color:var(--cream);opacity:0;padding:0 1rem}
+
+/* ---------- 4 · ONE ROOF ---------- */
+.roof{min-height:100vh;background:linear-gradient(180deg,var(--green),var(--green-deep));overflow:hidden;
+  display:flex;align-items:center}
+.sun{position:absolute;right:-7vw;top:6vh;width:min(48vw,540px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(243,236,220,.95) 1.7px,transparent 2px);background-size:15px 15px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 22%,transparent 72%);mask-image:radial-gradient(closest-side,#000 22%,transparent 72%)}
+.roof-grid{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:7rem clamp(1.2rem,6vw,4rem);
+  display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.roof h2{font-size:clamp(2.6rem,6vw,5rem);color:#FFFDF4;margin:1.2rem 0 1.3rem}
+.timeline{position:relative;height:56vh;min-height:340px}
+.t-line{position:absolute;left:9px;top:0;bottom:0;width:1px;background:rgba(243,236,220,.4);transform-origin:top}
+.t-node{position:absolute;left:0;display:flex;align-items:center;gap:1rem}
+.t-node i{width:19px;height:19px;flex:none;border-radius:50%;border:1px solid rgba(243,236,220,.7);
+  background:radial-gradient(circle,var(--gold) 0 34%,transparent 40%)}
+.t-node label{font:800 .62rem var(--sans);letter-spacing:.32em;color:rgba(243,236,220,.85)}
+.t-node small{display:block;font:500 .72rem var(--sans);letter-spacing:.04em;color:rgba(243,236,220,.55);margin-top:.25rem;text-transform:none}
+
+/* ---------- 5 · PRESS ---------- */
+.press{min-height:108vh;overflow:hidden}
+.press-copy{position:absolute;z-index:3;left:clamp(1.2rem,7vw,7rem);bottom:12vh;max-width:660px}
+.press-copy h2{font-size:clamp(2.7rem,6.8vw,5.6rem);color:#FFFDF4;margin:1.1rem 0 1.2rem}
+
+/* ---------- 6 · THE BOTTLE ---------- */
+.bottle-sec{min-height:100vh;background-color:var(--cream);color:var(--green);overflow:hidden;
+  background-image:linear-gradient(rgba(122,90,40,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(122,90,40,.13) 1px,transparent 1px);
+  background-size:36px 36px;display:flex;align-items:center}
+.bottle-layout{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;
+  padding:6.5rem clamp(1.2rem,6vw,4rem);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.stage{position:relative;display:flex;justify-content:center}
+.bp-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);border:1.5px dashed rgba(122,90,40,.42);border-radius:50%;pointer-events:none}
+.bp-circle.c1{width:min(30vw,380px);aspect-ratio:1}
+.bp-circle.c2{width:min(21vw,264px);aspect-ratio:1;border-style:solid;border-color:rgba(122,90,40,.25)}
+#oilCanvas{width:min(74vw,520px);height:min(66vh,600px);display:block}
+.stage-shadow{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);width:46%;height:26px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(12,59,46,.35),transparent);filter:blur(4px)}
+.bottle-copy h2{font-size:clamp(2.6rem,5.6vw,4.8rem);margin:1.1rem 0 1.4rem}
+.price{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);color:var(--green)}
+.price span{font-style:italic;font-weight:500;font-size:.52em;color:var(--sepia)}
+.bottle-copy .sub{margin-top:1.1rem}
+
+/* ---------- 7 · HARVEST ---------- */
+.harvest{min-height:100vh;background:var(--green-deep);display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}
+.harvest-copy{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;
+  padding:6rem clamp(1.2rem,6vw,5rem)}
+.harvest-copy h2{font-size:clamp(2.7rem,6.4vw,5.4rem);color:#FFFDF4;margin:1.1rem 0 1.2rem}
+.harvest-img{position:relative;overflow:hidden;min-height:60vh}
+.harvest-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);will-change:transform}
+.leaves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.leaf{position:absolute;width:26px;height:14px;border-radius:2px 72% 2px 72%;opacity:.85;will-change:transform;
+  background:linear-gradient(120deg,#5d7d4e,#33513a);box-shadow:inset 0 0 0 1px rgba(243,236,220,.12)}
+.leaf.gold{background:linear-gradient(120deg,#d9b64a,#9a7a1e)}
+
+/* ---------- 8 · CLOSING ---------- */
+.closing{min-height:100vh;background:linear-gradient(180deg,var(--green-deep),var(--green) 60%);text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 1.2rem 0}
+.close-h{font-size:clamp(3rem,9vw,7.6rem);color:#FFFDF4}
+.close-h em{font-style:italic;font-weight:500;color:var(--gold)}
+.closing .sub{margin:1.8rem auto 2.6rem;text-align:center}
+.closing footer{margin-top:auto;width:100%;max-width:1240px;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  border-top:1px solid rgba(243,236,220,.22);padding:1.4rem .2rem 1.6rem;
+  font:800 .6rem var(--sans);letter-spacing:.32em;color:rgba(243,236,220,.6)}
+.closing footer .fbrand{font-family:var(--serif);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--cream)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .branch-card{width:56vw;top:auto;bottom:34vh;right:4vw}
+  .grove-copy{bottom:7vh}
+  .roof-grid{grid-template-columns:1fr}
+  .timeline{height:300px;min-height:0}
+  .bottle-layout{grid-template-columns:1fr;padding-top:5rem}
+  #oilCanvas{height:52vh}
+  .harvest{grid-template-columns:1fr}
+  .harvest-img{min-height:52vh;order:-1}
+  .hero-hint{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="brand">oliva<i>.</i></div>
+  <button class="menu-pill" type="button">MENU</button>
+</header>
+
+<!-- 1 · HERO — the curtain -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <p class="kick light">Estate Olive Oil — Puglia, Italy</p>
+    <h1 class="h-serif hero-h">
+      <span class="rl"><span class="rl-in">Oliva makes</span></span>
+      <span class="rl"><span class="rl-in">you <em>glow.</em></span></span>
+    </h1>
+    <p class="sub light hero-sub">First cold press. One grove, one stone press, one name on the bottle.</p>
+    <a class="pill" href="#bottle">TASTE IT <span class="arr">→</span></a>
+  </div>
+  <div class="curtain curtain-l" aria-hidden="true"></div>
+  <div class="curtain curtain-r" aria-hidden="true"></div>
+  <div class="hero-hint">SCROLL — THE CURTAIN LIFTS</div>
+</section>
+
+<!-- 2 · GROVE -->
+<section class="grove" id="grove">
+  <div class="full-img"><img class="grade-img" data-parallax src="https://images.pexels.com/photos/29430323/pexels-photo-29430323.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Olive groves and vineyards on Tuscan hills at dusk, a hilltop village above"></div>
+  <div class="shade"></div>
+  <figure class="branch-card" data-rise>
+    <img src="https://images.pexels.com/photos/4946875/pexels-photo-4946875.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Sunlight bursting through an olive branch with young green olives">
+    <figcaption>The branch decides when.</figcaption>
+  </figure>
+  <div class="fall-olives" aria-hidden="true"></div>
+  <div class="grove-copy">
+    <p class="kick light">I — The Grove</p>
+    <h2 class="h-serif" data-rise>Picked by hand,<br>at first light.</h2>
+    <p class="sub light" data-rise>Four hundred trees on one hillside — some were old when the village above them was young.</p>
+  </div>
+</section>
+
+<!-- 3 · SPLIT / WIPE -->
+<section class="split" id="split">
+  <div class="split-in">
+    <p class="kick dark">II — The Fruit</p>
+    <h2 class="h-serif">Cut one open.</h2>
+    <p class="sub dark-sub" style="margin:0 auto">Green-gold, peppery, alive. That is what an olive tastes like before anyone blends it away.</p>
+    <div class="olive-card" id="oliveCard">
+      <div class="wipe"><p>Nothing added.<br>Nothing taken away.</p></div>
+      <div class="half half-l"><img src="https://images.pexels.com/photos/4109910/pexels-photo-4109910.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Close-up of green and black olives"></div>
+      <div class="half half-r"><img src="https://images.pexels.com/photos/4109910/pexels-photo-4109910.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · ONE ROOF -->
+<section class="roof" id="roof">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="roof-grid">
+    <div class="roof-copy">
+      <p class="kick light">III — The House</p>
+      <h2 class="h-serif" data-rise>Everything, from grove to bottle, under one roof.</h2>
+      <p class="sub light" data-rise>Most oil passes through five companies before it meets a bottle. Ours never leaves the estate — grown, pressed and sealed inside a single day.</p>
+    </div>
+    <div class="timeline" aria-hidden="true">
+      <span class="t-line"></span>
+      <div class="t-node" style="top:4%"><i></i><div><label>The Grove</label><small>One hillside, 400 trees</small></div></div>
+      <div class="t-node" style="top:44%"><i></i><div><label>The Press</label><small>Granite stone, same day</small></div></div>
+      <div class="t-node" style="top:84%"><i></i><div><label>The Bottle</label><small>Sealed within 24 hours</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PRESS -->
+<section class="press" id="press">
+  <div class="full-img"><img class="grade-img" data-parallax src="https://images.pexels.com/photos/14508539/pexels-photo-14508539.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Traditional granite olive-press stones in front of a rustic mill house"></div>
+  <div class="shade"></div>
+  <div class="press-copy">
+    <p class="kick light">IV — The Press</p>
+    <h2 class="h-serif" data-rise>Pressed the slow way.</h2>
+    <p class="sub light" data-rise>Granite stones, turning since 1962. Cold — always under twenty-seven degrees.</p>
+  </div>
+</section>
+
+<!-- 6 · THE BOTTLE -->
+<section class="bottle-sec" id="bottle">
+  <div class="bottle-layout">
+    <div class="stage">
+      <div class="bp-circle c1"></div>
+      <div class="bp-circle c2"></div>
+      <canvas id="oilCanvas" aria-label="A rotating 3D bottle of Oliva olive oil"></canvas>
+      <div class="stage-shadow"></div>
+    </div>
+    <div class="bottle-copy">
+      <p class="kick dark">V — The Bottle</p>
+      <h2 class="h-serif" data-rise>One bottle,<br>one harvest.</h2>
+      <p class="price" data-rise>$24 <span>— First Cold Press</span></p>
+      <p class="sub dark-sub" data-rise>500 ml. The harvest of 2026, sealed within a day of pressing. When it is gone, it is gone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · HARVEST -->
+<section class="harvest" id="harvest">
+  <div class="harvest-copy">
+    <p class="kick light">VI — The Hands</p>
+    <h2 class="h-serif" data-rise>Hands,<br>not machines.</h2>
+    <p class="sub light" data-rise>Every olive leaves the branch because a person chose it, one by one. That is the whole technology.</p>
+  </div>
+  <div class="harvest-img"><img class="grade-img" data-parallax src="https://images.pexels.com/photos/6232016/pexels-photo-6232016.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A woman harvesting green olives by hand among the branches"></div>
+  <div class="leaves" aria-hidden="true"></div>
+</section>
+
+<!-- 8 · CLOSING -->
+<section class="closing" id="closing">
+  <h2 class="h-serif close-h" data-rise>We say no<br>to blends. <em>Often.</em></h2>
+  <p class="sub light" data-rise>Nine of ten oils that ask to join this bottle are refused. What remains is one grove, one press, one name.</p>
+  <a class="pill" href="#bottle" data-rise>ORDER OLIVA <span class="arr">→</span></a>
+  <footer>
+    <span class="fbrand">oliva.</span>
+    <span>Puglia — Est. 1962</span>
+    <span>© 2026 Oliva Estate</span>
+  </footer>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasGsap = (typeof gsap !== "undefined") && (typeof ScrollTrigger !== "undefined");
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- falling olives + leaves (DOM built by JS; page is complete without it) ---------- */
+  function scatter(container, cls, n, sizeFn){
+    if(!container) return [];
+    var out = [];
+    for (var i=0;i<n;i++){
+      var s = document.createElement("span");
+      s.className = cls;
+      var sz = sizeFn(i);
+      s.style.width = sz+"px"; s.style.height = (cls==="olive"? sz : Math.round(sz*0.54))+"px";
+      s.style.left = (4 + Math.random()*90) + "%";
+      s.style.top = (-4 - Math.random()*10) + "%";
+      container.appendChild(s); out.push(s);
+    }
+    return out;
+  }
+  var olives = scatter(document.querySelector(".fall-olives"), "olive", 7, function(){ return 11 + Math.round(Math.random()*13); });
+  var leaves = scatter(document.querySelector(".leaves"), "leaf", 11, function(){ return 18 + Math.round(Math.random()*14); });
+  leaves.forEach(function(l,i){ if(i%4===3) l.classList.add("gold"); l.style.transform = "rotate("+(Math.random()*70-35)+"deg)"; });
+
+  /* ---------- 3D BOTTLE ---------- */
+  var spin = { rot: -0.55 };
+  (function initBottle(){
+    var canvas = document.getElementById("oilCanvas");
+    if (!canvas || typeof THREE === "undefined") return;
+    try {
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0.5, 7.4);
+      camera.lookAt(0, 0.55, 0);
+
+      scene.add(new THREE.HemisphereLight(0xfff6dd, 0x0c3b2e, 0.95));
+      var key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3.5, 5, 4.5); scene.add(key);
+      var rim = new THREE.DirectionalLight(0xffd98a, 1.5); rim.position.set(-4, 1.5, -3); scene.add(rim);
+      var fill = new THREE.DirectionalLight(0xcfe8d8, 0.7); fill.position.set(-3, 0, 5); scene.add(fill);
+
+      var bottle = new THREE.Group();
+      var glass = new THREE.MeshPhysicalMaterial({ color: 0x113f2d, roughness: 0.06, metalness: 0.0,
+        clearcoat: 1.0, clearcoatRoughness: 0.08, transparent: true, opacity: 0.9 });
+      var oilMat = new THREE.MeshStandardMaterial({ color: 0xd29a26, emissive: 0x8a5c00, emissiveIntensity: 0.5, roughness: 0.35 });
+
+      var oil = new THREE.Mesh(new THREE.CylinderGeometry(0.79, 0.86, 1.95, 40), oilMat);
+      oil.position.y = -0.12; bottle.add(oil);
+
+      var body = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.92, 2.3, 48), glass);
+      bottle.add(body);
+      var shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.85, 0.55, 48), glass);
+      shoulder.position.y = 1.425; bottle.add(shoulder);
+      var neck = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.75, 40), glass);
+      neck.position.y = 2.075; bottle.add(neck);
+      var lip = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.05, 14, 40), glass);
+      lip.rotation.x = Math.PI/2; lip.position.y = 2.44; bottle.add(lip);
+      var cork = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.36, 32),
+        new THREE.MeshStandardMaterial({ color: 0xc8a165, roughness: 0.9 }));
+      cork.position.y = 2.56; bottle.add(cork);
+
+      /* cream label with real text, drawn on a canvas */
+      var lc = document.createElement("canvas"); lc.width = 1024; lc.height = 512;
+      var g = lc.getContext("2d");
+      g.fillStyle = "#F3ECDC"; g.fillRect(0,0,1024,512);
+      g.strokeStyle = "#0C3B2E"; g.lineWidth = 6; g.strokeRect(28,28,968,456);
+      g.fillStyle = "#0C3B2E"; g.textAlign = "center";
+      g.font = "600 148px Georgia, 'Times New Roman', serif";
+      g.fillText("OLIVA", 512, 232);
+      g.font = "46px Georgia, serif"; g.fillText("FIRST COLD PRESS", 512, 332);
+      g.font = "italic 38px Georgia, serif"; g.fillStyle = "#7A5A28";
+      g.fillText("Estate · Puglia · 500 ml", 512, 408);
+      var labelTex = new THREE.CanvasTexture(lc);
+      labelTex.anisotropy = 4;
+      var label = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.876, 0.9, 0.98, 48, 1, true, -1.18, 2.36),
+        new THREE.MeshStandardMaterial({ map: labelTex, roughness: 0.85, side: THREE.DoubleSide })
+      );
+      label.position.y = -0.18; bottle.add(label);
+
+      bottle.position.y = -0.72;
+      scene.add(bottle);
+
+      function resize(){
+        var w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w/h; camera.updateProjectionMatrix();
+      }
+      resize(); window.addEventListener("resize", resize);
+
+      var inView = true;
+      if ("IntersectionObserver" in window){
+        new IntersectionObserver(function(en){ inView = en[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
+      }
+      function frame(t){
+        if (inView){
+          bottle.rotation.y = spin.rot + (reduce ? 0 : Math.sin(t*0.0006)*0.05);
+          bottle.rotation.z = reduce ? 0 : Math.sin(t*0.00045)*0.018;
+          bottle.position.y = -0.72 + (reduce ? 0 : Math.sin(t*0.0008)*0.035);
+          renderer.render(scene, camera);
+        }
+        if (!reduce) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    } catch(e) {
+      canvas.style.display = "none";
+    }
+  })();
+
+  if (!hasGsap || reduce) return; /* static, fully visible page */
+
+  /* ---------- 1 · HERO curtain (pinned scrub) ---------- */
+  gsap.set(".hero .rl-in", { yPercent: 112 });
+  gsap.set(".hero-sub, .hero .pill", { opacity: 0, y: 26 });
+  var heroTl = gsap.timeline({
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "+=115%", scrub: 0.6, pin: true, anticipatePin: 1 }
+  });
+  heroTl
+    .fromTo(".curtain-l", { x: "0%" }, { x: "-104%", ease: "power2.inOut", duration: 1 }, 0)
+    .fromTo(".curtain-r", { x: "0%" }, { x: "104%",  ease: "power2.inOut", duration: 1 }, 0)
+    .to(".hero .rl-in", { yPercent: 0, ease: "power3.out", duration: 0.55, stagger: 0.09 }, 0.18)
+    .to(".hero-sub", { opacity: 1, y: 0, ease: "power2.out", duration: 0.3 }, 0.62)
+    .to(".hero .pill", { opacity: 1, y: 0, ease: "power2.out", duration: 0.3 }, 0.72)
+    .to(".hero-hint", { opacity: 0, duration: 0.25 }, 0.1)
+    .to(".hero-inner", { scale: 0.965, ease: "none", duration: 1 }, 0);
+
+  /* ---------- generic rises ---------- */
+  gsap.utils.toArray("[data-rise]").forEach(function(el){
+    gsap.fromTo(el, { y: 46, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.05, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 86%" } });
+  });
+
+  /* ---------- parallax plates ---------- */
+  gsap.utils.toArray("[data-parallax]").forEach(function(img){
+    gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: "none",
+      scrollTrigger: { trigger: img.closest("section"), start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  /* ---------- 2 · GROVE falling olives (scrub) ---------- */
+  if (olives.length){
+    gsap.set(olives, { y: -30, opacity: 0 });
+    gsap.to(olives, {
+      y: function(i){ return 150 + i*44; },
+      x: function(i){ return (i%2 ? -26 : 30); },
+      rotation: function(i){ return i*40; },
+      opacity: 1, ease: "none", stagger: 0.06,
+      scrollTrigger: { trigger: ".grove", start: "top 75%", end: "bottom 55%", scrub: 0.8 }
+    });
+  }
+
+  /* ---------- 3 · SPLIT / WIPE (pinned scrub) ---------- */
+  var splitTl = gsap.timeline({
+    scrollTrigger: { trigger: ".split", start: "top top", end: "+=140%", scrub: 0.6, pin: true, anticipatePin: 1 }
+  });
+  splitTl
+    .to({}, { duration: 0.3 })
+    .to(".wipe", { scaleX: 1, ease: "power2.inOut", duration: 0.7 }, "open")
+    .to(".half-l", { xPercent: -112, filter: "blur(4px)", ease: "power2.inOut", duration: 0.7 }, "open")
+    .to(".half-r", { xPercent: 112,  filter: "blur(4px)", ease: "power2.inOut", duration: 0.7 }, "open")
+    .fromTo(".wipe p", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3 }, "open+=0.42")
+    .to({}, { duration: 0.25 });
+
+  /* ---------- 4 · ONE ROOF timeline grows ---------- */
+  gsap.fromTo(".t-line", { scaleY: 0 }, { scaleY: 1, ease: "none",
+    scrollTrigger: { trigger: ".roof", start: "top 70%", end: "bottom 80%", scrub: 0.6 } });
+  gsap.fromTo(".sun", { scale: 0.82, opacity: 0.35 }, { scale: 1, opacity: 0.95, ease: "none",
+    scrollTrigger: { trigger: ".roof", start: "top bottom", end: "bottom top", scrub: true } });
+
+  /* ---------- 6 · BOTTLE rotation tied to scroll ---------- */
+  gsap.to(spin, { rot: -0.55 + Math.PI*2, ease: "none",
+    scrollTrigger: { trigger: ".bottle-sec", start: "top bottom", end: "bottom top", scrub: 0.5 } });
+
+  /* ---------- 7 · HARVEST falling leaves (scrub) ---------- */
+  if (leaves.length){
+    gsap.set(leaves, { y: -50, opacity: 0 });
+    gsap.to(leaves, {
+      y: function(){ return window.innerHeight * 0.92; },
+      x: function(i){ return (i%2 ? 60 : -70); },
+      rotation: function(i){ return 160 + i*35; },
+      opacity: 0.9, ease: "none", stagger: 0.05,
+      scrollTrigger: { trigger: ".harvest", start: "top 85%", end: "bottom 30%", scrub: 0.8 }
+    });
+  }
+})();
+</script>
+</body>
+</html>
