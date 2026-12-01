@@ -63,8 +63,8 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 .rl-ghost{display:block;position:absolute;left:0;top:0;width:100%;opacity:0;will-change:transform;pointer-events:none}
 .grade-img{filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97) blur(var(--vblur))}
 .full-img{position:absolute;inset:0;overflow:hidden}
-/* the orchard's camera plate is oversized, so the scrubbed settle
-   (scale 1.28→1.0, yPercent −8→8) never exposes an edge */
+/* the orchard's camera plate is oversized, so the scrubbed pull-back
+   (foliage macro scale 3.4 → 1.03) never exposes an edge */
 .tree .full-img{inset:-12%}
 .full-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,19,48,.30),rgba(13,19,48,0) 38%,rgba(13,19,48,.16) 62%,rgba(13,19,48,.64));pointer-events:none}
@@ -98,14 +98,8 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 .hero-sub{color:rgba(244,237,222,.85);margin-bottom:2.4rem}
 .hero-kick,.hero-sub,.hero-cta{will-change:transform,filter}
 .fold-band{position:absolute;top:-12%;height:124%;width:36vw;left:0;z-index:7;opacity:0;pointer-events:none;
-  transform:rotate(-14deg);will-change:transform;
-  background:linear-gradient(100deg,transparent,rgba(244,237,222,.88) 42%,rgba(239,229,206,.96) 55%,transparent)}
-.tree-clone{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none;overflow:hidden;will-change:transform;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%);
-  mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%)}
-.tree-clone img{width:100%;height:100%;object-fit:cover;
-  filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97) blur(var(--vblur))}
-.clone-tint{position:absolute;inset:0;background:var(--indigo);opacity:.55}
+  transform:rotate(-14deg);will-change:transform,width;
+  background:linear-gradient(100deg,transparent,rgba(244,237,222,.9) 12%,rgba(239,229,206,.97) 50%,rgba(244,237,222,.9) 88%,transparent)}
 .hero-hint{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:9;
   font:800 .6rem var(--sans);letter-spacing:.4em;color:rgba(244,237,222,.55);white-space:nowrap}
 
@@ -144,10 +138,10 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 .spark{position:absolute;z-index:3;width:22px;height:22px;transform:scale(0);pointer-events:none;will-change:transform,opacity}
 .spark.s1{left:49%;top:36%}
 .spark.s2{left:55.5%;top:57%;width:14px;height:14px}
-.wipe-panel{position:absolute;inset:0;z-index:4;visibility:hidden;
+.wipe-panel{position:absolute;inset:0;z-index:7;visibility:hidden;
   background:linear-gradient(160deg,var(--indigo),var(--indigo-deep));
   display:flex;align-items:center;justify-content:center;will-change:clip-path}
-.wipe-panel p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,4.4vw,3.2rem);
+.wipe-panel p{position:relative;z-index:2;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,4.4vw,3.2rem);
   line-height:1.15;color:var(--cream);opacity:0;padding:0 1rem;text-align:center}
 .dband{position:absolute;z-index:6;pointer-events:none;opacity:0;background-repeat:repeat}
 .dband-l{top:var(--inT);height:calc(100% - var(--inT) - var(--inB));width:var(--dbw);left:calc(var(--inL) - var(--dbw));background-repeat:repeat-y;background-size:90px 100%}
@@ -201,17 +195,17 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
   background-size:36px 36px}
 
 /* ---------- 6 · GOLDEN PEAR — real env light, scroll orbit ---------- */
-.pear-sec{min-height:100vh;background-color:var(--cream);color:var(--indigo);overflow:hidden;
+.pear-sec{height:100vh;min-height:100vh;background-color:var(--cream);color:var(--indigo);overflow:hidden;
   background-image:linear-gradient(rgba(122,90,40,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(122,90,40,.13) 1px,transparent 1px);
   background-size:36px 36px;display:flex;align-items:flex-start}
 .pear-layout{position:relative;z-index:2;width:100%;max-width:1240px;margin:4rem auto 0;
-  padding:3rem clamp(1.2rem,6vw,4rem) 6.5rem;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+  padding:2.5rem clamp(1.2rem,6vw,4rem) 2.5rem;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
 .stage{position:relative;display:flex;justify-content:center;will-change:transform}
 .bp-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);border:1.5px dashed rgba(122,90,40,.42);border-radius:50%;pointer-events:none}
 .bp-circle.c1{width:min(30vw,380px);aspect-ratio:1;animation:bpSpin 46s linear infinite}
 .bp-circle.c2{width:min(21vw,264px);aspect-ratio:1;border-style:solid;border-color:rgba(122,90,40,.25);animation:bpSpin 32s linear infinite reverse}
 @keyframes bpSpin{from{transform:translate(-50%,-54%) rotate(0deg)}to{transform:translate(-50%,-54%) rotate(360deg)}}
-#pearCanvas{width:min(74vw,520px);height:min(66vh,600px);display:block}
+#pearCanvas{width:min(74vw,520px);height:min(56vh,540px);display:block}
 .stage-shadow{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);width:46%;height:26px;border-radius:50%;
   background:radial-gradient(closest-side,rgba(38,52,138,.32),transparent);filter:blur(4px)}
 .pear-copy h2{font-size:clamp(2.6rem,5.6vw,4.8rem);margin:1.1rem 0 1.4rem}
@@ -321,10 +315,6 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     <a class="pill hero-cta" href="#pear">START A PROJECT <span class="arr">→</span></a>
   </div>
   <div class="fold-band" aria-hidden="true"></div>
-  <div class="tree-clone" aria-hidden="true">
-    <img src="https://images.pexels.com/photos/29430323/pexels-photo-29430323.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="">
-    <div class="clone-tint"></div>
-  </div>
   <div class="hero-hint">SCROLL — INTO THE ORCHARD</div>
 </section>
 
@@ -826,20 +816,15 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     /* zoom THROUGH the fold — begins while the curtain is still finishing its
        last travel, so there is no fully-shut dead hold */
     .to(".hero-zoom", { scale: 5.4, transformOrigin: "68% 42%", ease: "expo.inOut", duration: 2.6 }, 2.4)
-    .to(".hero-zoom", { opacity: 0, duration: 0.8, ease: "power1.in" }, 4.55)
-    .fromTo(".fold-band", { x: "-40vw", opacity: 0 }, { x: "55vw", opacity: 0.85, duration: 0.9, ease: "power2.in" }, 2.95)
-    .to(".fold-band", { x: "130vw", opacity: 0, duration: 0.8, ease: "power2.out" }, 3.75)
-    .fromTo(".tree-clone", { opacity: 0, scale: 3.4, transformOrigin: "66% 38%" },
-      { opacity: 1, duration: 0.7, ease: "power1.out" }, 3.45)
-    .to(".tree-clone", { scale: 1.22, yPercent: -6, xPercent: -1.5, ease: "expo.inOut", duration: 1.9 }, 3.45)
-    .to(".clone-tint", { opacity: 0, duration: 1.1, ease: "power1.inOut" }, 3.95)
-    /* MATCHED-FRAME HANDOFF: the clone ENDS at exactly scale 1.22 /
-       yPercent -6 / xPercent -1.5 — the values the tree section's own
-       photo STARTS from in treeTl (same transform origin) — so when the
-       tree pin takes over, the frames are pixel-aligned and there is no
-       hard edge to see. The clone does NOT fade here; it fades across
-       the first 0.6 units of the TREE pin, while the aligned frames
-       overlap (see treeTl). Its feathered bottom mask stays as backup. */
+    /* the fold sweeps across the dive… */
+    .fromTo(".fold-band", { x: "-45vw", opacity: 0 }, { x: "30vw", opacity: 0.85, duration: 0.9, ease: "power2.in" }, 2.95)
+    /* …and then BECOMES the last hero frame: the band widens until its cream
+       core covers the whole screen, and the zoomed stage fades out behind
+       it. There is no clone and no handoff any more — the tree section's
+       OWN photo performs the entire orchard move inside treeTl, opening
+       on a foliage macro and pulling back */
+    .to(".fold-band", { x: "-30vw", width: "160vw", opacity: 1, duration: 1.2, ease: "expo.inOut" }, 3.9)
+    .to(".hero-zoom", { opacity: 0, duration: 0.6, ease: "power1.in" }, 4.8)
     .to({}, { duration: 0.2 });
 
   /* ================= 2 · TREE — camera settles; the pick rises on a faster track ================= */
@@ -847,29 +832,39 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     scrollTrigger: { trigger: ".tree", start: "top top", end: "+=120%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   treeTl
-    /* MATCHED-FRAME HANDOFF + a camera that NEVER rests: the photo starts
-       at exactly the hero clone's end framing (scale 1.22 / yPercent -6 /
-       xPercent -1.5, same transform origin "66% 38%"), so the takeover is
-       a matched cut; the clone fades away across the first 0.6 units of
-       this pin while the two pixel-aligned frames overlap. Underneath,
-       the photo settles and pans and the shade breathes for the entire 7
-       units, so no scroll stretch can land on a frozen frame */
-    .to(".tree-clone", { opacity: 0, duration: 0.6, ease: "power1.inOut" }, 0)
-    .fromTo(".tree .full-img img", { scale: 1.22, yPercent: -6, xPercent: -1.5, transformOrigin: "66% 38%" },
-      { scale: 1.0, yPercent: 8, xPercent: 2, ease: "none", duration: 7 }, 0)
+    /* ONE PHOTO, ONE ELEMENT — no clone, no handoff, so no seam can exist:
+       the section's own photo performs the whole orchard move internally.
+       It opens on a foliage macro (scale 3.4, origin low in the leafy rows,
+       indigo-tinted) and pulls back to the wide shot as the tint clears;
+       underneath, the shade breathes for the entire 7 units, so no scroll
+       stretch can land on a frozen frame */
+    .fromTo(".tree .full-img img",
+      { scale: 3.4, yPercent: 0, xPercent: 0, transformOrigin: "30% 70%",
+        filter: "sepia(.24) saturate(.55) contrast(1.03) brightness(.8) hue-rotate(16deg) blur(var(--vblur))" },
+      { scale: 1.03, yPercent: 3, xPercent: 1, transformOrigin: "30% 70%",
+        filter: "sepia(.24) saturate(.86) contrast(1.05) brightness(.97) hue-rotate(0deg) blur(var(--vblur))",
+        ease: "none", duration: 7 }, 0)
     .fromTo(".tree .shade", { opacity: 0.8 }, { opacity: 1, ease: "none", duration: 7 }, 0)
-    /* the heading starts entering WITH the photo's first settle — inside
-       the first 15% of the pin; copy and card arrive DURING the drift */
-    .fromTo(".tree-copy .rl-in", { yPercent: 110 },
-      { yPercent: 0, stagger: 0.12, ease: "expo.out", duration: 1.3 }, 0.3)
+    /* the pick rises on a faster track, DURING the pull-back */
     .fromTo(".pick-card", { y: "42vh", opacity: 0, rotate: 2 },
       { y: 0, opacity: 1, rotate: -2, ease: "power1.out", duration: 2.6 }, 0.6)
-    .fromTo(".tree-copy .kick, .tree-copy .sub", { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, stagger: 0.15, duration: 1.1 }, 2.3)
     /* late parallax drift — card and copy keep travelling on their own tracks
        until the very last frame of the pin */
     .to(".pick-card", { y: -38, rotate: -3.2, ease: "none", duration: 3.6 }, 3.4)
     .to(".tree-copy", { yPercent: -5, ease: "none", duration: 3.6 }, 3.4);
+
+  /* the orchard heading + copy enter ON APPROACH, not inside the pin: a
+     pinned timeline's fromTo states render immediately, so the heading sat
+     hidden for the whole unpinned approach (six photo-only scroll steps).
+     This non-pinned trigger fires while the copy is still below the fold
+     line and reverses on the way back up */
+  gsap.timeline({
+    scrollTrigger: { trigger: ".tree", start: "top 82%", toggleActions: "play none none reverse" }
+  })
+    .fromTo(".tree-copy .rl-in", { yPercent: 110 },
+      { yPercent: 0, stagger: 0.12, ease: "expo.out", duration: 0.9, immediateRender: false })
+    .fromTo(".tree-copy .kick, .tree-copy .sub", { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, stagger: 0.15, duration: 0.7, immediateRender: false }, 0.2);
 
   /* ================= 3+4 · SPLIT → WIPE — ghost in, parting, the panel is born ================= */
   var splitSec = document.querySelector(".split");
@@ -889,10 +884,11 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     scrollTrigger: { trigger: ".split", start: "top top", end: "+=230%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   splitTl
-    /* cross-dissolve WITH GHOSTING — scale mismatch makes the double contour.
+    /* a BLINK of ghosting on entry — a 0.3-unit cross-dissolve peaking at
+       .35 opacity, gone before it can read as a lingering overlay.
        The photo sits CLEAN through this: no panel anywhere on it yet. */
-    .fromTo(".ghost", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.99, duration: 1.1, ease: "power1.inOut" }, 0)
-    .fromTo(".split-in", { opacity: 0.3, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power1.inOut" }, 0)
+    .fromTo(".ghost", { opacity: 0.35, scale: 1 }, { opacity: 0, scale: 0.99, duration: 0.3, ease: "power1.inOut" }, 0)
+    .fromTo(".split-in", { opacity: 0.3, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power1.inOut" }, 0)
     /* the golden seam wakes as the parting begins */
     .fromTo(".under-core", { scale: 1.35, opacity: 0.3 }, { scale: 1.18, opacity: 0.8, duration: 1.6, ease: "power1.inOut" }, 0.9)
     /* the parting — right half travels, left stays anchored, soft stop, sparkles */
@@ -910,8 +906,11 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
        zero-area point at the gap's centre, dithered from its first pixel */
     .to(wipeProxy, { t: 44.5, r: 38, b: 34.5, l: 38, duration: 0.8, ease: "power1.in", onUpdate: applyWipe }, 2.9)
     .to(".dband", { opacity: 1, duration: 0.3 }, 3.0)
-    /* the bloom — and the halves are SHOVED off-screen with streak blur */
-    .to(wipeProxy, { t: 0, r: 0, b: 0, l: 0, duration: 1.8, ease: "expo.out", onUpdate: applyWipe }, 3.7)
+    /* the bloom — power2.inOut, so the expansion stays VISIBLE across its
+       whole duration (expo.out spent its area in the first instants and
+       left a flat-blue pause behind it) — and the halves are SHOVED
+       off-screen with streak blur */
+    .to(wipeProxy, { t: 0, r: 0, b: 0, l: 0, duration: 1.8, ease: "power2.inOut", onUpdate: applyWipe }, 3.7)
     .fromTo(".half-l", { filter: "blur(0px)" },
       { xPercent: -175, filter: "blur(8px)", scaleX: 1.07, ease: "power2.in", duration: 1.6 }, 3.8)
     .fromTo(".half-r", { filter: "blur(0px)" },
@@ -919,9 +918,12 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     /* the heading LEAVES as the bloom starts — faded and drifted away before
        the panel's streaky top edge can reach and slice across it */
     .to(".split-head", { y: -34, opacity: 0, duration: 0.6, ease: "power2.in" }, 3.35)
-    /* the outro starts rising at 65% of the bloom (3.7 + 0.65×1.8 ≈ 4.87) —
-       it is visibly rising while the panel is still expanding, never after a hold */
-    .fromTo(".wipe-panel p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 4.87)
+    /* the outro starts rising at 55% of the bloom (3.7 + 0.55×1.8 ≈ 4.69),
+       full cream from its first frame (CSS color) and stacked above the
+       panel and its dither bands (.wipe-panel z-index 7 > .dband 6) — it
+       is visibly rising while the panel is still expanding, never after
+       a flat-blue pause */
+    .fromTo(".wipe-panel p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" }, 4.69)
     .to(".dband", { opacity: 0, duration: 0.5 }, 5.7)
     /* no dead tail — the cloud section starts entering right behind this */
     .to({}, { duration: 0.15 });
@@ -940,6 +942,9 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     scrollTrigger: { trigger: ".cloud-sec", start: "top top", end: "+=260%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   cloudTl
+    /* scrubbing back above this section restores the plain header; the
+       on-cream switch is set at the flash's start position, below */
+    .set("header.chrome", { className: "chrome" }, 0)
     /* clouds: scrubbed drift + slow growth on the WRAPPERS here — GSAP only
        ever touches the wrappers. The dots are painted by .cloud-in's own
        background-image and crawl via a CSS background-position animation
@@ -967,10 +972,14 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     /* pass-through toward the parchment room (simplified zoom + cream resolve) */
     .to(".cloud-zoom", { scale: 1.14, transformOrigin: "30% 78%", ease: "expo.in", duration: 1.0 }, 9.2)
     /* the flash IS blueprint paper (cream + the pear section's own 36px
-       grid, see .cream-flash CSS), and it completes EXACTLY at the pin's
-       end (9.6 + 0.9 = 10.5, the timeline's full length) — there is no
-       tail time after it */
-    .to(".cream-flash", { opacity: 1, duration: 0.9, ease: "power1.in" }, 9.6);
+       grid, see .cream-flash CSS). It is SHORT now (0.45) so the
+       ghost-through phase is a brief resolve, and it still completes
+       EXACTLY at the pin's end (10.05 + 0.45 = 10.5, the timeline's full
+       length) — there is no tail time after it. The header turns indigo
+       the moment the flash starts, not when the pear section's own
+       trigger eventually notices the cream */
+    .set("header.chrome", { className: "chrome on-cream" }, 10.05)
+    .to(".cream-flash", { opacity: 1, duration: 0.45, ease: "power1.in" }, 10.05);
 
   /* clouds AUTOPLAY — WHICH ELEMENT PAINTS THE DOTS: .cloud-in. Its
      background-image IS the halftone dot grid (radial-gradient dots, 15px),
@@ -998,9 +1007,10 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
      hid this copy behind a separate entrance ScrollTrigger; it fired
      roughly two viewports late and left a cream void. That mechanism is
      deleted here, not retimed.) */
-  /* the fixed header turns indigo while the cream section is in view */
+  /* the fixed header turns indigo while the cream section is in view —
+     backup to cloudTl's own set at the flash; fires as the section arrives */
   ScrollTrigger.create({
-    trigger: ".pear-sec", start: "top 60%", end: "bottom 40%",
+    trigger: ".pear-sec", start: "top 95%", end: "bottom 40%",
     toggleClass: { targets: "header.chrome", className: "on-cream" }
   });
   /* the pin: the stage grows/settles from its small, low first-frame state
@@ -1027,11 +1037,8 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
   finaleTl
     .fromTo(".pruning-img img", { scale: 1.18, yPercent: -4 },
       { scale: 1.05, yPercent: 4, ease: "none", duration: 8.2 }, 0)
-    /* section V copy lands with its photo — inside the first scroll step */
-    .fromTo(".pruning-copy .rl-in", { yPercent: 110 },
-      { yPercent: 0, stagger: 0.1, ease: "expo.out", duration: 1.0 }, 0.1)
-    .fromTo(".pruning-copy .kick, .pruning-copy .sub", { opacity: 0, y: 22 },
-      { opacity: 1, y: 0, stagger: 0.12, duration: 0.9 }, 0.7)
+    /* (the pruning copy is NOT in this pinned timeline — it enters on
+       approach, below, so it is never hidden during the approach) */
     /* the rise — dithered top edge, ghosting through it; completes well
        before the pin ends so the closing FULLY covers the pruning stage */
     .to(riseProxy, { t: 0, duration: 3.0, ease: "expo.inOut", onUpdate: applyRise }, 2.4)
@@ -1052,6 +1059,17 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     /* safety: the rise is forced fully home before the pin releases */
     .to(riseProxy, { t: 0, duration: 0.01, onUpdate: applyRise }, 8.0)
     .to({}, { duration: 0.2 });
+
+  /* the pruning copy enters ON APPROACH (same mechanism as the orchard
+     heading): out of the pinned timeline, whose immediate-rendered states
+     kept it hidden while the section was still scrolling in */
+  gsap.timeline({
+    scrollTrigger: { trigger: ".finale", start: "top 82%", toggleActions: "play none none reverse" }
+  })
+    .fromTo(".pruning-copy .rl-in", { yPercent: 110 },
+      { yPercent: 0, stagger: 0.1, ease: "expo.out", duration: 0.9, immediateRender: false })
+    .fromTo(".pruning-copy .kick, .pruning-copy .sub", { opacity: 0, y: 22 },
+      { opacity: 1, y: 0, stagger: 0.12, duration: 0.7, immediateRender: false }, 0.2);
 
   if (htBase) htBase.addEventListener("load", function(){ ScrollTrigger.refresh(); });
   window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
