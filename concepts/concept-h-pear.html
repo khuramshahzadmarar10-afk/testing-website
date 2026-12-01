@@ -33,19 +33,26 @@ section{position:relative}
 
 /* ---------- chrome (almost none) ---------- */
 .chrome{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;
-  padding:1.15rem clamp(1.1rem,3.5vw,2.6rem);pointer-events:none}
-.brand{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.01em;color:var(--cream);
-  mix-blend-mode:difference;pointer-events:auto;display:flex;align-items:center;gap:.45rem}
-.brand .drop{width:.52em;height:.72em;flex:none;background:var(--gold);
-  border-radius:62% 38% 55% 45%/52% 52% 48% 48%;transform:rotate(14deg)}
-.menu-pill{pointer-events:auto;background:#05070F;color:var(--cream);border:0;border-radius:999px;cursor:pointer;
+  padding:1.15rem clamp(1.1rem,3.5vw,2.6rem);pointer-events:none;mix-blend-mode:difference}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.01em;color:#fff;
+  pointer-events:auto;display:flex;align-items:center;gap:.45rem}
+.brand .drop-space{width:.52em;height:.72em;flex:none;visibility:hidden}
+.menu-pill{pointer-events:auto;background:#05070F;color:#fff;border:0;border-radius:999px;cursor:pointer;
   font:800 .68rem var(--sans);letter-spacing:.3em;padding:.72rem 1.25rem .72rem 1.5rem}
-/* header turns indigo over light backgrounds — driven by the painted-
-   truth sampler in the script (data-theme), never by scroll position:
-   the nash. logo must never sit cream-on-cream */
-header.on-cream .brand{color:var(--indigo)}
-header.on-cream .drop{background:var(--indigo)}
-header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
+/* header contrast is physics, not state: the chrome is white and blends
+   with difference, so over cream it renders near-black navy and over
+   indigo pale gold — readable on every background in every frame, with
+   no script deciding anything. The blend must live on the fixed header
+   itself: a blend on a child is confined inside the header's own group
+   and never sees the page (verified in-browser). The gold droplet is
+   the one element that must NOT blend, so it lives outside the header
+   as .drop-fixed, pinned to the exact spot the in-brand .drop-space
+   placeholder reserves for it (same left offset as the header padding;
+   top = header padding + half the brand line box minus half its own
+   height, i.e. centred on the wordmark exactly as before). */
+.drop-fixed{position:fixed;z-index:61;pointer-events:none;width:.78rem;height:1.08rem;
+  left:clamp(1.1rem,3.5vw,2.6rem);top:calc(1.15rem + (1.5rem * 1.55 - 1.08rem) / 2);
+  background:var(--gold);border-radius:62% 38% 55% 45%/52% 52% 48% 48%;transform:rotate(14deg)}
 
 /* ---------- shared ---------- */
 .h-serif{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.02}
@@ -294,12 +301,13 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 <div class="grain" aria-hidden="true"></div>
 
 <header class="chrome">
-  <div class="brand"><span class="drop" aria-hidden="true"></span>nash.</div>
+  <div class="brand"><span class="drop-space" aria-hidden="true"></span>nash.</div>
   <button class="menu-pill" type="button">MENU</button>
 </header>
+<span class="drop-fixed" aria-hidden="true"></span>
 
 <!-- 1 · HERO — composed; scroll drags the curtain shut, then dives through it -->
-<section class="hero" id="hero" data-theme="dark">
+<section class="hero" id="hero">
   <div class="hero-zoom">
     <div class="hero-bg"></div>
     <div class="hero-ledge" aria-hidden="true"></div>
@@ -314,12 +322,12 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     <p class="sub light hero-sub">Nash is a small studio with orchard manners: we plant brands, tend them by hand, and pick only what is ripe.</p>
     <a class="pill hero-cta" href="#pear">START A PROJECT <span class="arr">→</span></a>
   </div>
-  <div class="fold-band" aria-hidden="true" data-theme="light"></div>
+  <div class="fold-band" aria-hidden="true"></div>
   <div class="hero-hint">SCROLL — INTO THE ORCHARD</div>
 </section>
 
 <!-- 2 · TREE — the orchard, and the pick -->
-<section class="tree" id="tree" data-theme="dark">
+<section class="tree" id="tree">
   <div class="full-img"><img class="grade-img" src="https://images.pexels.com/photos/29430323/pexels-photo-29430323.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Orchard rows and vineyards on rolling hills at dusk, a hilltop village above"></div>
   <div class="shade"></div>
   <div class="tree-shimmer" aria-hidden="true"></div>
@@ -338,7 +346,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 </section>
 
 <!-- 3 · SPLIT + 4 · WIPE — the panel is born inside the parting fruit -->
-<section class="split" id="split" data-theme="light">
+<section class="split" id="split">
   <div class="split-in">
     <div class="split-head">
       <p class="kick dark">II — The Fruit</p>
@@ -353,8 +361,8 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
       <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#FFF3C4"/></svg>
     </div>
   </div>
-  <div class="wipe-clip" data-theme="dark">
-    <div class="wipe-panel" data-theme="dark"><p>Nothing sprayed on.<br>Nothing faked ripe.</p></div>
+  <div class="wipe-clip">
+    <div class="wipe-panel"><p>Nothing sprayed on.<br>Nothing faked ripe.</p></div>
     <div class="dband dband-l" aria-hidden="true"></div>
     <div class="dband dband-r" aria-hidden="true"></div>
     <div class="dband dband-t" aria-hidden="true"></div>
@@ -363,7 +371,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 </section>
 
 <!-- 5 · CLOUD — one sky, one ruler, and a pear that completes itself -->
-<section class="cloud-sec" id="cloud" data-theme="dark">
+<section class="cloud-sec" id="cloud">
   <div class="cloud-zoom">
     <div class="cloud c1" data-rate="0.6" aria-hidden="true"><div class="cloud-in"></div></div>
     <div class="cloud c2" data-rate="1" aria-hidden="true"><div class="cloud-in"></div></div>
@@ -400,11 +408,11 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
       <p class="ht-cap">First drawn in dots. Then made of light.</p>
     </div>
   </div>
-  <div class="cream-flash" aria-hidden="true" data-theme="light"></div>
+  <div class="cream-flash" aria-hidden="true"></div>
 </section>
 
 <!-- 6 · GOLDEN PEAR — blueprint room, real env light, scroll orbit -->
-<section class="pear-sec" id="pear" data-theme="light">
+<section class="pear-sec" id="pear">
   <div class="pear-layout">
     <div class="stage">
       <div class="bp-circle c1"></div>
@@ -424,7 +432,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
 </section>
 
 <!-- 7+8 · FINALE — pruning stage; the closing rises over it on a dithered edge -->
-<section class="finale" id="finale" data-theme="dark">
+<section class="finale" id="finale">
   <div class="fin-layer pruning-layer">
     <div class="pruning-grid">
       <div class="pruning-copy">
@@ -439,7 +447,7 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
       <div class="leaves" aria-hidden="true"></div>
     </div>
   </div>
-  <div class="fin-layer closing-layer" data-theme="dark">
+  <div class="fin-layer closing-layer">
     <p class="kick light">VI — The Harvest</p>
     <h2 class="h-serif close-h" style="margin-top:1.1rem">
       <span class="rl"><span class="rl-in">We say no</span></span>
@@ -735,55 +743,6 @@ header.on-cream .menu-pill{border-color:rgba(38,52,138,.4);color:var(--indigo)}
     rootEl.style.setProperty("--vblur", vbCur.toFixed(2) + "px");
   });
 
-  /* ================= header theme — sampled from what is ACTUALLY painted
-     behind the fixed header =================
-     Every earlier mechanism guessed from scroll position (per-section
-     class triggers, .set calls inside pinned timelines) and flipped the
-     logo to white too early twice: pin-spacers move trigger points away
-     from the background they describe. So triggers no longer decide this
-     at all. On every frame the sampler asks the compositor what is
-     really painted at the wordmark's own centre — the logo sits
-     top-left, and at section boundaries the strip under it is not the
-     strip at screen centre — and walks up from that element to the nearest data-theme
-     ancestor — sections and screen-covering layers declare their own
-     theme, so the fold band, the blooming wipe panel and the closing
-     layer are all read as their true painted selves, pins or no pins.
-     The two full-screen veils (fold band, cream flash) are
-     pointer-events:none and therefore invisible to hit-testing; their
-     painted state is sampled directly (rect coverage + opacity). */
-  var headerEl = document.querySelector("header.chrome");
-  var brandEl = headerEl ? headerEl.querySelector(".brand") : null;
-  var foldBandEl = document.querySelector(".fold-band");
-  var flashEl = document.querySelector(".cream-flash");
-  function layerCovers(el, x, y, minOp){
-    if (!el) return false;
-    if (parseFloat(window.getComputedStyle(el).opacity) < minOp) return false;
-    var r = el.getBoundingClientRect();
-    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-  }
-  function sampleHeaderTheme(){
-    if (!headerEl || !brandEl) return;
-    var br = brandEl.getBoundingClientRect();
-    var x = br.left + br.width / 2;
-    var y = br.top + br.height / 2;
-    var theme = null;
-    if (layerCovers(foldBandEl, x, y, 0.5)) theme = "light";
-    else if (layerCovers(flashEl, x, y, 0.4)) theme = "light";
-    else {
-      /* the header itself must not intercept the hit test at its own centre */
-      headerEl.style.pointerEvents = "none";
-      var el = document.elementFromPoint(x, y);
-      headerEl.style.pointerEvents = "";
-      while (el && el !== document.body && el !== document.documentElement){
-        if (el.hasAttribute && el.hasAttribute("data-theme")){ theme = el.getAttribute("data-theme"); break; }
-        el = el.parentElement;
-      }
-    }
-    if (theme === "light") headerEl.classList.add("on-cream");
-    else if (theme === "dark") headerEl.classList.remove("on-cream");
-    /* nothing resolved — leave the current state untouched */
-  }
-  gsap.ticker.add(sampleHeaderTheme);
 
   /* ================= dither tiles — the noise-dissolve material (canvas speckle) ================= */
   function ditherTile(w, h, axis, flip, rgb){
