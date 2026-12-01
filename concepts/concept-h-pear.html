@@ -58,6 +58,9 @@ section{position:relative}
 .rl-ghost{display:block;position:absolute;left:0;top:0;width:100%;opacity:0;will-change:transform;pointer-events:none}
 .grade-img{filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97) blur(var(--vblur))}
 .full-img{position:absolute;inset:0;overflow:hidden}
+/* the orchard's camera plate is oversized, so the scrubbed settle
+   (scale 1.28→1.0, yPercent −8→8) never exposes an edge */
+.tree .full-img{inset:-12%}
 .full-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,19,48,.30),rgba(13,19,48,0) 38%,rgba(13,19,48,.16) 62%,rgba(13,19,48,.64));pointer-events:none}
 
@@ -92,7 +95,9 @@ section{position:relative}
 .fold-band{position:absolute;top:-12%;height:124%;width:36vw;left:0;z-index:7;opacity:0;pointer-events:none;
   transform:rotate(-14deg);will-change:transform;
   background:linear-gradient(100deg,transparent,rgba(244,237,222,.88) 42%,rgba(239,229,206,.96) 55%,transparent)}
-.tree-clone{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none;overflow:hidden;will-change:transform}
+.tree-clone{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none;overflow:hidden;will-change:transform;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%)}
 .tree-clone img{width:100%;height:100%;object-fit:cover;
   filter:sepia(.24) saturate(.86) contrast(1.05) brightness(.97) blur(var(--vblur))}
 .clone-tint{position:absolute;inset:0;background:var(--indigo);opacity:.55}
@@ -101,15 +106,15 @@ section{position:relative}
 
 /* ---------- 2 · TREE — scrubbed camera, living canopy ---------- */
 .tree{min-height:100vh;overflow:hidden}
-.tree-sil{position:absolute;inset:-22%;z-index:1;pointer-events:none;opacity:.55;will-change:transform;
+.tree-sil{position:absolute;inset:-22%;z-index:1;pointer-events:none;opacity:.8;will-change:transform;
   filter:blur(26px);
   background:
-    radial-gradient(38% 30% at 6% 0%,rgba(6,14,8,.95) 30%,transparent 70%),
-    radial-gradient(30% 42% at 0% 34%,rgba(6,14,8,.9) 25%,transparent 70%),
-    radial-gradient(36% 30% at 96% 4%,rgba(6,14,8,.95) 30%,transparent 70%),
-    radial-gradient(30% 44% at 102% 40%,rgba(6,14,8,.85) 25%,transparent 70%),
-    radial-gradient(44% 26% at 12% 104%,rgba(6,14,8,.95) 30%,transparent 70%),
-    radial-gradient(44% 26% at 88% 106%,rgba(6,14,8,.95) 30%,transparent 70%)}
+    radial-gradient(38% 30% at 6% 0%,rgba(4,20,12,.95) 30%,transparent 70%),
+    radial-gradient(30% 42% at 0% 34%,rgba(4,20,12,.9) 25%,transparent 70%),
+    radial-gradient(36% 30% at 96% 4%,rgba(4,20,12,.95) 30%,transparent 70%),
+    radial-gradient(30% 44% at 102% 40%,rgba(4,20,12,.85) 25%,transparent 70%),
+    radial-gradient(44% 26% at 12% 104%,rgba(4,20,12,.95) 30%,transparent 70%),
+    radial-gradient(44% 26% at 88% 106%,rgba(4,20,12,.95) 30%,transparent 70%)}
 .tree-shimmer{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(115deg,transparent 30%,rgba(255,244,200,.10) 48%,transparent 62%);
   background-size:250% 100%;animation:shimmerMove 11s ease-in-out infinite alternate}
@@ -161,14 +166,14 @@ section{position:relative}
 .cloud-in{position:absolute;inset:-16%;pointer-events:none;
   background-image:radial-gradient(circle,rgba(244,237,222,.95) 1.7px,transparent 2px);background-size:15px 15px;
   -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 74%);mask-image:radial-gradient(closest-side,#000 30%,transparent 74%);
-  animation:cloudDrift 26s linear infinite alternate;will-change:transform,background-position}
-@keyframes cloudDrift{from{background-position:0 0}to{background-position:120px 30px}}
+  animation:cloudCrawl 8s linear infinite;will-change:background-position}
+@keyframes cloudCrawl{from{background-position:0 0}to{background-position:90px 45px}}
 .cloud.c1{right:-4vw;top:6vh;width:min(42vw,470px);aspect-ratio:1.45;border-radius:52% 48% 46% 54%/64% 62% 38% 36%}
-.cloud.c1 .cloud-in{animation-duration:26s}
+.cloud.c1 .cloud-in{animation-duration:8s}
 .cloud.c2{left:-6vw;top:38vh;width:min(30vw,340px);aspect-ratio:1.5;opacity:.55}
-.cloud.c2 .cloud-in{animation-duration:34s;animation-delay:-11s}
+.cloud.c2 .cloud-in{animation-duration:11s;animation-delay:-5s}
 .cloud.c3{right:16vw;bottom:-4vh;width:min(24vw,270px);aspect-ratio:1.4;opacity:.4}
-.cloud.c3 .cloud-in{animation-duration:21s;animation-delay:-8s}
+.cloud.c3 .cloud-in{animation-duration:6.5s;animation-delay:-2.5s}
 .cloud-grid{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:7rem clamp(1.2rem,6vw,4rem);
   display:grid;grid-template-columns:1.2fr .18fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;min-height:100vh}
 .cloud-sec h2{font-size:clamp(2.6rem,6vw,5rem);color:#FFFDF4;margin:1.2rem 0 1.3rem}
@@ -807,25 +812,33 @@ section{position:relative}
   smear(heroTl, ".hero-cta", 0.5);
   heroTl
     /* particle-noise on the image layer only, while the transition loads */
-    .to(dispMap, { attr: { scale: 15 }, duration: 1.3, ease: "power1.in" }, 0.65)
-    .to(dispMap, { attr: { scale: 0 }, duration: 1.0, ease: "power1.out" }, 3.2)
-    /* the drag: cloth ease-IN, figure pulled with the leading edge — it starts
-       while the last smears are still leaving, so the vacated half of the
-       screen is never left standing empty */
-    .to(".curtain-panel", { scaleX: 1, ease: clothIn, duration: 2.6 }, 0.95)
-    .to(".hero-fig", { x: "-56vw", ease: clothIn, duration: 2.6 }, 0.95)
-    .to(".hero-fig", { opacity: 0, duration: 0.6, ease: "power1.in" }, 3.2)
-    .to(".hero-ledge", { opacity: 0, duration: 0.5 }, 2.6)
+    .to(dispMap, { attr: { scale: 15 }, duration: 1.3, ease: "power1.in" }, 0.5)
+    .to(dispMap, { attr: { scale: 0 }, duration: 1.0, ease: "power1.out" }, 2.4)
+    /* the drag: cloth ease-IN, figure pulled with the leading edge. It starts
+       at 0.3 — INSIDE the smear window (the smears run 0.2–1.6) — so text
+       exit and curtain drag are one continuous gesture: the curtain is
+       already sweeping and the figure is already crossing the frame,
+       dissolving in noise, while the last lines smear out. The vacated
+       half of the screen is never left standing empty blue. */
+    .to(".curtain-panel", { scaleX: 1, ease: clothIn, duration: 2.3 }, 0.3)
+    .to(".hero-fig", { x: "-56vw", ease: clothIn, duration: 2.3 }, 0.3)
+    .to(".hero-fig", { opacity: 0, duration: 0.6, ease: "power1.in" }, 2.4)
+    .to(".hero-ledge", { opacity: 0, duration: 0.5 }, 1.9)
     /* zoom THROUGH the fold — begins while the curtain is still finishing its
        last travel, so there is no fully-shut dead hold */
-    .to(".hero-zoom", { scale: 5.4, transformOrigin: "68% 42%", ease: "expo.inOut", duration: 2.6 }, 3.35)
-    .to(".hero-zoom", { opacity: 0, duration: 0.8, ease: "power1.in" }, 5.5)
-    .fromTo(".fold-band", { x: "-40vw", opacity: 0 }, { x: "55vw", opacity: 0.85, duration: 0.9, ease: "power2.in" }, 3.9)
-    .to(".fold-band", { x: "130vw", opacity: 0, duration: 0.8, ease: "power2.out" }, 4.7)
+    .to(".hero-zoom", { scale: 5.4, transformOrigin: "68% 42%", ease: "expo.inOut", duration: 2.6 }, 2.4)
+    .to(".hero-zoom", { opacity: 0, duration: 0.8, ease: "power1.in" }, 4.55)
+    .fromTo(".fold-band", { x: "-40vw", opacity: 0 }, { x: "55vw", opacity: 0.85, duration: 0.9, ease: "power2.in" }, 2.95)
+    .to(".fold-band", { x: "130vw", opacity: 0, duration: 0.8, ease: "power2.out" }, 3.75)
     .fromTo(".tree-clone", { opacity: 0, scale: 3.4, transformOrigin: "66% 38%" },
-      { opacity: 1, duration: 0.7, ease: "power1.out" }, 4.4)
-    .to(".tree-clone", { scale: 1.06, ease: "expo.inOut", duration: 1.9 }, 4.4)
-    .to(".clone-tint", { opacity: 0, duration: 1.1, ease: "power1.inOut" }, 4.9)
+      { opacity: 1, duration: 0.7, ease: "power1.out" }, 3.45)
+    .to(".tree-clone", { scale: 1.06, ease: "expo.inOut", duration: 1.9 }, 3.45)
+    .to(".clone-tint", { opacity: 0, duration: 1.1, ease: "power1.inOut" }, 3.95)
+    /* the handoff: the clone's bottom edge is feathered by a CSS mask, and
+       the clone itself crossfades out over the pin's last stretch — the
+       orchard dissolves instead of ending on a hard photo-to-photo edge
+       where the tree section's own plate begins */
+    .to(".tree-clone", { opacity: 0, duration: 0.7, ease: "power1.inOut" }, 5.45)
     .to({}, { duration: 0.2 });
 
   /* ================= 2 · TREE — camera settles; the pick rises on a faster track ================= */
@@ -838,10 +851,10 @@ section{position:relative}
        settles and pans, the dark branch silhouettes at the frame edges rush
        outward past the camera (a SEPARATE gradient layer, not a photo copy),
        and the shade breathes */
-    .fromTo(".tree .full-img img", { scale: 1.24, yPercent: -6, xPercent: -1.5 },
-      { scale: 1.03, yPercent: 6, xPercent: 1.5, ease: "none", duration: 7 }, 0)
-    .fromTo(".tree-sil", { scale: 1.15, xPercent: -2, yPercent: 1 },
-      { scale: 1.6, xPercent: 2, yPercent: -2, ease: "none", duration: 7 }, 0)
+    .fromTo(".tree .full-img img", { scale: 1.28, yPercent: -8, xPercent: -2 },
+      { scale: 1.0, yPercent: 8, xPercent: 2, ease: "none", duration: 7 }, 0)
+    .fromTo(".tree-sil", { scale: 1.1, xPercent: -3, yPercent: 2 },
+      { scale: 2.3, xPercent: 3, yPercent: -2, ease: "none", duration: 7 }, 0)
     .fromTo(".tree .shade", { opacity: 0.8 }, { opacity: 1, ease: "none", duration: 7 }, 0)
     /* copy and card arrive DURING the drift, not after it */
     .fromTo(".pick-card", { y: "42vh", opacity: 0, rotate: 2 },
@@ -852,7 +865,7 @@ section{position:relative}
       { opacity: 1, y: 0, stagger: 0.15, duration: 1.1 }, 2.3)
     /* late parallax drift — card and copy keep travelling on their own tracks
        until the very last frame of the pin */
-    .to(".pick-card", { y: -18, rotate: -3.2, ease: "none", duration: 3.6 }, 3.4)
+    .to(".pick-card", { y: -38, rotate: -3.2, ease: "none", duration: 3.6 }, 3.4)
     .to(".tree-copy", { yPercent: -5, ease: "none", duration: 3.6 }, 3.4);
 
   /* ================= 3+4 · SPLIT → WIPE — ghost in, parting, the panel is born ================= */
@@ -903,9 +916,9 @@ section{position:relative}
     /* the heading LEAVES as the bloom starts — faded and drifted away before
        the panel's streaky top edge can reach and slice across it */
     .to(".split-head", { y: -34, opacity: 0, duration: 0.6, ease: "power2.in" }, 3.35)
-    /* the outro starts rising at ~85% of the bloom (3.7 + 0.85×1.8 ≈ 5.2) —
+    /* the outro starts rising at 80% of the bloom (3.7 + 0.80×1.8 ≈ 5.14) —
        it is already arriving while the panel finishes, never after a hold */
-    .fromTo(".wipe-panel p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 5.2)
+    .fromTo(".wipe-panel p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 5.14)
     .to(".dband", { opacity: 0, duration: 0.5 }, 5.7)
     /* no dead tail — the cloud section starts entering right behind this */
     .to({}, { duration: 0.15 });
@@ -924,9 +937,11 @@ section{position:relative}
     scrollTrigger: { trigger: ".cloud-sec", start: "top top", end: "+=260%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   cloudTl
-    /* clouds: scrubbed drift + slow growth on the WRAPPERS here; the autoplay
-       wander (below) runs on .cloud-in itself, so the dots move even when
-       the scroll pauses */
+    /* clouds: scrubbed drift + slow growth on the WRAPPERS here — GSAP only
+       ever touches the wrappers. The dots are painted by .cloud-in's own
+       background-image and crawl via a CSS background-position animation
+       (cloudCrawl), which no transform can override, so they keep moving
+       even when the scroll pauses */
     .fromTo(".cloud.c1", { yPercent: -8, scale: 0.92 }, { yPercent: 10, scale: 1.08, ease: "none", duration: 10.5 }, 0)
     .fromTo(".cloud.c2", { yPercent: -4, scale: 0.95 }, { yPercent: 14, scale: 1.12, ease: "none", duration: 10.5 }, 0)
     .fromTo(".cloud.c3", { yPercent: -10, scale: 0.9 }, { yPercent: 6, scale: 1.05, ease: "none", duration: 10.5 }, 0)
@@ -953,48 +968,40 @@ section{position:relative}
 
   /* clouds AUTOPLAY — WHICH ELEMENT PAINTS THE DOTS: .cloud-in. Its
      background-image IS the halftone dot grid (radial-gradient dots, 15px),
-     clipped by its own soft radial mask. WHAT MOVES IT: (1) this time-based
-     GSAP yoyo tween — a transform wander on .cloud-in itself, three different
-     durations (27s / 19s / 13s), sine.inOut, running on the rAF ticker so it
-     drifts even while the scroll rests; (2) the CSS cloudDrift animation,
-     sliding .cloud-in's background-position so the dot grid crawls inside
-     the blob as well. The scrubbed wrapper (.cloud) separately handles
-     growth/parallax, so all three motions compose. */
-  if (!reduce){
-    [[".cloud.c1 .cloud-in", 27, 36, 15],
-     [".cloud.c2 .cloud-in", 19, -30, -12],
-     [".cloud.c3 .cloud-in", 13, 26, 18]].forEach(function(cfg){
-      gsap.fromTo(cfg[0], { x: -cfg[2], y: -cfg[3] },
-        { x: cfg[2], y: cfg[3], duration: cfg[1], ease: "sine.inOut", yoyo: true, repeat: -1 });
-    });
-  }
+     clipped by its own soft radial mask. WHAT MOVES IT: nothing in JS.
+     A CSS keyframes animation (cloudCrawl) slides .cloud-in's
+     background-position from 0 0 to 90px 45px, linear, infinite — base
+     duration 8s, varied per cloud (8s / 11s / 6.5s) so the three blobs
+     crawl out of phase; 90 and 45 are multiples of the 15px grid, so the
+     loop is seamless and the dots visibly travel inside the blob.
+     background-position is used deliberately: GSAP writes transforms, and
+     every transform-based wander tried on this element in earlier passes
+     (CSS and GSAP yoyo alike) was overridden or never registered live;
+     background-position cannot be overridden by a transform. The scrubbed
+     wrapper (.cloud) separately handles growth/parallax, so the motions
+     compose. There is intentionally NO GSAP tween on .cloud-in. */
 
-  /* ================= 6 · PEAR — entrance first, then the orbit =================
-     The entrance is its OWN scrubbed timeline tied to the section scrolling
-     INTO VIEW (top 95% → top 15%), overlapping the cloud section's cream
-     tail: the stage rises low into the blueprint grid and the heading lines
-     are already up before the pin even engages — so there is no empty-cream
-     frame at any scroll depth, and the heading is composed within the first
-     moments of the section's arrival rather than ~64% through its pin. */
-  var pearIn = gsap.timeline({
-    scrollTrigger: { trigger: ".pear-sec", start: "top 95%", end: "top 15%", scrub: 0.6 }
-  });
-  pearIn
-    .fromTo(".pear-sec .stage", { y: 70, opacity: 0 },
-      { y: 0, opacity: 1, ease: "power2.out", duration: 1.6 }, 0)
-    .fromTo(".pear-copy .rl-in", { yPercent: 110 },
-      { yPercent: 0, stagger: 0.1, ease: "expo.out", duration: 1.2 }, 0.25)
-    .fromTo(".pear-copy .kick, .pear-copy .price, .pear-copy .sub", { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, stagger: 0.12, duration: 1 }, 0.8);
-  /* the pin itself is now ONLY the orbit: ~90° of scroll-scrubbed rotation
-     with the camera dolly, compressed to +=120% */
+  /* ================= 6 · PEAR — composed on arrival, then the orbit =================
+     There is deliberately NO entrance timeline and NO JS-hidden initial
+     state on this section's heading, price or copy: they belong to the
+     section's normal first frame, so at the scroll depth where the cream
+     section first fills the screen, a screenshot already shows the heading
+     composed — and the pear standing small and low in the frame, which is
+     simply the pin timeline's fromTo state, applied at creation. The pin
+     then only grows/settles the stage and runs the orbit. (An earlier pass
+     hid this copy behind a separate entrance ScrollTrigger; it fired
+     roughly two viewports late and left a cream void. That mechanism is
+     deleted here, not retimed.) */
+  /* the pin: the stage grows/settles from its small, low first-frame state
+     while ~90° of scroll-scrubbed rotation runs with the camera dolly,
+     compressed to +=120% */
   var pearTl = gsap.timeline({
     scrollTrigger: { trigger: ".pear-sec", start: "top top", end: "+=120%", scrub: 0.6, pin: true, anticipatePin: 1 }
   });
   pearTl
     .fromTo(spin, { rot: -0.55 }, { rot: 1.05, ease: "expo.inOut", duration: 6.4 }, 0)
     .fromTo(cam, { z: 6.2, y: 1.7, ly: 0.35 }, { z: 8.8, y: 2.9, ly: 0.05, ease: "expo.inOut", duration: 6.4 }, 0)
-    .fromTo(".pear-sec .stage", { scale: 1.05 }, { scale: 1, ease: "expo.inOut", duration: 6.4 }, 0)
+    .fromTo(".pear-sec .stage", { scale: 0.86, y: 64 }, { scale: 1, y: 0, ease: "expo.inOut", duration: 6.4 }, 0)
     .to({}, { duration: 0.3 });
 
   /* ================= 7+8 · FINALE — pruning holds; the closing RISES on a dithered edge ================= */
