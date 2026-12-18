@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muhammadrafiq-portfolio.pages.dev/sitemap.xml
